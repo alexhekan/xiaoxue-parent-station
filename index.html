@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小学生家长减负工作台 · 48小时极速上线版</title>
+  <meta name="description" content="专为小学家长设计的辅导减负工具箱：人教版生字帖A4打印、口算100题快速生成、标准普通话自动报听写、数学概念交互实验室。">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+    
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    .kaiti-font {
+      font-family: 'Noto Serif SC', 'Kaiti', 'STKaiti', serif;
+    }
+
+    /* 田字格与米字格样式 */
+    .grid-cell {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border: 1.5px solid #dc2626;
+      background-color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      margin: 2px;
+    }
+
+    .grid-tian::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      height: 100%; width: 1px;
+      border-left: 1px dashed #f87171;
+    }
+    .grid-tian::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 0;
+      width: 100%; height: 1px;
+      border-top: 1px dashed #f87171;
+    }
+
+    .grid-mi::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      height: 100%; width: 1px;
+      border-left: 1px dashed #f87171;
+    }
+    .grid-mi::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 0;
+      width: 100%; height: 1px;
+      border-top: 1px dashed #f87171;
+    }
+    .grid-mi-diag1 {
+      position: absolute;
+      width: 141.4%; height: 1px;
+      border-top: 1px dashed #fca5a5;
+      transform: rotate(45deg);
+      transform-origin: top left;
+      top: 0; left: 0;
+    }
+    .grid-mi-diag2 {
+      position: absolute;
+      width: 141.4%; height: 1px;
+      border-top: 1px dashed #fca5a5;
+      transform: rotate(-45deg);
+      transform-origin: bottom left;
+      bottom: 0; left: 0;
+    }
+
+    .char-main {
+      position: relative;
+      z-index: 2;
+      font-size: 46px;
+      line-height: 1;
+      font-family: 'Noto Serif SC', 'Kaiti', serif;
+      user-select: none;
+    }
+    .char-trace {
+      color: #94a3b8;
+      opacity: 0.55;
+    }
+    .char-solid {
+      color: #0f172a;
+    }
+
+    /* A4 打印与排版 */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background-color: #fff !important;
+        color: #000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        page-break-after: always;
+      }
+      .grid-cell {
+        border-color: #b91c1c !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 顶部导航栏 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 no-print">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-100">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-slate-900 leading-tight">家长减负工作台</h1>
+          <p class="text-xs text-slate-500">人教版同步 · A4一键打印 · 微信无线直连</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <button onclick="window.print()" class="flex items-center space-x-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-all shadow-sm">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>一键 A4 打印</span>
+        </button>
+        <button onclick="toggleModal('helpModal')" class="p-2 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-100 transition-all">
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 选项卡切换 -->
+    <div class="max-w-6xl mx-auto px-4 flex space-x-1 sm:space-x-4 border-t border-slate-100 overflow-x-auto">
+      <button onclick="switchTab('zitie')" id="tab-zitie" class="tab-btn active px-4 py-3 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 flex items-center space-x-1.5 whitespace-nowrap">
+        <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+        <span>人教版生字帖</span>
+      </button>
+      <button onclick="switchTab('math')" id="tab-math" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5 whitespace-nowrap">
+        <i data-lucide="calculator" class="w-4 h-4"></i>
+        <span>口算 100 题</span>
+      </button>
+      <button onclick="switchTab('dictation')" id="tab-dictation" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5 whitespace-nowrap">
+        <i data-lucide="volume-2" class="w-4 h-4"></i>
+        <span>自动报听写</span>
+      </button>
+      <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center space-x-1.5 whitespace-nowrap">
+        <i data-lucide="microscope" class="w-4 h-4"></i>
+        <span>数学概念实验室</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主体工作区 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6">
+
+    <!-- ============================================== -->
+    <!-- TAB 1: 人教版生字帖生成器 -->
+    <!-- ============================================== -->
+    <div id="section-zitie" class="tab-content space-y-6">
+      <!-- 控制面板 -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">教材年级与学期</label>
+            <select id="zt-grade" onchange="onGradeChange()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <option value="g1s">一年级上册 (人教版)</option>
+              <option value="g1x" selected>一年级下册 (人教版)</option>
+              <option value="g2s">二年级上册 (人教版)</option>
+              <option value="g2x">二年级下册 (人教版)</option>
+              <option value="g3s">三年级上册 (人教版)</option>
+              <option value="g3x">三年级下册 (人教版)</option>
+              <option value="custom">✍️ 自定义汉字/词语</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">单元与课次</label>
+            <select id="zt-lesson" onchange="onLessonChange()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <!-- 动态注入 -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">格型与排版</label>
+            <div class="flex space-x-2">
+              <select id="zt-grid-type" onchange="renderZitie()" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="mi">米字格 (推荐低年级)</option>
+                <option value="tian">田字格</option>
+              </select>
+              <select id="zt-mode" onchange="renderZitie()" class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="trace-half">1范例+3描红+空白</option>
+                <option value="trace-full">全行描红巩固</option>
+                <option value="blank">1范例+全行空白实战</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex space-x-2">
+            <button onclick="renderZitie()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium py-2 px-3 rounded-xl transition-all flex items-center justify-center space-x-1">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>重新生成</span>
+            </button>
+            <button onclick="window.print()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-3 rounded-xl transition-all flex items-center justify-center space-x-1 shadow-sm">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>打印字帖</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 自定义输入区 (折叠) -->
+        <div id="zt-custom-wrap" class="mt-4 pt-4 border-t border-slate-100 hidden">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">输入自定义文字 (汉字自动排版)</label>
+          <textarea id="zt-custom-text" rows="2" placeholder="输入任意需要练习的生字或诗词，例如：床前明月光 疑是地上霜" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" oninput="renderZitie()"></textarea>
+        </div>
+      </div>
+
+      <!-- A4 纸张排版容器 (预览与打印目标) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-lg p-6 sm:p-10 max-w-[210mm] mx-auto a4-sheet">
+        <!-- 试卷/字帖眉毛 -->
+        <div class="border-b-2 border-slate-800 pb-3 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="zt-print-title" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 kaiti-font">部编人教版小学语文 · 同步生字练字帖</h2>
+            <p id="zt-print-subtitle" class="text-xs text-slate-500 mt-0.5">一年级下册 · 第一单元识字 · 规范汉字每日书写打卡</p>
+          </div>
+          <div class="text-xs text-slate-600 flex items-center space-x-4 border border-dashed border-slate-300 px-3 py-1.5 rounded-lg">
+            <span>班级：________</span>
+            <span>姓名：________</span>
+            <span>打卡：⭐⭐⭐⭐⭐</span>
+          </div>
+        </div>
+
+        <!-- 字帖格子内容列表 -->
+        <div id="zt-rows-container" class="space-y-4">
+          <!-- 动态渲染字帖行 -->
+        </div>
+
+        <!-- 页脚标注 -->
+        <div class="mt-8 pt-3 border-t border-dashed border-slate-200 flex justify-between text-[11px] text-slate-400">
+          <span>中小学课标规范笔画 · 保持正确坐姿与握笔姿势（一拳一尺一寸）</span>
+          <span>家长减负工作台自动生成 · A4标准版</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB 2: 口算 100 题与答案生成器 -->
+    <!-- ============================================== -->
+    <div id="section-math" class="tab-content space-y-6 hidden">
+      <!-- 控制面板 -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">口算训练题型</label>
+            <select id="math-type" onchange="generateMathProblems()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <optgroup label="一年级">
+                <option value="1-add-10">10以内加减法</option>
+                <option value="1-add-20" selected>20以内进位加法 & 退位减法</option>
+                <option value="1-mix-20">20以内连加连减混合</option>
+              </optgroup>
+              <optgroup label="二年级">
+                <option value="2-add-100">100以内两位数加减法 (无进退位)</option>
+                <option value="2-add-100-carry">100以内两位数加减 (进退位强攻)</option>
+                <option value="2-mult-table">表内九九乘法口诀</option>
+                <option value="2-div-table">表内除法练习</option>
+              </optgroup>
+              <optgroup label="三~四年级">
+                <option value="3-mult-2x1">两位数乘一位数</option>
+                <option value="3-div-remain">有余数除法专项</option>
+                <option value="4-mix-basic">加减乘除四则简算 (带括号)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">题目数量</label>
+            <select id="math-count" onchange="generateMathProblems()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+              <option value="50">50 题 (日常快速巩固)</option>
+              <option value="100" selected>100 题 (标准A4一张纸冲刺)</option>
+              <option value="30">30 题 (幼小衔接轻量)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">批改与答案设置</label>
+            <div class="flex items-center space-x-2 py-2">
+              <input type="checkbox" id="math-show-answers" onchange="toggleAnswers()" class="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
+              <label for="math-show-answers" class="text-xs text-slate-700 cursor-pointer">生成 10 秒家长批改答案卡</label>
+            </div>
+          </div>
+
+          <div class="flex space-x-2">
+            <button onclick="generateMathProblems()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium py-2 px-3 rounded-xl transition-all flex items-center justify-center space-x-1">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>随机换一批</span>
+            </button>
+            <button onclick="window.print()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2 px-3 rounded-xl transition-all flex items-center justify-center space-x-1 shadow-sm">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>打印练习卡</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- A4 纸张口算试卷 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-lg p-6 sm:p-10 max-w-[210mm] mx-auto a4-sheet">
+        <div class="border-b-2 border-slate-800 pb-3 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 id="math-sheet-title" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">小学数学口算打卡速算卡 (100题)</h2>
+            <p id="math-sheet-desc" class="text-xs text-slate-500 mt-0.5">限时：10分钟 · 目标正确率：98%以上 · 锻炼速算与专注力</p>
+          </div>
+          <div class="text-xs text-slate-600 flex items-center space-x-3 border border-dashed border-slate-300 px-3 py-1.5 rounded-lg">
+            <span>用时：____分____秒</span>
+            <span>对题：____/100</span>
+          </div>
+        </div>
+
+        <!-- 口算题网格布局 (标准 4 列或 3 列) -->
+        <div id="math-problems-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 font-mono text-sm sm:text-base">
+          <!-- 动态注入题目 -->
+        </div>
+
+        <!-- 家长答案卡 (可切换打印/显示) -->
+        <div id="math-answers-card" class="mt-8 pt-4 border-t-2 border-dashed border-slate-300 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">【家长专用 10秒批改核对条】</span>
+            <span class="text-[10px] text-slate-400">打印时沿虚线剪下或保留自查</span>
+          </div>
+          <div id="math-answers-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 text-xs font-mono text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100">
+            <!-- 动态答案 -->
+          </div>
+        </div>
+
+        <div class="mt-8 pt-3 border-t border-dashed border-slate-200 flex justify-between text-[11px] text-slate-400">
+          <span>口算技巧：看清符号、认真书写、巧用凑十法/破十法</span>
+          <span>小学生家长减负工作台 · 每日打卡</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB 3: 自动标准普通话报听写神器 -->
+    <!-- ============================================== -->
+    <div id="section-dictation" class="tab-content space-y-6 hidden">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm max-w-2xl mx-auto">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="headphones" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900">自动标准普通话报听写助手</h2>
+          <p class="text-xs text-slate-500 mt-1">孩子在纸上写，手机标准发音朗读，彻底解放家长嗓子与时间</p>
+        </div>
+
+        <!-- 词库选择 -->
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">选择听写教材课文</label>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="dic-grade" onchange="onDicGradeChange()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <option value="g1x" selected>一年级下册生字</option>
+                <option value="g2s">二年级上册生字</option>
+                <option value="g2x">二年级下册生字</option>
+                <option value="g3s">三年级上册生字</option>
+                <option value="custom">输入自定义词汇</option>
+              </select>
+              <select id="dic-lesson" onchange="onDicLessonChange()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <!-- 动态填充 -->
+              </select>
+            </div>
+          </div>
+
+          <div id="dic-custom-box" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">自定义听写词汇 (空格或换行分隔)</label>
+            <textarea id="dic-custom-words" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="春风 飞入 花草 左右 阳光 红花 清水"></textarea>
+          </div>
+
+          <!-- 参数控制 -->
+          <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">每词朗读遍数</label>
+              <select id="dic-repeat" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium">
+                <option value="1">读 1 遍</option>
+                <option value="2" selected>读 2 遍 (推荐)</option>
+                <option value="3">读 3 遍 (低年级必选)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">词间等待间隔</label>
+              <select id="dic-interval" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-medium">
+                <option value="5">5 秒 (快速熟练)</option>
+                <option value="8" selected>8 秒 (标准书写时间)</option>
+                <option value="12">12 秒 (从容书写)</option>
+                <option value="0">手动模式 (点击下一词)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 当前播放器大屏展示 -->
+          <div class="bg-gradient-to-b from-slate-900 to-slate-800 text-white rounded-2xl p-6 text-center shadow-lg relative overflow-hidden">
+            <div class="text-xs text-indigo-300 font-medium mb-1 flex items-center justify-center space-x-1">
+              <span id="dic-progress-text">准备就绪</span>
+            </div>
+            <div id="dic-current-display" class="text-5xl font-bold tracking-widest my-4 kaiti-font text-emerald-400 min-h-[60px] flex items-center justify-center">
+              准备开始
+            </div>
+            <div id="dic-pinyin-display" class="text-sm text-slate-300 font-mono">
+              点击下方开始听写
+            </div>
+
+            <!-- 进度条 -->
+            <div class="w-full bg-slate-700 h-1.5 rounded-full mt-6 overflow-hidden">
+              <div id="dic-progress-bar" class="bg-emerald-500 h-full w-0 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <!-- 控制操作按钮 -->
+          <div class="flex items-center justify-center space-x-3 pt-2">
+            <button onclick="dicPrev()" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all">
+              <i data-lucide="skip-back" class="w-5 h-5"></i>
+            </button>
+            <button id="dic-play-btn" onclick="toggleDictation()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center space-x-2">
+              <i data-lucide="play" id="dic-play-icon" class="w-5 h-5"></i>
+              <span id="dic-play-label">开始报听写</span>
+            </button>
+            <button onclick="dicNext()" class="p-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition-all">
+              <i data-lucide="skip-forward" class="w-5 h-5"></i>
+            </button>
+            <button onclick="markCurrentAsMistake()" class="px-4 py-3 bg-rose-50 hover:bg-rose-100 text-rose-600 font-medium rounded-xl text-xs flex items-center space-x-1">
+              <i data-lucide="bookmark-minus" class="w-4 h-4"></i>
+              <span>记为错词</span>
+            </button>
+          </div>
+
+          <!-- 错词本折叠 -->
+          <div id="dic-mistake-box" class="bg-rose-50/50 border border-rose-100 rounded-xl p-4 hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-rose-700 flex items-center space-x-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                <span>本次听写错词记录 (<span id="dic-mistake-count">0</span>)</span>
+              </span>
+              <button onclick="exportMistakeToZitie()" class="text-xs text-rose-600 hover:underline font-semibold">一键生成错字专练帖 →</button>
+            </div>
+            <div id="dic-mistake-tags" class="flex flex-wrap gap-1.5 text-xs font-medium text-rose-700">
+              <!-- 动态错词标签 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- TAB 4: 数学概念具象化实验室 -->
+    <!-- ============================================== -->
+    <div id="section-lab" class="tab-content space-y-6 hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- 实验 1: 认识钟表与夹角实验 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-slate-900 flex items-center space-x-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                <span>认识钟表与角的大小</span>
+              </h3>
+              <span class="text-[10px] bg-indigo-50 text-indigo-600 font-semibold px-2 py-0.5 rounded-full">2-3年级难点</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">拖动时间滑块，观察时针分针联动关系，直观理解直角、锐角与钝角。</p>
+
+            <!-- 动态 SVG 时钟 -->
+            <div class="w-48 h-48 mx-auto relative my-2">
+              <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm">
+                <!-- 表盘 -->
+                <circle cx="100" cy="100" r="95" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+                <circle cx="100" cy="100" r="5" fill="#0f172a"/>
+                <!-- 刻度点 -->
+                <!-- 12, 3, 6, 9 数字 -->
+                <text x="100" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">12</text>
+                <text x="175" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">3</text>
+                <text x="100" y="182" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">6</text>
+                <text x="25" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#334155">9</text>
+                <!-- 时针与分针 -->
+                <line id="clock-hour-hand" x1="100" y1="100" x2="100" y2="55" stroke="#4f46e5" stroke-width="6" stroke-linecap="round"/>
+                <line id="clock-minute-hand" x1="100" y1="100" x2="100" y2="35" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- 控制滑块 -->
+            <div class="space-y-3 mt-4">
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                  <span>选择时间：<b id="clock-time-text" class="text-indigo-600 font-mono text-sm">03:00</b></span>
+                  <span>夹角：<b id="clock-angle-text" class="text-rose-600 font-mono">90° (直角)</b></span>
+                </div>
+                <input type="range" id="clock-slider" min="0" max="719" value="180" oninput="updateClockFromSlider()" class="w-full accent-indigo-600">
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 p-2.5 bg-indigo-50/60 rounded-xl text-[11px] text-indigo-900 space-y-1">
+            <p>💡 <b>思维点拨</b>：分针每走 1 圈（60分），时针走 1 大格（30度）。3点整时两针成 90° 直角。</p>
+          </div>
+        </div>
+
+        <!-- 实验 2: 几分之几切饼圆盘实验 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-slate-900 flex items-center space-x-1.5">
+                <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i>
+                <span>分数的意义与切饼直观</span>
+              </h3>
+              <span class="text-[10px] bg-emerald-50 text-emerald-600 font-semibold px-2 py-0.5 rounded-full">3-4年级难点</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">通过切割披萨直观感知：为什么分母越大，每一份反而越小？</p>
+
+            <!-- SVG 扇形切饼展示 -->
+            <div class="w-44 h-44 mx-auto relative my-2">
+              <svg id="fraction-svg" viewBox="0 0 200 200" class="w-full h-full drop-shadow-sm">
+                <!-- 动态注入扇区 -->
+              </svg>
+            </div>
+
+            <div class="space-y-3 mt-4">
+              <div>
+                <div class="flex justify-between text-xs text-slate-600 mb-1">
+                  <span>平均分成 (分母)：<b id="frac-denom-text" class="text-emerald-600 font-bold">4 份</b></span>
+                  <span>取其中 (分子)：<b id="frac-num-text" class="text-emerald-600 font-bold">1 份</b></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="range" id="frac-denom" min="2" max="10" value="4" oninput="updateFraction()" class="accent-emerald-600">
+                  <input type="range" id="frac-num" min="1" max="4" value="1" oninput="updateFraction()" class="accent-emerald-600">
+                </div>
+              </div>
+              <div class="text-center font-bold text-lg text-emerald-700 bg-emerald-50 py-1.5 rounded-xl border border-emerald-100">
+                当前表示：<span id="frac-display-val">1 / 4</span> (占比 <span id="frac-percent-val">25%</span>)
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 p-2.5 bg-emerald-50/60 rounded-xl text-[11px] text-emerald-900">
+            <p>💡 <b>思维点拨</b>：把一个物体“平均分成”若干份，分得越多，每份越小。1/4 < 1/2。</p>
+          </div>
+        </div>
+
+        <!-- 实验 3: 鸡兔同笼算珠拔腿法 -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-slate-900 flex items-center space-x-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-amber-600"></i>
+                <span>鸡兔同笼 · 假设砍腿法</span>
+              </h3>
+              <span class="text-[10px] bg-amber-50 text-amber-600 font-semibold px-2 py-0.5 rounded-full">4-6年级经典</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-2">不再死记硬背公式，用假设法动画直观推导结果。</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-3">
+              <div>
+                <label class="block text-[11px] text-slate-600 mb-1">总头数 (只)</label>
+                <input type="number" id="jr-heads" value="8" min="2" max="50" oninput="solveJiTu()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs font-bold text-center">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-600 mb-1">总脚数 (只)</label>
+                <input type="number" id="jr-legs" value="26" min="4" max="200" oninput="solveJiTu()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-1.5 text-xs font-bold text-center">
+              </div>
+            </div>
+
+            <div id="jr-solution" class="bg-amber-50/70 p-3 rounded-xl border border-amber-100 text-xs text-slate-700 space-y-1.5">
+              <!-- 动态推导过程 -->
+            </div>
+          </div>
+          <div class="mt-4 p-2.5 bg-amber-50/60 rounded-xl text-[11px] text-amber-900">
+            <p>💡 <b>思维点拨</b>：假设全是鸡，剩下的脚全是兔子的“多余双腿”。一除即得兔数！</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 帮助/48小时上线说明弹窗 (Modal) -->
+  <div id="helpModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="font-bold text-slate-900 flex items-center space-x-1.5">
+          <i data-lucide="info" class="w-5 h-5 text-indigo-600"></i>
+          <span>48小时极速上线与微信无线打印指南</span>
+        </h3>
+        <button onclick="toggleModal('helpModal')" class="text-slate-400 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+        <p><b>1. 手机微信如何无线打印？</b><br>在手机微信中打开此网页，点击右上角【...】->【在浏览器打开】或直接调用微信系统打印，自动唤起家中爱普生、惠普、华为 Wi-Fi 打印机。</p>
+        <p><b>2. 为什么能 48 小时上线？</b><br>基于纯前端 Canvas/DOM 与标准教材语料，不依赖昂贵算力后端与大模型 API，0 幻觉、0 服务器维护费，符合国家“双减”工具类合规要求。</p>
+        <p><b>3. 微信小程序包装：</b><br>使用本项目提供的 `wechat-miniprogram` 模板，配置 `<web-view>` 或直接在微信开发者工具上传，申报告知类目【工具 > 办公】即可在 24 小时内过审。</p>
+      </div>
+
+      <div class="pt-2 text-right">
+        <button onclick="toggleModal('helpModal')" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold hover:bg-indigo-700">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入逻辑脚本 -->
+  <script src="src/app.js"></script>
+  <script>
+    lucide.createIcons();
+    function toggleModal(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="hero-title">家长减负作业盒</view>
+    <view class="hero-sub">人教版同步生字帖 · 口算100题 · 普通话报听写 · 概念实验室</view>
+    <view class="hero-badge">48小时上线合规纯净版</view>
+  </view>
+
+  <view class="grid-menu">
+    <view class="menu-item" bindtap="openTool" data-tab="zitie">
+      <view class="icon-wrap color-indigo">📝</view>
+      <view class="menu-text">
+        <view class="menu-title">同步生字帖</view>
+        <view class="menu-desc">米字格描红 · A4一键打印</view>
+      </view>
+      <view class="arrow">→</view>
+    </view>
+
+    <view class="menu-item" bindtap="openTool" data-tab="math">
+      <view class="icon-wrap color-blue">🧮</view>
+      <view class="menu-text">
+        <view class="menu-title">口算 100 题</view>
+        <view class="menu-desc">加减乘除 · 附10秒答案卡</view>
+      </view>
+      <view class="arrow">→</view>
+    </view>
+
+    <view class="menu-item" bindtap="openTool" data-tab="dictation">
+      <view class="icon-wrap color-emerald">🎧</view>
+      <view class="menu-text">
+        <view class="menu-title">自动报听写</view>
+        <view class="menu-desc">标准发音 · 智能间隔 · 错词本</view>
+      </view>
+      <view class="arrow">→</view>
+    </view>
+
+    <view class="menu-item" bindtap="openTool" data-tab="lab">
+      <view class="icon-wrap color-amber">🔬</view>
+      <view class="menu-text">
+        <view class="menu-title">数学概念实验室</view>
+        <view class="menu-desc">认识钟表 · 分数切饼 · 鸡兔同笼</view>
+      </view>
+      <view class="arrow">→</view>
+    </view>
+  </view>
+
+  <view class="print-guide-card">
+    <view class="card-title">🖨️ 微信无线打印指南</view>
+    <view class="card-desc">支持惠普云打印、爱普生小白智慧打印等微信打印小程序，一键手机无线吐纸。</view>
+  </view>
+
+  <view class="footer-tip">
+    微信合规工具类申报 · 纯前端离线安全保障
+  </view>
+</view>
