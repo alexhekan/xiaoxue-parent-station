@@ -1,21 +1,22 @@
 {
   "name": "xiaoxue-parent-station",
-  "version": "1.0.0",
-  "description": "小学生家长减负工作台：人教版生字帖A4打印、随机口算生成、普通话自动报听写、数学概念可视化交互教具，48小时极速上线MVP",
+  "version": "1.1.0",
+  "description": "小学生家长减负工作台：本地离线可用的同步生字帖 A4 矢量 PDF、口算练习与答案分离卡、普通话报听写与数学概念教具",
   "main": "index.html",
   "scripts": {
     "start": "npx serve . -l 3000",
     "dev": "npx serve . -l 3000",
-    "test": "echo \"Ready for 48h deployment\" && exit 0"
+    "serve:py": "python -m http.server 3000",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [
     "education",
-    "k12",
     "parent-toolkit",
     "chinese-worksheet",
     "math-drill",
     "dictation",
-    "wechat-miniprogram"
+    "a4-pdf",
+    "offline-first"
   ],
   "author": "alexhekan",
   "license": "MIT"

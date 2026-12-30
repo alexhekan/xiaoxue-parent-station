@@ -1,0 +1,16 @@
+Built-in Mandarin Dictation Audio Attribution & License
+
+The MP3 audio files in this directory (`assets/audio/c_*.mp3`) were synthesized
+locally using open-source software and model weights that permit redistribution:
+
+1. Inference Engine: sherpa-onnx v2.0.4 (https://github.com/k2-fsa/sherpa-onnx)
+   License: Apache License 2.0
+
+2. Acoustic Model: vits-melo-tts-zh_en (derived from MyShell MeloTTS)
+   Source: https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+   Upstream: https://github.com/myshell-ai/MeloTTS
+   License: MIT License
+
+No paid cloud TTS API, proprietary voice clone, or browser-vendor cloud read-aloud
+service (such as Edge Read Aloud) was used. Audio files are generated reproducibly
+via `scripts/generate-audio.py` from `assets/audio/manifest.json`.

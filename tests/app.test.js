@@ -1,0 +1,355 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const { TEXTBOOK_VOLUMES, TEXTBOOK_DATA, TEXTBOOK_HELPERS } = require(path.join(ROOT, 'src/data/textbook-data.js'));
+const MathEngine = require(path.join(ROOT, 'src/math-engine.js'));
+const ZitieEngine = require(path.join(ROOT, 'src/zitie-engine.js'));
+const DictationEngine = require(path.join(ROOT, 'src/dictation-engine.js'));
+
+// -----------------------------------------------------------------
+// 1. Textbook Data Integrity & Shared Source
+// -----------------------------------------------------------------
+test('TEXTBOOK_DATA: verified volumes have complete 1:1 char/pinyin/phrase/prompt/audio fields', () => {
+  const verified = TEXTBOOK_HELPERS.getVerifiedVolumes();
+  assert.ok(verified.length >= 3, 'Should have at least g1s, g1x, g2s verified');
+  const ids = verified.map(v => v.id);
+  assert.ok(ids.includes('g1s'));
+  assert.ok(ids.includes('g1x'));
+  assert.ok(ids.includes('g2s'));
+
+  verified.forEach(vol => {
+    assert.ok(vol.edition, `${vol.id} missing edition`);
+    assert.ok(vol.source, `${vol.id} missing source`);
+    assert.ok(vol.lessons.length > 0, `${vol.id} should have lessons`);
+    assert.strictEqual(TEXTBOOK_DATA[vol.id], vol.lessons, `TEXTBOOK_DATA[${vol.id}] must share exact lesson array`);
+
+    let writeSum = 0;
+    let recogSum = 0;
+    vol.lessons.forEach(lesson => {
+      assert.ok(lesson.category === '会写字' || lesson.category === '会认字');
+      assert.ok(lesson.items.length > 0, `${lesson.id} empty items`);
+      if (lesson.category === '会写字') writeSum += lesson.items.length;
+      if (lesson.category === '会认字') recogSum += lesson.items.length;
+
+      lesson.items.forEach(it => {
+        assert.ok(it.char && it.char.length === 1, `Invalid char in ${lesson.id}`);
+        assert.ok(it.pinyin && it.pinyin.length > 0, `Missing pinyin for ${it.char} in ${lesson.id}`);
+        assert.ok(it.phrase && it.phrase.includes(it.char), `Phrase mismatch for ${it.char}: ${it.phrase}`);
+        assert.ok(it.prompt && it.prompt.includes(it.char), `Prompt mismatch for ${it.char}: ${it.prompt}`);
+        assert.match(it.audio, /^assets\/audio\/c_[0-9a-f]{10}\.mp3$/);
+      });
+    });
+    assert.strictEqual(writeSum, vol.writingCount, `${vol.id} writingCount mismatch`);
+    assert.strictEqual(recogSum, vol.recognitionCount, `${vol.id} recognitionCount mismatch`);
+  });
+
+  // Coming-soon volumes must not hold fake/unverified lessons
+  TEXTBOOK_VOLUMES.filter(v => v.status === 'coming_soon').forEach(v => {
+    assert.strictEqual(v.lessons.length, 0, `${v.id} coming_soon should have 0 lessons`);
+  });
+});
+
+test('Zitie and Dictation share exact same grade/lesson data source in app.js', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
+  assert.match(appSrc, /populateGradeSelect\('zt-grade'/);
+  assert.match(appSrc, /populateGradeSelect\('dic-grade'/);
+  assert.match(appSrc, /TEXTBOOK_HELPERS\.getLessonsByVolume/);
+});
+
+test('index.html has zero external CDN dependencies and defaults math to 30 problems', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!/cdn\.tailwindcss\.com/i.test(html), 'Should not load Tailwind CDN');
+  assert.ok(!/unpkg\.com/i.test(html), 'Should not load unpkg CDN');
+  assert.ok(!/fonts\.googleapis\.com/i.test(html), 'Should not load Google Fonts CDN');
+  assert.match(html, /<option value="30" selected>/, 'Default math count must be 30');
+  assert.match(html, /<option value="50">/, 'Must keep 50 option');
+  assert.match(html, /<option value="100">/, 'Must keep 100 option');
+  assert.match(html, /<option value="0">手动下一词/, 'Must keep manual mode value=0');
+});
+
+// -----------------------------------------------------------------
+// 2. Math Engine Invariants for ALL 10 Types
+// -----------------------------------------------------------------
+function safeEvalExpr(expr) {
+  const jsExpr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+  assert.match(jsExpr, /^[0-9+\-*/()\s]+$/, `Unsafe expression: ${expr}`);
+  return Function(`"use strict"; return (${jsExpr});`)();
+}
+
+test('MathEngine: unknown type throws explicitly instead of silent fallback', () => {
+  assert.throws(() => MathEngine.createMathItem('non-existent-type'), /未知口算题型/);
+  assert.throws(() => MathEngine.generateMathSet('bad-type', 10), /未知口算题型/);
+});
+
+test('MathEngine: every option satisfies strict grade/carry/borrow/divisibility/answer invariants', () => {
+  const N = 400;
+  for (const meta of MathEngine.MATH_TYPES) {
+    const items = MathEngine.generateMathSet(meta.id, N);
+    assert.strictEqual(items.length, N, `${meta.id} wrong count`);
+
+    for (const item of items) {
+      const { expr, ans } = item;
+      if (meta.id === '1-add-10') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const [, a, op, b] = m.map((v, i) => (i === 1 || i === 3 ? Number(v) : v));
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        assert.ok(a >= 1 && b >= 1 && ans >= 1);
+        if (op === '+') assert.ok(ans <= 10, expr);
+        else assert.ok(a <= 10 && b < a, expr);
+      } else if (meta.id === '1-add-20') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok(a >= 2 && a <= 9 && b >= 2 && b <= 9, expr);
+          assert.ok(a + b >= 11 && a + b <= 18, `Must carry: ${expr}`);
+        } else {
+          assert.ok(a >= 11 && a <= 18 && b >= 2 && b <= 9, expr);
+          assert.ok((a % 10) < b, `Must borrow: ${expr}`);
+          assert.ok(ans >= 2 && ans <= 9, expr);
+        }
+      } else if (meta.id === '1-mix-20') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op1 = m[2], b = Number(m[3]), op2 = m[4], c = Number(m[5]);
+        const mid = op1 === '+' ? a + b : a - b;
+        assert.ok(mid >= 0 && mid <= 20, `Intermediate out of bounds: ${expr}`);
+        assert.ok(ans >= 0 && ans <= 20, `Result out of bounds: ${expr}`);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+      } else if (meta.id === '2-add-100') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.ok(a >= 10 && a <= 99 && b >= 10 && b <= 99, expr);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok((a % 10) + (b % 10) <= 9, `Unexpected carry: ${expr}`);
+          assert.ok(ans <= 99, expr);
+        } else {
+          assert.ok((a % 10) >= (b % 10), `Unexpected borrow: ${expr}`);
+          assert.ok(ans >= 1, expr);
+        }
+      } else if (meta.id === '2-add-100-carry') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.ok(a >= 11 && a <= 99 && b >= 11 && b <= 99, expr);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok((a % 10) + (b % 10) >= 10, `Must carry: ${expr}`);
+          assert.ok(ans <= 100, expr);
+        } else {
+          assert.ok((a % 10) < (b % 10), `Must borrow: ${expr}`);
+          assert.ok(ans >= 1, expr);
+        }
+      } else if (meta.id === '2-mult-table') {
+        const m = expr.match(/^(\d+) × (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(a >= 1 && a <= 9 && b >= 1 && b <= 9);
+        assert.strictEqual(a * b, ans);
+      } else if (meta.id === '2-div-table') {
+        const m = expr.match(/^(\d+) ÷ (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(b >= 2 && b <= 9, expr);
+        assert.strictEqual(a % b, 0, `Must divide evenly: ${expr}`);
+        assert.strictEqual(a / b, ans);
+        assert.ok(ans >= 1 && ans <= 9);
+      } else if (meta.id === '3-mult-2x1') {
+        const m = expr.match(/^(\d+) × (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(a >= 10 && a <= 99 && b >= 2 && b <= 9);
+        assert.strictEqual(a * b, ans);
+      } else if (meta.id === '3-div-remain') {
+        const m = expr.match(/^(\d+) ÷ (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        const am = String(ans).match(/^(\d+)余(\d+)$/);
+        assert.ok(am, `Invalid remainder answer: ${ans}`);
+        const q = Number(am[1]), r = Number(am[2]);
+        assert.ok(b >= 2 && b <= 9 && q >= 1 && r >= 1 && r < b);
+        assert.strictEqual(b * q + r, a);
+      } else if (meta.id === '4-mix-basic') {
+        assert.ok(expr.includes('(') && expr.includes(')'), `Must include parens: ${expr}`);
+        const val = safeEvalExpr(expr);
+        assert.ok(Number.isInteger(val), `Must be exact integer: ${expr} = ${val}`);
+        assert.ok(val >= 0 && val <= 500, `Out of bounds: ${expr} = ${val}`);
+        assert.strictEqual(val, ans);
+        // Ensure any divisor >= 2
+        const dm = expr.match(/÷ (\d+)/);
+        if (dm) assert.ok(Number(dm[1]) >= 2, expr);
+      }
+    }
+  }
+});
+
+test('MathEngine: deduplication produces zero duplicates within finite pool size', () => {
+  const multSet = MathEngine.generateMathSet('2-mult-table', 81);
+  assert.strictEqual(new Set(multSet.map(x => x.expr)).size, 81);
+  const add20Set = MathEngine.generateMathSet('1-add-20', 30);
+  assert.strictEqual(new Set(add20Set.map(x => x.expr)).size, 30);
+});
+
+// -----------------------------------------------------------------
+// 3. Zitie Engine (no 10-char truncation, no fake default on empty)
+// -----------------------------------------------------------------
+test('ZitieEngine: preserves >10 Chinese chars and paginates accurately', () => {
+  const parsed = ZitieEngine.parseCustomChars('床前明月光，疑是地上霜。举头望明月，低头思故乡！');
+  assert.strictEqual(parsed.length, 20);
+  const pages = ZitieEngine.paginateItems(parsed, 10);
+  assert.strictEqual(pages.length, 2);
+  assert.strictEqual(pages[0].length, 10);
+  assert.strictEqual(pages[1].length, 10);
+});
+
+test('ZitieEngine: returns empty array on empty or punctuation-only input', () => {
+  assert.deepEqual(ZitieEngine.parseCustomChars(''), []);
+  assert.deepEqual(ZitieEngine.parseCustomChars('   ，。！？  '), []);
+});
+
+// -----------------------------------------------------------------
+// 4. Dictation Engine (zero leak, manual mode=0, stale callback cancellation, storage)
+// -----------------------------------------------------------------
+test('DictationEngine: never leaks answers before/during/paused/navigation; reveals on finish', () => {
+  const ctrl = DictationEngine.createDictationController({
+    speakItem: (_it, _rep, _isCur, _done, _err) => {}
+  });
+  const words = [
+    { char: '春', pinyin: 'chūn', phrase: '春风', prompt: '春风的春' },
+    { char: '夏', pinyin: 'xià', phrase: '夏天', prompt: '夏天的夏' }
+  ];
+  ctrl.setItems(words);
+
+  const checkNoLeak = (snap, label) => {
+    const d = snap.display;
+    const blob = JSON.stringify({ h: d.headline, p: d.progressText, s: d.subText, a: d.ariaLabel, ans: d.answers, pi: d.parentCurrentItem });
+    assert.ok(!blob.includes('春') && !blob.includes('夏'), `Answer leaked in ${label}: ${blob}`);
+    assert.strictEqual(d.revealAnswers, false);
+  };
+
+  checkNoLeak(ctrl.getSnapshot(), 'idle');
+  ctrl.start();
+  checkNoLeak(ctrl.getSnapshot(), 'playing-1');
+  ctrl.next();
+  checkNoLeak(ctrl.getSnapshot(), 'playing-2');
+  ctrl.pause();
+  checkNoLeak(ctrl.getSnapshot(), 'paused');
+  ctrl.prev();
+  checkNoLeak(ctrl.getSnapshot(), 'prev-paused');
+
+  ctrl.finish();
+  const fin = ctrl.getSnapshot().display;
+  assert.strictEqual(fin.revealAnswers, true);
+  assert.strictEqual(fin.answers.length, 2);
+  assert.strictEqual(fin.answers[0].number, 1);
+  assert.strictEqual(fin.answers[0].char, '春');
+  assert.strictEqual(fin.answers[1].number, 2);
+  assert.strictEqual(fin.answers[1].char, '夏');
+});
+
+test('DictationEngine: manual mode (interval=0) never schedules auto-advance timer', () => {
+  assert.strictEqual(DictationEngine.parseIntervalSeconds('0'), 0);
+  assert.strictEqual(DictationEngine.parseIntervalSeconds(0), 0);
+
+  let timersScheduled = 0;
+  let capturedOnDone = null;
+  const ctrl = DictationEngine.createDictationController({
+    setTimer: (_fn, _ms) => { timersScheduled++; return timersScheduled; },
+    clearTimer: () => {},
+    speakItem: (_it, _rep, _isCur, onDone) => { capturedOnDone = onDone; }
+  });
+  ctrl.setItems([{ char: '春', prompt: '春风的春' }, { char: '风', prompt: '大风的风' }]);
+  ctrl.configure({ repeatCount: 1, intervalSeconds: '0' });
+  ctrl.start();
+  capturedOnDone();
+  assert.strictEqual(timersScheduled, 0, 'Manual mode must not schedule any auto-advance timer');
+  assert.strictEqual(ctrl.getSnapshot().index, 0);
+});
+
+test('DictationEngine: pause and skip cancel stale callbacks and prevent double-advance', () => {
+  const callbacks = [];
+  let timerSeq = 0;
+  const timers = new Map();
+  let cancels = 0;
+
+  const ctrl = DictationEngine.createDictationController({
+    setTimer: (fn, _ms) => { const id = ++timerSeq; timers.set(id, fn); return id; },
+    clearTimer: (id) => { timers.delete(id); },
+    cancelSpeech: () => { cancels++; },
+    speakItem: (_it, _rep, isCur, onDone) => { callbacks.push({ isCur, onDone }); }
+  });
+
+  ctrl.setItems([{ char: '一' }, { char: '二' }, { char: '三' }]);
+  ctrl.configure({ repeatCount: 2, intervalSeconds: 5 });
+  ctrl.start();
+  const stale = callbacks[0];
+  assert.strictEqual(stale.isCur(), true);
+
+  ctrl.pause();
+  assert.strictEqual(stale.isCur(), false, 'Old token must be invalidated on pause');
+  stale.onDone(); // firing stale callback must do nothing
+  assert.strictEqual(timers.size, 0, 'Stale onDone must not schedule timer');
+  assert.strictEqual(ctrl.getSnapshot().index, 0);
+  assert.ok(cancels >= 1);
+});
+
+test('DictationEngine: MistakeStore persists to localStorage and degrades gracefully when unavailable', () => {
+  const map = new Map();
+  const mockStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, v),
+    removeItem: (k) => map.delete(k)
+  };
+  const s1 = DictationEngine.createMistakeStore(mockStorage);
+  assert.strictEqual(s1.isPersistent(), true);
+  s1.add('春');
+  s1.add('雪');
+  s1.add('春'); // dedupe
+  assert.deepEqual(s1.getAll(), ['春', '雪']);
+
+  const s2 = DictationEngine.createMistakeStore(mockStorage);
+  assert.deepEqual(s2.getAll(), ['春', '雪']);
+  s2.clear();
+  assert.deepEqual(s2.getAll(), []);
+
+  // Storage throwing errors
+  const brokenStorage = {
+    getItem: () => { throw new Error('blocked'); },
+    setItem: () => { throw new Error('blocked'); },
+    removeItem: () => { throw new Error('blocked'); }
+  };
+  const s3 = DictationEngine.createMistakeStore(brokenStorage);
+  assert.strictEqual(s3.isPersistent(), false);
+  s3.add('火');
+  assert.deepEqual(s3.getAll(), ['火']);
+});
+
+test('DictationEngine: empty custom input returns empty array without fake defaults', () => {
+  assert.deepEqual(DictationEngine.parseCustomDictationWords(''), []);
+  assert.deepEqual(DictationEngine.parseCustomDictationWords('   ，。  '), []);
+  assert.strictEqual(DictationEngine.parseCustomDictationWords('春风 飞入 花草').length, 3);
+});
+
+test('Built-in audio: every referenced MP3 exists locally and is non-empty', () => {
+  const checked = new Set();
+  for (const vol of TEXTBOOK_HELPERS.getVerifiedVolumes()) {
+    for (const lesson of vol.lessons) {
+      for (const it of lesson.items) {
+        if (checked.has(it.audio)) continue;
+        checked.add(it.audio);
+        const full = path.join(ROOT, it.audio);
+        assert.ok(fs.existsSync(full), `Missing audio file: ${it.audio} (${it.char} / ${it.prompt})`);
+        const stat = fs.statSync(full);
+        assert.ok(stat.size > 500, `Audio file too small (${stat.size}B): ${it.audio}`);
+      }
+    }
+  }
+  assert.ok(checked.size >= 550, `Expected >=550 unique audio files, got ${checked.size}`);
+});

@@ -1,662 +1,1021 @@
 /**
- * 小学生家长减负工作台 · 核心应用逻辑
- * 包含：人教版生字帖排版、口算100题生成、普通话报听写引擎、数学概念可视化实验
+ * 小学生家长减负工作台 · 页面交互与模块装配
+ * 依赖本地模块：LocalIcons, TEXTBOOK_VOLUMES/DATA/HELPERS, MathEngine, ZitieEngine, DictationEngine, PdfExporter
  */
+(function () {
+  var currentMathProblems = [];
+  var currentMathMeta = null;
+  var currentZitieContext = { title: '', subtitle: '', items: [] };
+  var currentAudioEl = null;
+  var mistakeStore = DictationEngine.createMistakeStore();
+  var dictation = null;
 
-// ----------------------------------------------------
-// 1. 人教版教材生字词库数据
-// ----------------------------------------------------
-const TEXTBOOK_DATA = {
-  g1s: [
-    { title: "识字1: 天地人", words: ["天", "地", "人", "你", "我", "他"], pinyin: ["tiān", "dì", "rén", "nǐ", "wǒ", "tā"] },
-    { title: "识字2: 金木水火土", words: ["一", "二", "三", "四", "五", "上", "下"], pinyin: ["yī", "èr", "sān", "sì", "wǔ", "shàng", "xià"] },
-    { title: "识字3: 口耳目", words: ["口", "耳", "目", "手", "足", "站", "坐"], pinyin: ["kǒu", "ěr", "mù", "shǒu", "zú", "zhàn", "zuò"] },
-    { title: "识字4: 日月水火", words: ["日", "月", "水", "火", "山", "石", "田", "禾"], pinyin: ["rì", "yuè", "shuǐ", "huǒ", "shān", "shí", "tián", "hé"] }
-  ],
-  g1x: [
-    { title: "第一单元 课文1: 春夏秋冬", words: ["春", "风", "冬", "雪", "花", "飞", "入"], pinyin: ["chūn", "fēng", "dōng", "xuě", "huā", "fēi", "rù"] },
-    { title: "第一单元 课文2: 姓氏歌", words: ["姓", "什", "么", "双", "国", "王", "方"], pinyin: ["xìng", "shén", "me", "shuāng", "guó", "wáng", "fāng"] },
-    { title: "第一单元 课文3: 小青蛙", words: ["青", "清", "气", "晴", "情", "请", "生"], pinyin: ["qīng", "qīng", "qì", "qíng", "qíng", "qǐng", "shēng"] },
-    { title: "第二单元 课文1: 吃水不忘挖井人", words: ["吃", "叫", "主", "江", "住", "没", "以"], pinyin: ["chī", "jiào", "zhǔ", "jiāng", "zhù", "méi", "yǐ"] },
-    { title: "第二单元 课文2: 我多想去看看", words: ["会", "走", "门", "广", "北", "京", "安"], pinyin: ["huì", "zǒu", "mén", "guǎng", "běi", "jīng", "ān"] }
-  ],
-  g2s: [
-    { title: "第一单元: 小蝌蚪找妈妈", words: ["两", "哪", "宽", "顶", "眼", "睛", "肚", "皮", "孩", "跳"], pinyin: ["liǎng", "nǎ", "kuān", "dǐng", "yǎn", "jīng", "dù", "pí", "hái", "tiào"] },
-    { title: "第一单元: 我是什么", words: ["变", "极", "片", "傍", "晚", "洋", "海", "作", "坏", "给"], pinyin: ["biàn", "jí", "piàn", "bàng", "wǎn", "yáng", "hǎi", "zuò", "huài", "gěi"] },
-    { title: "第二单元: 场景歌", words: ["处", "园", "桥", "群", "队", "旗", "铜", "号", "领", "巾"], pinyin: ["chù", "yuán", "qiáo", "qún", "duì", "qí", "tóng", "hào", "lǐng", "jīn"] }
-  ],
-  g2x: [
-    { title: "第一单元: 古诗二首(村居/咏柳)", words: ["诗", "村", "童", "碧", "妆", "绿", "丝", "剪"], pinyin: ["shī", "cūn", "tóng", "bì", "zhuāng", "lǜ", "sī", "jiǎn"] },
-    { title: "第一单元: 找春天", words: ["冲", "寻", "姑", "娘", "吐", "柳", "荡", "桃", "杏"], pinyin: ["chōng", "xún", "gū", "niáng", "tǔ", "liǔ", "dàng", "táo", "xìng"] },
-    { title: "第二单元: 雷锋叔叔你在哪里", words: ["锋", "昨", "冒", "留", "弯", "背", "洒", "温", "暖"], pinyin: ["fēng", "zuó", "mào", "liú", "wān", "bèi", "sǎ", "wēn", "nuǎn"] }
-  ],
-  g3s: [
-    { title: "第一单元: 大青树下的小学", words: ["晨", "绒", "球", "汉", "艳", "服", "装", "扮", "读", "静"], pinyin: ["chén", "róng", "qiú", "hàn", "yàn", "fú", "zhuāng", "bàn", "dú", "jìng"] },
-    { title: "第一单元: 花的学校", words: ["落", "荒", "笛", "舞", "狂", "罚", "假", "互", "所", "够"], pinyin: ["luò", "huāng", "dí", "wǔ", "kuáng", "fá", "jiǎ", "hù", "suǒ", "gòu"] }
-  ],
-  g3x: [
-    { title: "第一单元: 古诗三首(绝句/惠崇)", words: ["融", "燕", "鸳", "鸯", "惠", "崇", "芦", "芽", "短", "梅"], pinyin: ["róng", "yàn", "yuān", "yāng", "huì", "chóng", "lú", "yá", "duǎn", "méi"] },
-    { title: "第一单元: 燕子", words: ["凑", "拂", "集", "聚", "形", "掠", "偶", "尔", "沾", "倦"], pinyin: ["còu", "fú", "jí", "jù", "xíng", "lüè", "ǒu", "ěr", "zhān", "juàn"] }
-  ]
-};
-
-// ----------------------------------------------------
-// 2. 页面交互控制与 Tab 切换
-// ----------------------------------------------------
-function switchTab(tabId) {
-  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.remove('active', 'border-indigo-600', 'text-indigo-600');
-    btn.classList.add('border-transparent', 'text-slate-600');
-  });
-
-  const activeContent = document.getElementById(`section-${tabId}`);
-  const activeBtn = document.getElementById(`tab-${tabId}`);
-  if (activeContent) activeContent.classList.remove('hidden');
-  if (activeBtn) {
-    activeBtn.classList.add('active', 'border-indigo-600', 'text-indigo-600');
-    activeBtn.classList.remove('border-transparent', 'text-slate-600');
+  function $(id) {
+    return document.getElementById(id);
   }
 
-  // 切换后的即时刷新
-  if (tabId === 'zitie') renderZitie();
-  if (tabId === 'math') {
-    if (currentMathProblems.length === 0) generateMathProblems();
+  function showNotice(id, text, level) {
+    var el = $(id);
+    if (!el) return;
+    if (!text) {
+      el.classList.add('hidden');
+      el.textContent = '';
+      return;
+    }
+    el.className = 'notice mt-3 notice-' + (level || 'info');
+    el.textContent = text;
+    el.classList.remove('hidden');
   }
-  if (tabId === 'lab') {
+
+  function toggleModal(id) {
+    var el = $(id);
+    if (el) el.classList.toggle('hidden');
+  }
+  window.toggleModal = toggleModal;
+
+  // ----------------------------------------------------
+  // 1. Tab 切换
+  // ----------------------------------------------------
+  function switchTab(tabId) {
+    var contents = document.querySelectorAll('.tab-content');
+    for (var i = 0; i < contents.length; i++) {
+      contents[i].classList.add('hidden');
+    }
+    var btns = document.querySelectorAll('.tab-btn');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.remove('active');
+    }
+    var activeContent = $('section-' + tabId);
+    var activeBtn = $('tab-' + tabId);
+    if (activeContent) activeContent.classList.remove('hidden');
+    if (activeBtn) activeBtn.classList.add('active');
+
+    if (tabId === 'zitie') renderZitie();
+    if (tabId === 'math' && currentMathProblems.length === 0) generateMathProblems();
+    if (tabId === 'lab') {
+      updateClockFromSlider();
+      updateFraction();
+      solveJiTu();
+    }
+  }
+  window.switchTab = switchTab;
+
+  // ----------------------------------------------------
+  // 2. 共享教材下拉菜单（字帖与听写共用 TEXTBOOK_VOLUMES）
+  // ----------------------------------------------------
+  function populateGradeSelect(selectId, defaultId) {
+    var sel = $(selectId);
+    if (!sel) return;
+    sel.innerHTML = '';
+
+    var verifiedGroup = document.createElement('optgroup');
+    verifiedGroup.label = '已核对册次';
+    var soonGroup = document.createElement('optgroup');
+    soonGroup.label = '筹备中（暂未录入）';
+
+    TEXTBOOK_VOLUMES.forEach(function (v) {
+      var opt = document.createElement('option');
+      opt.value = v.id;
+      if (v.status === 'verified') {
+        opt.textContent = v.label + '（' + v.edition + ' · ' + v.writingCount + '写' + (v.recognitionCount ? '+' + v.recognitionCount + '认' : '') + '）';
+        if (v.id === defaultId) opt.selected = true;
+        verifiedGroup.appendChild(opt);
+      } else {
+        opt.textContent = v.label + '（筹备中）';
+        opt.disabled = true;
+        soonGroup.appendChild(opt);
+      }
+    });
+
+    sel.appendChild(verifiedGroup);
+    sel.appendChild(soonGroup);
+
+    var customOpt = document.createElement('option');
+    customOpt.value = 'custom';
+    customOpt.textContent = selectId === 'zt-grade' ? '自定义汉字（不限字数）' : '自定义听写词语';
+    sel.appendChild(customOpt);
+  }
+
+  function populateLessonSelect(gradeId, lessonSelectId) {
+    var lessonSel = $(lessonSelectId);
+    if (!lessonSel) return;
+    lessonSel.innerHTML = '';
+    if (gradeId === 'custom') {
+      var cOpt = document.createElement('option');
+      cOpt.value = 'custom';
+      cOpt.textContent = '自定义输入模式';
+      lessonSel.appendChild(cOpt);
+      lessonSel.disabled = true;
+      return;
+    }
+    var lessons = TEXTBOOK_HELPERS.getLessonsByVolume(gradeId);
+    if (lessons.length === 0) {
+      var emptyOpt = document.createElement('option');
+      emptyOpt.value = '';
+      emptyOpt.textContent = '该册筹备中';
+      lessonSel.appendChild(emptyOpt);
+      lessonSel.disabled = true;
+      return;
+    }
+    lessonSel.disabled = false;
+    lessons.forEach(function (l, idx) {
+      var opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = l.unit + ' · ' + l.title + '（' + l.items.length + '字）';
+      lessonSel.appendChild(opt);
+    });
+  }
+
+  function renderCoverageBar() {
+    var bar = $('zt-coverage-bar');
+    if (!bar) return;
+    var summary = TEXTBOOK_HELPERS.getSummary();
+    var volId = $('zt-grade').value;
+    var vol = TEXTBOOK_HELPERS.getVolumeById(volId);
+    var left = '<span><span class="badge badge-verified">已核对 ' + summary.verifiedVolumes + ' / ' + summary.totalVolumes + ' 册</span> '
+      + '共 ' + summary.totalLessons + ' 课/园地 · 写字表 ' + summary.totalWritingChars + ' 字'
+      + (summary.totalRecognitionChars ? ' + 会认字 ' + summary.totalRecognitionChars + ' 字' : '')
+      + ' · 其余册次筹备中</span>';
+    var right = vol
+      ? '<span class="text-xs text-muted">当前：' + vol.edition + ' · ' + vol.charTypeSummary + '</span>'
+      : '<span class="text-xs text-muted">自定义模式：完整保留全部输入汉字并自动分页</span>';
+    bar.innerHTML = left + right;
+  }
+
+  // ----------------------------------------------------
+  // 3. 生字帖模块
+  // ----------------------------------------------------
+  function onGradeChange() {
+    var grade = $('zt-grade').value;
+    var customWrap = $('zt-custom-wrap');
+    if (grade === 'custom') {
+      customWrap.classList.remove('hidden');
+    } else {
+      customWrap.classList.add('hidden');
+    }
+    populateLessonSelect(grade, 'zt-lesson');
+    renderZitie();
+  }
+  window.onGradeChange = onGradeChange;
+
+  function renderZitie() {
+    var grade = $('zt-grade').value;
+    var gridType = $('zt-grid-type').value;
+    var mode = $('zt-mode').value;
+    var pagesContainer = $('zt-pages-container');
+
+    var items = [];
+    var title = '小学语文同步生字练字帖';
+    var subtitle = '';
+
+    if (grade === 'custom') {
+      var raw = $('zt-custom-text').value;
+      items = ZitieEngine.parseCustomChars(raw);
+      title = '自定义汉字练字帖';
+      subtitle = items.length > 0 ? ('共 ' + items.length + ' 个汉字 · 自动分页排版') : '';
+    } else {
+      var vol = TEXTBOOK_HELPERS.getVolumeById(grade);
+      var lessons = TEXTBOOK_HELPERS.getLessonsByVolume(grade);
+      var idx = Number.parseInt($('zt-lesson').value, 10);
+      var curLesson = Number.isNaN(idx) ? lessons[0] : (lessons[idx] || lessons[0]);
+      if (vol && curLesson) {
+        items = curLesson.items.slice();
+        title = vol.label + ' · ' + curLesson.title;
+        subtitle = vol.edition + ' · ' + curLesson.unit + ' · 共 ' + items.length + ' 字';
+      }
+    }
+
+    currentZitieContext = { title: title, subtitle: subtitle, items: items };
+    renderCoverageBar();
+    showNotice('zt-status-msg', '');
+    pagesContainer.innerHTML = '';
+
+    if (items.length === 0) {
+      var empty = document.createElement('div');
+      empty.className = 'a4-sheet';
+      empty.innerHTML = '<div class="empty-state">'
+        + (grade === 'custom'
+          ? '请输入需要练习的汉字。输入为空时不会使用默认汉字替代。'
+          : '该册教材正在筹备中，请先选择已核对的册次或切换为「自定义汉字」。')
+        + '</div>';
+      pagesContainer.appendChild(empty);
+      return;
+    }
+
+    var pages = ZitieEngine.paginateItems(items, ZitieEngine.ROWS_PER_PAGE);
+    pages.forEach(function (pageItems, pIdx) {
+      var sheet = document.createElement('div');
+      sheet.className = 'a4-sheet';
+
+      var header = document.createElement('div');
+      header.className = 'sheet-header';
+      header.innerHTML = '<div>'
+        + '<h2 class="sheet-title kaiti-font">' + escapeHtml(title) + '</h2>'
+        + '<p class="sheet-subtitle">' + escapeHtml(subtitle) + '</p>'
+        + '</div>'
+        + '<div class="sheet-meta">'
+        + '<span>班级：________</span>'
+        + '<span>姓名：________</span>'
+        + '<span>第 ' + (pIdx + 1) + ' / ' + pages.length + ' 页</span>'
+        + '</div>';
+      sheet.appendChild(header);
+
+      var rowsWrap = document.createElement('div');
+      rowsWrap.className = 'zitie-rows';
+
+      pageItems.forEach(function (it) {
+        var row = document.createElement('div');
+        row.className = 'zitie-row';
+
+        var labelBox = document.createElement('div');
+        labelBox.className = 'zitie-label';
+        labelBox.innerHTML = '<div class="zitie-pinyin mono">' + escapeHtml(it.pinyin || '') + '</div>'
+          + '<div class="zitie-char-ref kaiti-font">' + escapeHtml(it.char) + '</div>';
+        row.appendChild(labelBox);
+
+        var gridWrap = document.createElement('div');
+        gridWrap.className = 'zitie-grid-wrap';
+
+        for (var c = 0; c < ZitieEngine.CELLS_PER_ROW; c++) {
+          var cell = document.createElement('div');
+          cell.className = 'grid-cell ' + (gridType === 'mi' ? 'grid-mi' : 'grid-tian');
+
+          if (gridType === 'mi') {
+            var d1 = document.createElement('div');
+            d1.className = 'grid-mi-diag1';
+            var d2 = document.createElement('div');
+            d2.className = 'grid-mi-diag2';
+            cell.appendChild(d1);
+            cell.appendChild(d2);
+          }
+
+          var span = null;
+          if (c === 0) {
+            span = document.createElement('span');
+            span.className = 'char-main char-solid';
+            span.textContent = it.char;
+          } else if (mode === 'trace-full' || (mode === 'trace-half' && c <= 3)) {
+            span = document.createElement('span');
+            span.className = 'char-main char-trace';
+            span.textContent = it.char;
+          }
+          if (span) cell.appendChild(span);
+          gridWrap.appendChild(cell);
+        }
+
+        row.appendChild(gridWrap);
+        rowsWrap.appendChild(row);
+      });
+
+      sheet.appendChild(rowsWrap);
+
+      var footer = document.createElement('div');
+      footer.className = 'sheet-footer';
+      footer.innerHTML = '<span>规范楷体：霞鹜文楷 GB Lite（SIL OFL 1.1）· 保持正确坐姿与握笔姿势</span>'
+        + '<span>第 ' + (pIdx + 1) + ' / ' + pages.length + ' 页</span>';
+      sheet.appendChild(footer);
+
+      pagesContainer.appendChild(sheet);
+    });
+  }
+  window.renderZitie = renderZitie;
+
+  async function handleExportZitiePdf() {
+    if (!currentZitieContext.items || currentZitieContext.items.length === 0) {
+      showNotice('zt-status-msg', '当前没有可导出的汉字，请先选择课程或输入汉字。', 'warn');
+      return;
+    }
+    var btn = $('zt-export-pdf');
+    btn.disabled = true;
+    showNotice('zt-status-msg', '正在本地生成 A4 矢量字帖 PDF（首次需读取本地楷体字体）...', 'info');
+    try {
+      var bytes = await PdfExporter.exportZitiePdf({
+        title: currentZitieContext.title,
+        subtitle: currentZitieContext.subtitle,
+        items: currentZitieContext.items,
+        gridType: $('zt-grid-type').value,
+        mode: $('zt-mode').value
+      });
+      var res = PdfExporter.downloadPdfBytes(bytes, '生字帖-' + currentZitieContext.items.length + '字.pdf');
+      if (res.ok) {
+        var extra = res.isWeChat ? '（检测到微信内置浏览器：若未自动开始下载，请点击右上角「...」→「在浏览器打开」后重试。）' : '';
+        showNotice('zt-status-msg', '已生成 A4 纵向矢量字帖 PDF（' + Math.round(bytes.length / 1024) + ' KB，共 ' + Math.ceil(currentZitieContext.items.length / 10) + ' 页）。' + extra, 'success');
+      } else {
+        showNotice('zt-status-msg', res.message, 'warn');
+      }
+    } catch (e) {
+      showNotice('zt-status-msg', e.message || '导出 PDF 失败，请改用浏览器打印。', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  window.handleExportZitiePdf = handleExportZitiePdf;
+
+  // ----------------------------------------------------
+  // 4. 口算练习模块
+  // ----------------------------------------------------
+  function populateMathTypes() {
+    var sel = $('math-type');
+    if (!sel) return;
+    sel.innerHTML = '';
+    var groups = {};
+    MathEngine.MATH_TYPES.forEach(function (t) {
+      if (!groups[t.group]) {
+        var og = document.createElement('optgroup');
+        og.label = t.group;
+        groups[t.group] = og;
+        sel.appendChild(og);
+      }
+      var opt = document.createElement('option');
+      opt.value = t.id;
+      opt.textContent = t.label;
+      if (t.id === '1-add-20') opt.selected = true;
+      groups[t.group].appendChild(opt);
+    });
+  }
+
+  function generateMathProblems() {
+    var type = $('math-type').value;
+    var count = Number.parseInt($('math-count').value, 10);
+    if (Number.isNaN(count) || count <= 0) count = 30;
+
+    try {
+      currentMathMeta = MathEngine.getTypeMeta(type);
+      currentMathProblems = MathEngine.generateMathSet(type, count);
+    } catch (e) {
+      currentMathProblems = [];
+      showNotice('math-status-msg', e.message, 'error');
+      return;
+    }
+
+    showNotice('math-status-msg', '');
+    $('math-type-desc').textContent = '题型说明：' + currentMathMeta.label + ' — ' + currentMathMeta.desc;
+    $('math-sheet-title').textContent = '小学数学口算练习：' + currentMathMeta.label + '（' + count + '题）';
+    $('math-sheet-desc').textContent = currentMathMeta.desc;
+    $('math-score-target').textContent = '对题：____ / ' + count;
+    $('math-answer-title').textContent = '口算参考答案卡：' + currentMathMeta.label + '（' + count + '题）';
+    $('math-answer-target').textContent = '正确：____ / ' + count;
+
+    var grid = $('math-problems-grid');
+    grid.className = 'math-grid mono' + (currentMathMeta.columns === 3 ? ' cols-3' : '');
+    grid.innerHTML = '';
+
+    currentMathProblems.forEach(function (p, i) {
+      var item = document.createElement('div');
+      item.className = 'math-item';
+      item.innerHTML = '<span class="math-idx">' + (i + 1) + '.</span>'
+        + '<span class="math-expr">' + escapeHtml(p.expr) + ' =</span>'
+        + '<span class="math-blank"></span>';
+      grid.appendChild(item);
+    });
+
+    var ansGrid = $('math-answers-grid');
+    ansGrid.innerHTML = '';
+    currentMathProblems.forEach(function (p, i) {
+      var a = document.createElement('div');
+      a.innerHTML = '<span class="text-muted">' + (i + 1) + '.</span> <b>' + escapeHtml(String(p.ans)) + '</b>';
+      ansGrid.appendChild(a);
+    });
+  }
+  window.generateMathProblems = generateMathProblems;
+
+  function toggleAnswers() {
+    var show = $('math-show-answers').checked;
+    var card = $('math-answers-card');
+    if (show) card.classList.remove('hidden');
+    else card.classList.add('hidden');
+  }
+  window.toggleAnswers = toggleAnswers;
+
+  async function handleExportMathQuestionsPdf() {
+    if (currentMathProblems.length === 0) return;
+    var btn = $('math-export-q-pdf');
+    btn.disabled = true;
+    showNotice('math-status-msg', '正在本地生成口算练习题 A4 PDF（不含答案）...', 'info');
+    try {
+      var bytes = await PdfExporter.exportMathQuestionsPdf({
+        title: '口算练习：' + currentMathMeta.label + '（' + currentMathProblems.length + '题）',
+        subtitle: currentMathMeta.desc + '（学生用，不含答案）',
+        problems: currentMathProblems,
+        columns: currentMathMeta.columns
+      });
+      var res = PdfExporter.downloadPdfBytes(bytes, '口算练习-' + currentMathMeta.id + '-' + currentMathProblems.length + '题.pdf');
+      if (res.ok) {
+        var extra = res.isWeChat ? '（检测到微信浏览器：若下载受限，请在系统浏览器打开后重试。）' : '';
+        showNotice('math-status-msg', '已导出学生用口算练习题 PDF（' + Math.round(bytes.length / 1024) + ' KB，不含答案）。' + extra, 'success');
+      } else {
+        showNotice('math-status-msg', res.message, 'warn');
+      }
+    } catch (e) {
+      showNotice('math-status-msg', e.message || '导出失败', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  window.handleExportMathQuestionsPdf = handleExportMathQuestionsPdf;
+
+  async function handleExportMathAnswersPdf() {
+    if (currentMathProblems.length === 0) return;
+    var btn = $('math-export-a-pdf');
+    btn.disabled = true;
+    showNotice('math-status-msg', '正在本地生成独立口算答案卡 A4 PDF...', 'info');
+    try {
+      var bytes = await PdfExporter.exportMathAnswersPdf({
+        title: '口算答案卡：' + currentMathMeta.label + '（' + currentMathProblems.length + '题）',
+        problems: currentMathProblems
+      });
+      var res = PdfExporter.downloadPdfBytes(bytes, '口算答案-' + currentMathMeta.id + '-' + currentMathProblems.length + '题.pdf');
+      if (res.ok) {
+        var extra = res.isWeChat ? '（检测到微信浏览器：若下载受限，请在系统浏览器打开后重试。）' : '';
+        showNotice('math-status-msg', '已导出独立分页答案卡 PDF（' + Math.round(bytes.length / 1024) + ' KB）。' + extra, 'success');
+      } else {
+        showNotice('math-status-msg', res.message, 'warn');
+      }
+    } catch (e) {
+      showNotice('math-status-msg', e.message || '导出失败', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  window.handleExportMathAnswersPdf = handleExportMathAnswersPdf;
+
+  // ----------------------------------------------------
+  // 5. 音频播放与报听写助手
+  // ----------------------------------------------------
+  var activePlayCancel = null;
+
+  function stopAllAudio() {
+    if (activePlayCancel) {
+      try { activePlayCancel(); } catch (_e) {}
+      activePlayCancel = null;
+    }
+    if (currentAudioEl) {
+      try {
+        currentAudioEl.onended = null;
+        currentAudioEl.onerror = null;
+        currentAudioEl.pause();
+        currentAudioEl.currentTime = 0;
+      } catch (_e) {}
+      currentAudioEl = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_e) {}
+    }
+  }
+
+  function playLocalAudioOnce(url, isCurrent) {
+    return new Promise(function (resolve, reject) {
+      if (!url) {
+        reject(new Error('无内置音频'));
+        return;
+      }
+      if (!isCurrent()) {
+        reject(new Error('CANCELLED'));
+        return;
+      }
+      var audio = new Audio(url);
+      currentAudioEl = audio;
+      var settled = false;
+      var watchdog = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          reject(new Error('本地音频播放超时'));
+        }
+      }, 10000);
+
+      activePlayCancel = function () {
+        if (!settled) {
+          settled = true;
+          clearTimeout(watchdog);
+          try {
+            audio.onended = null;
+            audio.onerror = null;
+            audio.pause();
+          } catch (_e) {}
+          reject(new Error('CANCELLED'));
+        }
+      };
+
+      audio.onended = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        if (currentAudioEl === audio) currentAudioEl = null;
+        resolve();
+      };
+      audio.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        if (currentAudioEl === audio) currentAudioEl = null;
+        reject(new Error('本地音频加载失败'));
+      };
+
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function (err) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(watchdog);
+          if (currentAudioEl === audio) currentAudioEl = null;
+          reject(err || new Error('浏览器阻止了自动播放'));
+        });
+      }
+    });
+  }
+
+  function playSpeechOnce(text, isCurrent) {
+    return new Promise(function (resolve, reject) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        reject(new Error('浏览器不支持语音合成'));
+        return;
+      }
+      if (!isCurrent()) {
+        reject(new Error('CANCELLED'));
+        return;
+      }
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      var zhVoice = voices.find(function (v) { return /^zh(-|_)?(CN|Hans)?/i.test(v.lang || ''); }) || null;
+      if (voices.length > 0 && !zhVoice) {
+        reject(new Error('未检测到中文语音包'));
+        return;
+      }
+
+      var settled = false;
+      var watchdog = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          try { window.speechSynthesis.cancel(); } catch (_e) {}
+          reject(new Error('浏览器语音播报未响应'));
+        }
+      }, 10000);
+
+      activePlayCancel = function () {
+        if (!settled) {
+          settled = true;
+          clearTimeout(watchdog);
+          try { window.speechSynthesis.cancel(); } catch (_e) {}
+          reject(new Error('CANCELLED'));
+        }
+      };
+
+      var utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'zh-CN';
+      utt.rate = 0.85;
+      utt.pitch = 1.0;
+      if (zhVoice) utt.voice = zhVoice;
+
+      utt.onend = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        resolve();
+      };
+      utt.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        reject(new Error('浏览器语音播报失败'));
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utt);
+      } catch (_e) {
+        if (!settled) {
+          settled = true;
+          clearTimeout(watchdog);
+          reject(new Error('无法启动浏览器语音'));
+        }
+      }
+    });
+  }
+
+  function waitMs(ms, isCurrent) {
+    return new Promise(function (resolve, reject) {
+      var tid = setTimeout(function () {
+        if (!isCurrent()) reject(new Error('CANCELLED'));
+        else resolve();
+      }, ms);
+      var prevCancel = activePlayCancel;
+      activePlayCancel = function () {
+        clearTimeout(tid);
+        if (prevCancel) prevCancel();
+        reject(new Error('CANCELLED'));
+      };
+    });
+  }
+
+  async function speakItemWithFallback(item, repeatCount, isCurrent, onDone, onError) {
+    var promptText = item.prompt || item.char;
+    for (var r = 0; r < repeatCount; r++) {
+      if (!isCurrent()) return;
+      var played = false;
+      var lastErr = '';
+
+      // 1. Prefer built-in local Mandarin MP3
+      if (item.audio) {
+        try {
+          await playLocalAudioOnce(item.audio, isCurrent);
+          played = true;
+        } catch (err) {
+          if (err && err.message === 'CANCELLED') return;
+          lastErr = err ? err.message : '本地音频不可用';
+        }
+      }
+
+      // 2. Fallback to browser Web Speech API
+      if (!played && isCurrent()) {
+        try {
+          await playSpeechOnce(promptText, isCurrent);
+          played = true;
+        } catch (err2) {
+          if (err2 && err2.message === 'CANCELLED') return;
+          lastErr = (lastErr ? lastErr + '；' : '') + (err2 ? err2.message : '浏览器语音不可用');
+        }
+      }
+
+      if (!played) {
+        if (!isCurrent()) return;
+        onError('音频不可用（' + (lastErr || '无法播放') + '）。已自动暂停，请检查音量/浏览器权限，或勾选下方「家长手动报读模式」。');
+        return;
+      }
+
+      if (r < repeatCount - 1 && isCurrent()) {
+        try {
+          await waitMs(1100, isCurrent);
+        } catch (_c) {
+          return;
+        }
+      }
+    }
+    if (isCurrent()) onDone();
+  }
+
+  function renderDictationUI(snap) {
+    var d = snap.display;
+    $('dic-progress-text').textContent = d.progressText;
+    $('dic-current-display').textContent = d.headline;
+    $('dic-status-sub').textContent = d.subText;
+    $('dic-progress-bar').style.width = d.progressPct + '%';
+    $('dic-screen').setAttribute('aria-label', d.ariaLabel);
+
+    var playBtn = $('dic-play-btn');
+    var playLabel = $('dic-play-label');
+    var iconHost = playBtn.querySelector('svg');
+    function setPlayIcon(name) {
+      if (!window.LocalIcons || !iconHost) return;
+      var nextIcon = LocalIcons.createSvg(name, 'icon-sm');
+      if (nextIcon && iconHost.parentNode) {
+        iconHost.parentNode.replaceChild(nextIcon, iconHost);
+        iconHost = nextIcon;
+      }
+    }
+    if (snap.status === 'playing') {
+      playLabel.textContent = '暂停听写';
+      playBtn.className = 'btn btn-amber btn-lg';
+      setPlayIcon('pause');
+    } else if (snap.status === 'paused') {
+      playLabel.textContent = '继续听写';
+      playBtn.className = 'btn btn-emerald btn-lg';
+      setPlayIcon('play');
+    } else if (snap.status === 'finished') {
+      playLabel.textContent = '重新开始';
+      playBtn.className = 'btn btn-emerald btn-lg';
+      setPlayIcon('play');
+    } else {
+      playLabel.textContent = '开始报听写';
+      playBtn.className = 'btn btn-emerald btn-lg';
+      setPlayIcon('play');
+    }
+
+    // Audio error banner
+    var errBox = $('dic-audio-error');
+    if (d.audioError) {
+      errBox.textContent = d.audioError;
+      errBox.classList.remove('hidden');
+    } else {
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
+    }
+
+    // Parent manual reading panel (ONLY when explicitly enabled by parent)
+    var parentPanel = $('dic-parent-panel');
+    if (d.parentManualMode && d.parentCurrentItem) {
+      var pi = d.parentCurrentItem;
+      parentPanel.innerHTML = '<strong>【家长报读提示 · 请勿展示给孩子】</strong> 第 '
+        + (snap.index + 1) + ' 题：'
+        + '<span class="kaiti-font" style="font-size:20px;font-weight:700;margin:0 6px;">' + escapeHtml(pi.char) + '</span>'
+        + (pi.pinyin ? '<span class="mono">(' + escapeHtml(pi.pinyin) + ')</span> ' : '')
+        + (pi.prompt ? '<span>组词：' + escapeHtml(pi.prompt) + '</span>' : '');
+      parentPanel.classList.remove('hidden');
+    } else {
+      parentPanel.classList.add('hidden');
+      parentPanel.innerHTML = '';
+    }
+
+    // Post-dictation ordered answer review
+    var reviewBox = $('dic-answer-review');
+    var ansList = $('dic-answer-list');
+    if (d.revealAnswers && d.answers.length > 0) {
+      var currentMistakes = new Set(mistakeStore.getAll());
+      ansList.innerHTML = '';
+      d.answers.forEach(function (ans) {
+        var row = document.createElement('label');
+        var checked = currentMistakes.has(ans.char);
+        row.className = 'dic-answer-item' + (checked ? ' is-mistake' : '');
+        row.innerHTML = '<span><b class="text-muted">' + ans.number + '.</b> '
+          + '<span class="kaiti-font" style="font-size:18px;font-weight:700;">' + escapeHtml(ans.char) + '</span> '
+          + (ans.pinyin ? '<span class="mono text-xs text-muted">' + escapeHtml(ans.pinyin) + '</span>' : '')
+          + (ans.phrase ? '<div class="text-xs text-muted">' + escapeHtml(ans.phrase) + '</div>' : '')
+          + '</span>'
+          + '<input type="checkbox" ' + (checked ? 'checked' : '') + ' aria-label="标记第' + ans.number + '题为错词">';
+        row.querySelector('input').addEventListener('change', function (ev) {
+          if (ev.target.checked) mistakeStore.add(ans.char);
+          else mistakeStore.remove(ans.char);
+          row.classList.toggle('is-mistake', ev.target.checked);
+          renderMistakeBox(snap);
+        });
+        ansList.appendChild(row);
+      });
+      reviewBox.classList.remove('hidden');
+    } else {
+      reviewBox.classList.add('hidden');
+      ansList.innerHTML = '';
+    }
+
+    renderMistakeBox(snap);
+  }
+
+  function renderMistakeBox(snap) {
+    var box = $('dic-mistake-box');
+    var hiddenNote = $('dic-mistake-hidden-note');
+    var list = mistakeStore.getAll();
+    var isActive = snap.status === 'playing' || snap.status === 'paused';
+
+    // Hide existing mistakes during active dictation so they cannot leak answers
+    if (isActive && list.length > 0) {
+      box.classList.add('hidden');
+      hiddenNote.classList.remove('hidden');
+      return;
+    }
+
+    hiddenNote.classList.add('hidden');
+    if (list.length === 0) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    box.classList.remove('hidden');
+    $('dic-mistake-count').textContent = String(list.length);
+    var storageNote = $('dic-mistake-storage-note');
+    storageNote.classList.toggle('hidden', mistakeStore.isPersistent());
+
+    var tags = $('dic-mistake-tags');
+    tags.innerHTML = '';
+    list.forEach(function (w) {
+      var tag = document.createElement('span');
+      tag.className = 'mistake-tag';
+      var text = document.createElement('span');
+      text.textContent = w;
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.textContent = '×';
+      rm.setAttribute('aria-label', '移除错词 ' + w);
+      rm.onclick = function () {
+        mistakeStore.remove(w);
+        renderDictationUI(dictation.getSnapshot());
+      };
+      tag.appendChild(text);
+      tag.appendChild(rm);
+      tags.appendChild(tag);
+    });
+  }
+
+  function onDicGradeChange() {
+    var g = $('dic-grade').value;
+    var customBox = $('dic-custom-box');
+    if (g === 'custom') customBox.classList.remove('hidden');
+    else customBox.classList.add('hidden');
+    populateLessonSelect(g, 'dic-lesson');
+    loadDicWords();
+  }
+  window.onDicGradeChange = onDicGradeChange;
+
+  function onDicConfigChange() {
+    dictation.configure({
+      repeatCount: $('dic-repeat').value,
+      intervalSeconds: $('dic-interval').value
+    });
+  }
+  window.onDicConfigChange = onDicConfigChange;
+
+  function loadDicWords() {
+    var g = $('dic-grade').value;
+    var items = [];
+    if (g === 'custom') {
+      items = DictationEngine.parseCustomDictationWords($('dic-custom-words').value);
+    } else {
+      var lessons = TEXTBOOK_HELPERS.getLessonsByVolume(g);
+      var idx = Number.parseInt($('dic-lesson').value, 10);
+      var cur = Number.isNaN(idx) ? lessons[0] : (lessons[idx] || lessons[0]);
+      items = cur ? cur.items.slice() : [];
+    }
+    dictation.configure({
+      repeatCount: $('dic-repeat').value,
+      intervalSeconds: $('dic-interval').value
+    });
+    dictation.setItems(items);
+  }
+  window.loadDicWords = loadDicWords;
+
+  function toggleDictation() {
+    onDicConfigChange();
+    dictation.toggle();
+  }
+  window.toggleDictation = toggleDictation;
+
+  function dicPrev() { dictation.prev(); }
+  window.dicPrev = dicPrev;
+
+  function dicNext() { dictation.next(); }
+  window.dicNext = dicNext;
+
+  function dicReplayCurrent() {
+    onDicConfigChange();
+    dictation.replay();
+  }
+  window.dicReplayCurrent = dicReplayCurrent;
+
+  function dicFinishNow() { dictation.finish(); }
+  window.dicFinishNow = dicFinishNow;
+
+  function onToggleParentManualMode() {
+    dictation.setParentManualMode($('dic-parent-manual-toggle').checked);
+  }
+  window.onToggleParentManualMode = onToggleParentManualMode;
+
+  async function dicPreviewAudio() {
+    // Explicit user gesture preview: plays a fixed neutral word or first item's audio check
+    stopAllAudio();
+    var items = dictation.getItems();
+    var sample = items.length > 0 ? items[0] : null;
+    var errBox = $('dic-audio-error');
+    var active = true;
+    try {
+      if (sample && sample.audio) {
+        await playLocalAudioOnce(sample.audio, function () { return active; });
+      } else {
+        await playSpeechOnce('春天', function () { return active; });
+      }
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
+    } catch (err) {
+      if (err && err.message === 'CANCELLED') return;
+      errBox.textContent = '试听失败：' + (err.message || '音频不可用') + '。请检查设备音量或使用「家长手动报读模式」。';
+      errBox.classList.remove('hidden');
+    }
+  }
+  window.dicPreviewAudio = dicPreviewAudio;
+
+  function clearAllMistakes() {
+    mistakeStore.clear();
+    renderDictationUI(dictation.getSnapshot());
+  }
+  window.clearAllMistakes = clearAllMistakes;
+
+  function exportMistakeToZitie() {
+    var list = mistakeStore.getAll();
+    if (list.length === 0) return;
+    switchTab('zitie');
+    $('zt-grade').value = 'custom';
+    onGradeChange();
+    $('zt-custom-text').value = list.join(' ');
+    renderZitie();
+  }
+  window.exportMistakeToZitie = exportMistakeToZitie;
+
+  // ----------------------------------------------------
+  // 6. 数学概念具象化实验室
+  // ----------------------------------------------------
+  function updateClockFromSlider() {
+    var totalMin = Number.parseInt($('clock-slider').value, 10) || 0;
+    var hours = Math.floor(totalMin / 60) % 12;
+    var minutes = totalMin % 60;
+    var hh = String(hours === 0 ? 12 : hours).padStart(2, '0');
+    var mm = String(minutes).padStart(2, '0');
+    $('clock-time-text').textContent = hh + ':' + mm;
+
+    var minuteAngle = minutes * 6;
+    var hourAngle = (hours + minutes / 60) * 30;
+    var diff = Math.abs(minuteAngle - hourAngle);
+    if (diff > 180) diff = 360 - diff;
+    diff = Math.round(diff);
+
+    var desc = diff + '°';
+    if (diff === 90) desc += ' (直角)';
+    else if (diff === 0) desc += ' (重合)';
+    else if (diff < 90) desc += ' (锐角)';
+    else if (diff === 180) desc += ' (平角)';
+    else desc += ' (钝角)';
+    $('clock-angle-text').textContent = desc;
+
+    $('clock-hour-hand').setAttribute('transform', 'rotate(' + hourAngle + ' 100 100)');
+    $('clock-minute-hand').setAttribute('transform', 'rotate(' + minuteAngle + ' 100 100)');
+  }
+  window.updateClockFromSlider = updateClockFromSlider;
+
+  function updateFraction() {
+    var denom = Number.parseInt($('frac-denom').value, 10) || 4;
+    var numInput = $('frac-num');
+    numInput.max = String(denom);
+    if (Number.parseInt(numInput.value, 10) > denom) numInput.value = String(denom);
+    var num = Number.parseInt(numInput.value, 10) || 1;
+
+    $('frac-denom-text').textContent = denom + ' 份';
+    $('frac-num-text').textContent = num + ' 份';
+    $('frac-display-val').textContent = num + ' / ' + denom;
+    $('frac-percent-val').textContent = Math.round((num / denom) * 100) + '%';
+
+    var svg = $('fraction-svg');
+    svg.innerHTML = '';
+    var cx = 100, cy = 100, r = 85;
+    for (var i = 0; i < denom; i++) {
+      var sA = (i * 360 / denom) - 90;
+      var eA = ((i + 1) * 360 / denom) - 90;
+      var x1 = cx + r * Math.cos(Math.PI * sA / 180);
+      var y1 = cy + r * Math.sin(Math.PI * sA / 180);
+      var x2 = cx + r * Math.cos(Math.PI * eA / 180);
+      var y2 = cy + r * Math.sin(Math.PI * eA / 180);
+      var largeArc = (eA - sA > 180) ? 1 : 0;
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M ' + cx + ' ' + cy + ' L ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2 + ' Z');
+      path.setAttribute('fill', i < num ? '#10b981' : '#f1f5f9');
+      path.setAttribute('stroke', '#ffffff');
+      path.setAttribute('stroke-width', '2');
+      svg.appendChild(path);
+    }
+    var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', String(cx));
+    dot.setAttribute('cy', String(cy));
+    dot.setAttribute('r', '8');
+    dot.setAttribute('fill', '#ffffff');
+    svg.appendChild(dot);
+  }
+  window.updateFraction = updateFraction;
+
+  function solveJiTu() {
+    var heads = Number.parseInt($('jr-heads').value, 10) || 8;
+    var legs = Number.parseInt($('jr-legs').value, 10) || 26;
+    var box = $('jr-solution');
+    var fakeLegs = heads * 2;
+    var diffLegs = legs - fakeLegs;
+    if (legs % 2 !== 0 || legs < heads * 2 || legs > heads * 4) {
+      box.innerHTML = '输入有误：脚数应为偶数，且介于 ' + (heads * 2) + ' ~ ' + (heads * 4) + ' 之间。';
+      return;
+    }
+    var rabbits = diffLegs / 2;
+    var chickens = heads - rabbits;
+    box.innerHTML = '<b>结果：兔子 ' + rabbits + ' 只，小鸡 ' + chickens + ' 只</b>'
+      + '<ol style="margin:6px 0 0;padding-left:18px;font-size:12px;">'
+      + '<li>假设全是鸡：' + heads + ' × 2 = <b>' + fakeLegs + '</b> 只脚</li>'
+      + '<li>多出的脚数：' + legs + ' - ' + fakeLegs + ' = <b>' + diffLegs + '</b> 只脚</li>'
+      + '<li>兔子只数：' + diffLegs + ' ÷ 2 = <b>' + rabbits + '</b> 只</li>'
+      + '<li>小鸡只数：' + heads + ' - ' + rabbits + ' = <b>' + chickens + '</b> 只</li>'
+      + '</ol>';
+  }
+  window.solveJiTu = solveJiTu;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // ----------------------------------------------------
+  // 7. 初始化
+  // ----------------------------------------------------
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.LocalIcons) LocalIcons.renderIcons();
+
+    dictation = DictationEngine.createDictationController({
+      speakItem: speakItemWithFallback,
+      cancelSpeech: stopAllAudio,
+      onUpdate: renderDictationUI
+    });
+
+    populateGradeSelect('zt-grade', 'g1s');
+    populateGradeSelect('dic-grade', 'g1s');
+    populateMathTypes();
+
+    onGradeChange();
+    onDicGradeChange();
+    generateMathProblems();
     updateClockFromSlider();
     updateFraction();
     solveJiTu();
-  }
-}
-
-// ----------------------------------------------------
-// 3. 生字帖模块 (Zitie Module)
-// ----------------------------------------------------
-function onGradeChange() {
-  const grade = document.getElementById('zt-grade').value;
-  const lessonSelect = document.getElementById('zt-lesson');
-  const customWrap = document.getElementById('zt-custom-wrap');
-
-  if (grade === 'custom') {
-    lessonSelect.innerHTML = '<option value="custom">自定义输入模式</option>';
-    lessonSelect.disabled = true;
-    customWrap.classList.remove('hidden');
-  } else {
-    customWrap.classList.add('hidden');
-    lessonSelect.disabled = false;
-    lessonSelect.innerHTML = '';
-    const lessons = TEXTBOOK_DATA[grade] || [];
-    lessons.forEach((l, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = l.title;
-      lessonSelect.appendChild(opt);
-    });
-  }
-  renderZitie();
-}
-
-function onLessonChange() {
-  renderZitie();
-}
-
-function renderZitie() {
-  const grade = document.getElementById('zt-grade').value;
-  const container = document.getElementById('zt-rows-container');
-  const gridType = document.getElementById('zt-grid-type').value; // 'mi' or 'tian'
-  const mode = document.getElementById('zt-mode').value; // 'trace-half', 'trace-full', 'blank'
-
-  let words = [];
-  let pinyins = [];
-  let title = "部编人教版小学语文 · 同步生字练字帖";
-  let subtitle = "规范汉字每日书写打卡";
-
-  if (grade === 'custom') {
-    const raw = document.getElementById('zt-custom-text').value.trim() || "好好学习天天向上";
-    // 过滤只保留汉字
-    const chars = raw.match(/[\u4e00-\u9fa5]/g) || ["好", "学", "习"];
-    words = chars.slice(0, 10);
-    pinyins = words.map(() => "");
-    title = "自定义精选题集 · 汉字描红练字帖";
-    subtitle = `共选取 ${words.length} 个汉字 · 建议每字练满一整行`;
-  } else {
-    const lessons = TEXTBOOK_DATA[grade] || [];
-    const lessonIdx = parseInt(document.getElementById('zt-lesson').value) || 0;
-    const curLesson = lessons[lessonIdx] || lessons[0];
-    if (curLesson) {
-      words = curLesson.words;
-      pinyins = curLesson.pinyin || [];
-      title = `部编人教版语文 · ${document.getElementById('zt-grade').selectedOptions[0].text}`;
-      subtitle = `${curLesson.title} · 生字书写每日训练`;
-    }
-  }
-
-  document.getElementById('zt-print-title').textContent = title;
-  document.getElementById('zt-print-subtitle').textContent = subtitle;
-
-  container.innerHTML = '';
-
-  words.forEach((char, idx) => {
-    const py = pinyins[idx] || "";
-    const row = document.createElement('div');
-    row.className = "flex items-center space-x-2 pb-2 border-b border-slate-100 last:border-b-0";
-
-    // 左侧汉字标签
-    const labelBox = document.createElement('div');
-    labelBox.className = "w-16 sm:w-20 text-center flex-shrink-0";
-    labelBox.innerHTML = `
-      <div class="text-xs text-rose-600 font-mono font-medium">${py}</div>
-      <div class="text-2xl font-bold text-slate-800 kaiti-font leading-tight">${char}</div>
-    `;
-    row.appendChild(labelBox);
-
-    // 格子容器 (一行 7 个格子)
-    const gridWrap = document.createElement('div');
-    gridWrap.className = "flex flex-wrap sm:flex-nowrap";
-
-    const totalCells = 7;
-    for (let c = 0; c < totalCells; c++) {
-      const cell = document.createElement('div');
-      cell.className = `grid-cell ${gridType === 'mi' ? 'grid-mi' : 'grid-tian'}`;
-
-      if (gridType === 'mi') {
-        const d1 = document.createElement('div');
-        d1.className = 'grid-mi-diag1';
-        const d2 = document.createElement('div');
-        d2.className = 'grid-mi-diag2';
-        cell.appendChild(d1);
-        cell.appendChild(d2);
-      }
-
-      // 决定格子中是否放字
-      let charSpan = null;
-      if (c === 0) {
-        // 第一格：实心标准示范
-        charSpan = document.createElement('span');
-        charSpan.className = 'char-main char-solid';
-        charSpan.textContent = char;
-      } else if (mode === 'trace-full') {
-        // 全行描红
-        charSpan = document.createElement('span');
-        charSpan.className = 'char-main char-trace';
-        charSpan.textContent = char;
-      } else if (mode === 'trace-half') {
-        // 前 3 格描红，后面空白
-        if (c <= 3) {
-          charSpan = document.createElement('span');
-          charSpan.className = 'char-main char-trace';
-          charSpan.textContent = char;
-        }
-      }
-      // blank 模式：除了第0格，全部空白
-
-      if (charSpan) cell.appendChild(charSpan);
-      gridWrap.appendChild(cell);
-    }
-
-    row.appendChild(gridWrap);
-    container.appendChild(row);
   });
-}
-
-// ----------------------------------------------------
-// 4. 口算 100 题与答案生成器 (Math Module)
-// ----------------------------------------------------
-let currentMathProblems = [];
-
-function generateMathProblems() {
-  const type = document.getElementById('math-type').value;
-  const count = parseInt(document.getElementById('math-count').value) || 100;
-  const container = document.getElementById('math-problems-grid');
-  const answersGrid = document.getElementById('math-answers-grid');
-
-  currentMathProblems = [];
-
-  for (let i = 0; i < count; i++) {
-    let prob = createMathItem(type);
-    currentMathProblems.push(prob);
-  }
-
-  // 渲染题目
-  container.innerHTML = '';
-  currentMathProblems.forEach((p, index) => {
-    const item = document.createElement('div');
-    item.className = "flex items-center justify-between py-1.5 px-2 bg-slate-50/50 sm:bg-transparent rounded border border-slate-100 sm:border-0";
-    item.innerHTML = `
-      <span class="text-xs text-slate-400 font-sans w-6 flex-shrink-0">${index + 1}.</span>
-      <span class="font-semibold text-slate-800 tracking-wide flex-1">${p.expr} = </span>
-      <span class="w-10 border-b border-slate-400 inline-block text-center text-indigo-600 font-bold"></span>
-    `;
-    container.appendChild(item);
-  });
-
-  // 渲染答案卡
-  answersGrid.innerHTML = '';
-  currentMathProblems.forEach((p, idx) => {
-    const ansItem = document.createElement('div');
-    ansItem.innerHTML = `<span class="text-slate-400 text-[10px]">${idx + 1}:</span> <b>${p.ans}</b>`;
-    answersGrid.appendChild(ansItem);
-  });
-
-  // 更新标题描述
-  document.getElementById('math-sheet-title').textContent = `小学数学口算打卡速算卡 (${count}题)`;
-}
-
-function createMathItem(type) {
-  let a, b, op, expr, ans;
-
-  if (type === '1-add-10') {
-    op = Math.random() > 0.5 ? '+' : '-';
-    if (op === '+') {
-      a = Math.floor(Math.random() * 8) + 1;
-      b = Math.floor(Math.random() * (10 - a)) + 1;
-      ans = a + b;
-    } else {
-      a = Math.floor(Math.random() * 9) + 2;
-      b = Math.floor(Math.random() * (a - 1)) + 1;
-      ans = a - b;
-    }
-  } else if (type === '1-add-20') {
-    op = Math.random() > 0.5 ? '+' : '-';
-    if (op === '+') {
-      // 进位加法凑十
-      a = Math.floor(Math.random() * 9) + 2;
-      b = Math.floor(Math.random() * (19 - a)) + 1;
-      ans = a + b;
-    } else {
-      // 退位减法破十
-      a = Math.floor(Math.random() * 9) + 11;
-      b = Math.floor(Math.random() * 9) + 1;
-      ans = a - b;
-    }
-  } else if (type === '1-mix-20') {
-    a = Math.floor(Math.random() * 8) + 3;
-    b = Math.floor(Math.random() * 6) + 1;
-    let c = Math.floor(Math.random() * 5) + 1;
-    let sign1 = Math.random() > 0.5 ? '+' : '-';
-    let sign2 = Math.random() > 0.5 ? '+' : '-';
-    let mid = sign1 === '+' ? a + b : a - b;
-    if (mid < 0) { mid = a + b; sign1 = '+'; }
-    if (sign2 === '-' && mid - c < 0) sign2 = '+';
-    ans = sign2 === '+' ? mid + c : mid - c;
-    return { expr: `${a} ${sign1} ${b} ${sign2} ${c}`, ans };
-  } else if (type === '2-add-100') {
-    op = Math.random() > 0.5 ? '+' : '-';
-    if (op === '+') {
-      a = Math.floor(Math.random() * 50) + 10;
-      b = Math.floor(Math.random() * (99 - a)) + 1;
-      ans = a + b;
-    } else {
-      a = Math.floor(Math.random() * 70) + 25;
-      b = Math.floor(Math.random() * (a - 10)) + 5;
-      ans = a - b;
-    }
-  } else if (type === '2-mult-table') {
-    a = Math.floor(Math.random() * 9) + 1;
-    b = Math.floor(Math.random() * 9) + 1;
-    op = '×';
-    ans = a * b;
-  } else if (type === '2-div-table') {
-    b = Math.floor(Math.random() * 8) + 2;
-    ans = Math.floor(Math.random() * 9) + 1;
-    a = b * ans;
-    op = '÷';
-  } else if (type === '3-mult-2x1') {
-    a = Math.floor(Math.random() * 80) + 12;
-    b = Math.floor(Math.random() * 7) + 2;
-    op = '×';
-    ans = a * b;
-  } else if (type === '3-div-remain') {
-    b = Math.floor(Math.random() * 7) + 3;
-    let q = Math.floor(Math.random() * 8) + 2;
-    let r = Math.floor(Math.random() * (b - 1)) + 1;
-    a = b * q + r;
-    return { expr: `${a} ÷ ${b}`, ans: `${q}余${r}` };
-  } else {
-    // 默认两位数运算
-    a = Math.floor(Math.random() * 40) + 10;
-    b = Math.floor(Math.random() * 40) + 5;
-    op = '+';
-    ans = a + b;
-  }
-
-  expr = `${a} ${op} ${b}`;
-  return { expr, ans };
-}
-
-function toggleAnswers() {
-  const show = document.getElementById('math-show-answers').checked;
-  const card = document.getElementById('math-answers-card');
-  if (show) card.classList.remove('hidden');
-  else card.classList.add('hidden');
-}
-
-// ----------------------------------------------------
-// 5. 自动标准普通话报听写引擎 (Dictation Module)
-// ----------------------------------------------------
-let dicWords = [];
-let dicIndex = 0;
-let isDicPlaying = false;
-let dicTimer = null;
-let mistakeWords = new Set();
-
-function onDicGradeChange() {
-  const g = document.getElementById('dic-grade').value;
-  const lessonSelect = document.getElementById('dic-lesson');
-  const customBox = document.getElementById('dic-custom-box');
-
-  if (g === 'custom') {
-    lessonSelect.disabled = true;
-    lessonSelect.innerHTML = '<option>手动输入模式</option>';
-    customBox.classList.remove('hidden');
-  } else {
-    lessonSelect.disabled = false;
-    customBox.classList.add('hidden');
-    lessonSelect.innerHTML = '';
-    const lessons = TEXTBOOK_DATA[g] || [];
-    lessons.forEach((l, idx) => {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = l.title;
-      lessonSelect.appendChild(opt);
-    });
-  }
-  loadDicWords();
-}
-
-function onDicLessonChange() {
-  loadDicWords();
-}
-
-function loadDicWords() {
-  const g = document.getElementById('dic-grade').value;
-  if (g === 'custom') {
-    const raw = document.getElementById('dic-custom-words').value.trim() || "春风 飞入 花草 左右 阳光 红花 清水";
-    dicWords = raw.split(/\s+/).filter(Boolean);
-  } else {
-    const lessons = TEXTBOOK_DATA[g] || [];
-    const idx = parseInt(document.getElementById('dic-lesson').value) || 0;
-    const cur = lessons[idx] || lessons[0];
-    dicWords = cur ? cur.words : ["春", "风", "花", "雪"];
-  }
-
-  dicIndex = 0;
-  updateDicUI();
-}
-
-function updateDicUI() {
-  if (dicWords.length === 0) return;
-  const currentWord = dicWords[dicIndex] || "";
-  document.getElementById('dic-current-display').textContent = currentWord;
-  document.getElementById('dic-progress-text').textContent = `第 ${dicIndex + 1} / ${dicWords.length} 个词`;
-  document.getElementById('dic-pinyin-display').textContent = `准备书写，听清发音`;
-  
-  const pct = Math.round(((dicIndex + 1) / dicWords.length) * 100);
-  document.getElementById('dic-progress-bar').style.width = `${pct}%`;
-}
-
-function toggleDictation() {
-  if (isDicPlaying) {
-    pauseDictation();
-  } else {
-    startDictation();
-  }
-}
-
-function startDictation() {
-  if (dicWords.length === 0) loadDicWords();
-  isDicPlaying = true;
-  document.getElementById('dic-play-label').textContent = "暂停听写";
-  document.getElementById('dic-play-btn').className = "px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center space-x-2";
-  playCurrentWord();
-}
-
-function pauseDictation() {
-  isDicPlaying = false;
-  if (dicTimer) clearTimeout(dicTimer);
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  document.getElementById('dic-play-label').textContent = "继续听写";
-  document.getElementById('dic-play-btn').className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-md transition-all flex items-center space-x-2";
-}
-
-function playCurrentWord() {
-  if (!isDicPlaying) return;
-  if (dicIndex >= dicWords.length) {
-    // 听写完成
-    isDicPlaying = false;
-    document.getElementById('dic-current-display').textContent = "🎉 听写完成！";
-    document.getElementById('dic-pinyin-display').textContent = "请家长核对批改或查看错词记录";
-    document.getElementById('dic-play-label').textContent = "重新开始";
-    return;
-  }
-
-  updateDicUI();
-  const word = dicWords[dicIndex];
-  const repeatCount = parseInt(document.getElementById('dic-repeat').value) || 2;
-  const intervalSeconds = parseInt(document.getElementById('dic-interval').value) || 8;
-
-  speakWord(word, repeatCount, () => {
-    if (!isDicPlaying) return;
-    if (intervalSeconds > 0) {
-      document.getElementById('dic-pinyin-display').textContent = `书写等待中 (${intervalSeconds}秒)...`;
-      dicTimer = setTimeout(() => {
-        dicIndex++;
-        playCurrentWord();
-      }, intervalSeconds * 1000);
-    } else {
-      document.getElementById('dic-pinyin-display').textContent = `手动模式：写完后点击【下一词】`;
-    }
-  });
-}
-
-function speakWord(text, times, onFinish) {
-  if (!('speechSynthesis' in window)) {
-    alert("您的浏览器暂不支持系统语音合成，请在 Chrome 或微信内置浏览器中打开。");
-    if (onFinish) onFinish();
-    return;
-  }
-
-  let count = 0;
-  function speakOnce() {
-    count++;
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'zh-CN';
-    utterance.rate = 0.85; // 稍微放慢语速适合小学生
-    utterance.pitch = 1.0;
-
-    utterance.onend = () => {
-      if (count < times && isDicPlaying) {
-        setTimeout(speakOnce, 1200); // 重复间隔1.2秒
-      } else {
-        if (onFinish) onFinish();
-      }
-    };
-    window.speechSynthesis.speak(utterance);
-  }
-
-  speakOnce();
-}
-
-function dicNext() {
-  if (dicIndex < dicWords.length - 1) {
-    dicIndex++;
-    updateDicUI();
-    if (isDicPlaying) {
-      if (dicTimer) clearTimeout(dicTimer);
-      playCurrentWord();
-    }
-  }
-}
-
-function dicPrev() {
-  if (dicIndex > 0) {
-    dicIndex--;
-    updateDicUI();
-    if (isDicPlaying) {
-      if (dicTimer) clearTimeout(dicTimer);
-      playCurrentWord();
-    }
-  }
-}
-
-function markCurrentAsMistake() {
-  const cur = dicWords[dicIndex];
-  if (!cur) return;
-  mistakeWords.add(cur);
-  const mistakeBox = document.getElementById('dic-mistake-box');
-  const mistakeCount = document.getElementById('dic-mistake-count');
-  const mistakeTags = document.getElementById('dic-mistake-tags');
-
-  mistakeBox.classList.remove('hidden');
-  mistakeCount.textContent = mistakeWords.size;
-
-  mistakeTags.innerHTML = '';
-  mistakeWords.forEach(w => {
-    const tag = document.createElement('span');
-    tag.className = "bg-rose-100 text-rose-800 px-2.5 py-1 rounded-lg border border-rose-200";
-    tag.textContent = w;
-    mistakeTags.appendChild(tag);
-  });
-}
-
-function exportMistakeToZitie() {
-  if (mistakeWords.size === 0) return;
-  switchTab('zitie');
-  document.getElementById('zt-grade').value = 'custom';
-  onGradeChange();
-  document.getElementById('zt-custom-text').value = Array.from(mistakeWords).join(' ');
-  renderZitie();
-}
-
-// ----------------------------------------------------
-// 6. 数学概念具象化实验室 (Math Lab Module)
-// ----------------------------------------------------
-// 实验 1: 钟表与角度
-function updateClockFromSlider() {
-  const totalMin = parseInt(document.getElementById('clock-slider').value) || 0;
-  const hours = Math.floor(totalMin / 60) % 12;
-  const minutes = totalMin % 60;
-
-  const hh = String(hours === 0 ? 12 : hours).padStart(2, '0');
-  const mm = String(minutes).padStart(2, '0');
-  document.getElementById('clock-time-text').textContent = `${hh}:${mm}`;
-
-  // 角度计算
-  const minuteAngle = minutes * 6; // 每分钟6度
-  const hourAngle = (hours + minutes / 60) * 30; // 每小时30度
-
-  // 两针夹角 (小于等于180度)
-  let diff = Math.abs(minuteAngle - hourAngle);
-  if (diff > 180) diff = 360 - diff;
-  diff = Math.round(diff);
-
-  let angleDesc = `${diff}°`;
-  if (diff === 90) angleDesc += " (直角)";
-  else if (diff < 90) angleDesc += " (锐角)";
-  else if (diff === 180) angleDesc += " (平角)";
-  else angleDesc += " (钝角)";
-
-  document.getElementById('clock-angle-text').textContent = angleDesc;
-
-  // 旋转 SVG 指针
-  const hHand = document.getElementById('clock-hour-hand');
-  const mHand = document.getElementById('clock-minute-hand');
-  if (hHand && mHand) {
-    hHand.setAttribute('transform', `rotate(${hourAngle} 100 100)`);
-    mHand.setAttribute('transform', `rotate(${minuteAngle} 100 100)`);
-  }
-}
-
-// 实验 2: 分数切饼
-function updateFraction() {
-  const denom = parseInt(document.getElementById('frac-denom').value) || 4;
-  const numInput = document.getElementById('frac-num');
-  numInput.max = denom;
-  if (parseInt(numInput.value) > denom) numInput.value = denom;
-  const num = parseInt(numInput.value) || 1;
-
-  document.getElementById('frac-denom-text').textContent = `${denom} 份`;
-  document.getElementById('frac-num-text').textContent = `${num} 份`;
-  document.getElementById('frac-display-val').textContent = `${num} / ${denom}`;
-  const pct = Math.round((num / denom) * 100);
-  document.getElementById('frac-percent-val').textContent = `${pct}%`;
-
-  // 绘制 SVG 扇区
-  const svg = document.getElementById('fraction-svg');
-  svg.innerHTML = '';
-  const cx = 100, cy = 100, r = 85;
-
-  for (let i = 0; i < denom; i++) {
-    const startAngle = (i * 360 / denom) - 90;
-    const endAngle = ((i + 1) * 360 / denom) - 90;
-    const isSelected = i < num;
-
-    const x1 = cx + r * Math.cos(Math.PI * startAngle / 180);
-    const y1 = cy + r * Math.sin(Math.PI * startAngle / 180);
-    const x2 = cx + r * Math.cos(Math.PI * endAngle / 180);
-    const y2 = cy + r * Math.sin(Math.PI * endAngle / 180);
-
-    const largeArc = (endAngle - startAngle > 180) ? 1 : 0;
-    const pathD = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
-
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', pathD);
-    path.setAttribute('fill', isSelected ? '#10b981' : '#f1f5f9');
-    path.setAttribute('stroke', '#ffffff');
-    path.setAttribute('stroke-width', '2');
-    svg.appendChild(path);
-  }
-
-  // 中心圆点装饰
-  const centerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  centerCircle.setAttribute('cx', cx);
-  centerCircle.setAttribute('cy', cy);
-  centerCircle.setAttribute('r', '8');
-  centerCircle.setAttribute('fill', '#ffffff');
-  svg.appendChild(centerCircle);
-}
-
-// 实验 3: 鸡兔同笼
-function solveJiTu() {
-  const heads = parseInt(document.getElementById('jr-heads').value) || 8;
-  const legs = parseInt(document.getElementById('jr-legs').value) || 26;
-  const solBox = document.getElementById('jr-solution');
-
-  // 鸡2只脚，兔4只脚
-  // 假设全是鸡：脚 = heads * 2
-  const fakeLegs = heads * 2;
-  const diffLegs = legs - fakeLegs;
-
-  if (legs % 2 !== 0 || legs < heads * 2 || legs > heads * 4) {
-    solBox.innerHTML = `<span class="text-rose-600 font-bold">⚠️ 无效输入：脚数必须是偶数，且需在 ${heads * 2} ~ ${heads * 4} 只之间。</span>`;
-    return;
-  }
-
-  const rabbits = diffLegs / 2;
-  const chickens = heads - rabbits;
-
-  solBox.innerHTML = `
-    <div class="font-bold text-amber-900 border-b border-amber-200/60 pb-1 mb-1">
-      计算结果：兔子 <b>${rabbits}</b> 只，小鸡 <b>${chickens}</b> 只
-    </div>
-    <ol class="list-decimal list-inside space-y-1 text-slate-600">
-      <li><b>假设全是鸡</b>：${heads} 只鸡共有 ${heads} × 2 = <b>${fakeLegs}</b> 只脚。</li>
-      <li><b>对比实际脚数</b>：多出了 ${legs} - ${fakeLegs} = <b>${diffLegs}</b> 只脚。</li>
-      <li><b>把鸡变成兔子</b>：每只兔子多 2 只脚，故兔有 ${diffLegs} ÷ 2 = <b>${rabbits}</b> 只。</li>
-      <li><b>求出鸡的数量</b>：${heads} - ${rabbits} = <b>${chickens}</b> 只鸡。</li>
-    </ol>
-  `;
-}
-
-// ----------------------------------------------------
-// 7. 页面初始加载执行
-// ----------------------------------------------------
-window.addEventListener('DOMContentLoaded', () => {
-  onGradeChange();
-  onDicGradeChange();
-  generateMathProblems();
-  updateClockFromSlider();
-  updateFraction();
-  solveJiTu();
-});
+})();
