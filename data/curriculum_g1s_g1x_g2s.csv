@@ -1,0 +1,557 @@
+volume_id,edition,unit,lesson_id,lesson_title,category,char,pinyin,phrase,prompt,source_ref,verified_by,verified_date,notes
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,天,tiān,天空,天空的天,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,地,dì,田地,田地的地,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,人,rén,人们,人们的人,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,你,nǐ,你们,你们的你,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,我,wǒ,我们,我们的我,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s1-R,识字1：天地人,会认字,他,tā,他们,他们的他,feischi/panda-strokes (MIT) 统编版2016识字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s2-W,识字2：金木水火土,会写字,一,yī,一同,一同的一,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s2-W,识字2：金木水火土,会写字,二,èr,二月,二月的二,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s2-W,识字2：金木水火土,会写字,三,sān,三个,三个的三,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s2-W,识字2：金木水火土,会写字,上,shàng,上升,上升的上,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s3-W,识字3：口耳目,会写字,口,kǒu,口渴,口渴的口,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s3-W,识字3：口耳目,会写字,目,mù,目光,目光的目,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s3-W,识字3：口耳目,会写字,耳,ěr,苍耳,苍耳的耳,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s3-W,识字3：口耳目,会写字,手,shǒu,手掌,手掌的手,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s4-W,识字4：日月水火,会写字,日,rì,节日,节日的日,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s4-W,识字4：日月水火,会写字,田,tián,田地,田地的田,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s4-W,识字4：日月水火,会写字,禾,hé,禾苗,禾苗的禾,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s4-W,识字4：日月水火,会写字,火,huǒ,火星,火星的火,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s5-W,识字5：对韵歌,会写字,虫,chóng,毛虫,毛虫的虫,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s5-W,识字5：对韵歌,会写字,云,yún,云海,云海的云,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-s5-W,识字5：对韵歌,会写字,山,shān,黄山,黄山的山,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-g1-W,语文园地一,会写字,八,bā,八角楼,八角楼的八,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第1单元,1a-g1-W,语文园地一,会写字,十,shí,十年,十年的十,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k1-W,第1课：秋天,会写字,了,le,走了,走了、好了的了,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第4单元,1a-k1-W,第1课：秋天,会写字,子,zǐ,子女,子女的子,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第4单元,1a-k1-W,第1课：秋天,会写字,人,rén,人们,人们的人,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k1-W,第1课：秋天,会写字,大,dà,大人,大人的大,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第4单元,1a-k2-W,第2课：小小的船,会写字,月,yuè,月光,月光的月,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k2-W,第2课：小小的船,会写字,儿,ér,儿子,儿子的儿,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第4单元,1a-k2-W,第2课：小小的船,会写字,头,tóu,头顶,头顶的头,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k2-W,第2课：小小的船,会写字,里,lǐ,哪里,哪里的里,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k3-W,第3课：江南,会写字,可,kě,可爱,可爱的可,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k3-W,第3课：江南,会写字,东,dōng,东北,东北的东,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k3-W,第3课：江南,会写字,西,xī,东西,东西的西,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k4-W,第4课：四季,会写字,天,tiān,蓝天,蓝天的天,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第4单元,1a-k4-W,第4课：四季,会写字,四,sì,四季,四季的四,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-k4-W,第4课：四季,会写字,是,shì,于是,于是的是,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-g4-W,语文园地四,会写字,女,nǚ,女人,女人的女,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第4单元,1a-g4-W,语文园地四,会写字,开,kāi,开心,开心的开,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s6-W,识字6：画,会写字,水,shuǐ,水杉,水杉的水,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s6-W,识字6：画,会写字,去,qù,过去,过去的去,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s6-W,识字6：画,会写字,来,lái,出来,出来的来,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s6-W,识字6：画,会写字,不,bù,不久,不久的不,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s7-W,识字7：大小多少,会写字,小,xiǎo,小心,小心的小,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s7-W,识字7：大小多少,会写字,少,shǎo,少见,多少的少,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第5单元,1a-s7-W,识字7：大小多少,会写字,牛,niú,牛奶,牛奶的牛,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s7-W,识字7：大小多少,会写字,果,guǒ,如果,如果的果,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s7-W,识字7：大小多少,会写字,鸟,niǎo,翠鸟,翠鸟的鸟,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s8-W,识字8：小书包,会写字,早,zǎo,清早,清早的早,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s8-W,识字8：小书包,会写字,书,shū,书刊,书刊的书,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s8-W,识字8：小书包,会写字,刀,dāo,刀剑,刀剑的刀,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s8-W,识字8：小书包,会写字,尺,chǐ,四尺,四尺的尺,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s8-W,识字8：小书包,会写字,本,běn,课本,课本的本,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第5单元,1a-s9-W,识字9：日月明,会写字,木,mù,木棉,木棉的木,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s9-W,识字9：日月明,会写字,林,lín,丛林,丛林的林,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s9-W,识字9：日月明,会写字,土,tǔ,尘土,尘土的土,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s9-W,识字9：日月明,会写字,力,lì,力气,力气的力,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s9-W,识字9：日月明,会写字,心,xīn,开心,开心的心,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s10-W,识字10：升国旗,会写字,中,zhōng,中国,中国的中,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第5单元,1a-s10-W,识字10：升国旗,会写字,五,wǔ,五个,五个的五,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s10-W,识字10：升国旗,会写字,立,lì,立刻,立刻的立,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第5单元,1a-s10-W,识字10：升国旗,会写字,正,zhèng,正好,正好的正,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k5-W,第5课：影子,会写字,在,zài,现在,现在的在,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k5-W,第5课：影子,会写字,后,hòu,身后,身后的后,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k5-W,第5课：影子,会写字,我,wǒ,我们,我们的我,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k5-W,第5课：影子,会写字,好,hǎo,好朋友,好朋友的好,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第6单元,1a-k6-W,第6课：比尾巴,会写字,长,cháng,很长,长短的长,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第6单元,1a-k6-W,第6课：比尾巴,会写字,比,bǐ,比如,比如的比,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k6-W,第6课：比尾巴,会写字,巴,bā,下巴,下巴的巴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第6单元,1a-k6-W,第6课：比尾巴,会写字,把,bǎ,一把伞,一把伞的把,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第6单元,1a-k7-W,第7课：青蛙写诗,会写字,下,xià,下降,下降的下,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k7-W,第7课：青蛙写诗,会写字,个,gè,两个,两个的个,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k7-W,第7课：青蛙写诗,会写字,雨,yǔ,雷雨,雷雨的雨,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k7-W,第7课：青蛙写诗,会写字,们,men,人们,人们的们,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k8-W,第8课：雨点儿,会写字,问,wèn,访问,访问的问,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k8-W,第8课：雨点儿,会写字,有,yǒu,还有,还有的有,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k8-W,第8课：雨点儿,会写字,半,bàn,一半,一半的半,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第6单元,1a-k8-W,第8课：雨点儿,会写字,从,cóng,从前,从前的从,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第6单元,1a-k8-W,第8课：雨点儿,会写字,你,nǐ,你们,你们的你,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k9-W,第9课：明天要远足,会写字,才,cái,才干,才干的才,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k9-W,第9课：明天要远足,会写字,明,míng,明亮,明亮的明,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k9-W,第9课：明天要远足,会写字,同,tóng,一同,一同的同,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k9-W,第9课：明天要远足,会写字,学,xué,同学,同学的学,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k10-W,第10课：大还是小,会写字,自,zì,自己,自己的自,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k10-W,第10课：大还是小,会写字,己,jǐ,自己,自己的己,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k10-W,第10课：大还是小,会写字,门,mén,门板,门板的门,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k10-W,第10课：大还是小,会写字,衣,yī,棉衣,棉衣的衣,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k11-W,第11课：项链,会写字,白,bái,雪白,雪白的白,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k11-W,第11课：项链,会写字,的,de,红色的,红色的的,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第7单元,1a-k11-W,第11课：项链,会写字,又,yòu,又名,又名的又,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第7单元,1a-k11-W,第11课：项链,会写字,和,hé,我和你,我和你的和,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第8单元,1a-k12-W,第12课：雪地里的小画家,会写字,竹,zhú,竹林,竹林的竹,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k12-W,第12课：雪地里的小画家,会写字,牙,yá,牙齿,牙齿的牙,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k12-W,第12课：雪地里的小画家,会写字,马,mǎ,骏马,骏马的马,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k12-W,第12课：雪地里的小画家,会写字,用,yòng,使用,使用的用,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k12-W,第12课：雪地里的小画家,会写字,几,jǐ,几个,几个的几,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第8单元,1a-k13-W,第13课：乌鸦喝水,会写字,只,zhī,一只鸟,一只鸟的只,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第8单元,1a-k13-W,第13课：乌鸦喝水,会写字,石,shí,石桥,石桥的石,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k13-W,第13课：乌鸦喝水,会写字,出,chū,出来,出来的出,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k13-W,第13课：乌鸦喝水,会写字,见,jiàn,看见,看见的见,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k14-W,第14课：小蜗牛,会写字,对,duì,对岸,对岸的对,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k14-W,第14课：小蜗牛,会写字,妈,mā,妈妈,妈妈的妈,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1s,统编版（2016通行版）,第8单元,1a-k14-W,第14课：小蜗牛,会写字,全,quán,全国,全国的全,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-k14-W,第14课：小蜗牛,会写字,回,huí,回答,回答的回,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-g8-W,语文园地八,会写字,工,gōng,工作,工作的工,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1s,统编版（2016通行版）,第8单元,1a-g8-W,语文园地八,会写字,厂,chǎng,工厂,工厂的厂,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,春,chūn,春天,春天的春,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,冬,dōng,冬天,冬天的冬,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,风,fēng,风光,风光的风,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,雪,xuě,雪白,雪白的雪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,花,huā,花朵,花朵的花,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,飞,fēi,飞快,飞快的飞,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s1-W,识字1：春夏秋冬,会写字,入,rù,加入,加入的入,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,姓,xìng,姓氏,姓氏的姓,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,什,shén,什么,什么的什,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,么,me,什么,什么的么,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,双,shuāng,双臂,双臂的双,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,国,guó,出国,出国的国,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,王,wáng,国王,国王的王,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s2-W,识字2：姓氏歌,会写字,方,fāng,地方,地方的方,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,青,qīng,青草,青草的青,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,清,qīng,清水,清水的清,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,气,qì,力气,力气的气,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,晴,qíng,晴天,晴天的晴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,情,qíng,心情,心情的情,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,请,qǐng,请问,请问的请,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第1单元,1b-s3-W,识字3：小青蛙,会写字,生,shēng,生气,生气的生,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,字,zì,写字,写字的字,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,左,zuǒ,左右,左右的左,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,右,yòu,左右,左右的右,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,红,hóng,红军,红军的红,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,时,shí,时间,时间的时,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,动,dòng,劳动,劳动的动,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第1单元,1b-s4-W,识字4：猜字谜,会写字,万,wàn,万物,万物的万,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,吃,chī,吃惊,吃惊的吃,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,叫,jiào,尖叫,尖叫的叫,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,主,zhǔ,公主,公主的主,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,江,jiāng,江河,江河的江,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,住,zhù,不住,不住的住,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,没,méi,没有,没有的没,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第2单元,1b-k1-W,第1课：吃水不忘挖井人,会写字,以,yǐ,以前,以前的以,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,多,duō,多么,多么的多,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,会,huì,会师,会师的会,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,走,zǒu,走廊,走廊的走,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,北,běi,东北,东北的北,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,京,jīng,京剧,京剧的京,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k2-W,第2课：我多想去看看,会写字,广,guǎng,广场,广场的广,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,过,guò,难过,难过的过,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,各,gè,各自,各自的各,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,种,zhǒng,种子,种子的种,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,样,yàng,样子,样子的样,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,伙,huǒ,伙伴,伙伴的伙,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,伴,bàn,伙伴,伙伴的伴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k3-W,第3课：一个接一个,会写字,这,zhè,这时,这时的这,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,太,tài,太太,太太的太,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,阳,yáng,阳光,阳光的阳,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,校,xiào,学校,学校的校,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,金,jīn,金桂,金桂的金,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,秋,qiū,秋千,秋千的秋,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,因,yīn,因此,因此的因,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第2单元,1b-k4-W,第4课：四个太阳,会写字,为,wèi,为什么,为什么的为,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,他,tā,他们,他们的他,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,地,dì,土地,土地的地,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,河,hé,江河,江河的河,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,说,shuō,说话,说话的说,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,也,yě,也许,也许的也,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,听,tīng,听见,听见的听,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k5-W,第5课：小公鸡和小鸭子,会写字,哥,gē,哥哥,哥哥的哥,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,单,dān,单独,单独的单,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,居,jū,邻居,邻居的居,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,招,zhāo,招引,招引的招,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,呼,hū,欢呼,欢呼的呼,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,快,kuài,赶快,赶快的快,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k6-W,第6课：树和喜鹊,会写字,乐,lè,快乐,快乐的乐,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,玩,wán,玩耍,玩耍的玩,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,很,hěn,很多,很多的很,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,当,dāng,当然,当然的当,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,音,yīn,声音,声音的音,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,讲,jiǎng,讲桌,讲桌的讲,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,行,xíng,行走,行走的行,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第3单元,1b-k7-W,第7课：怎么都快乐,会写字,许,xǔ,也许,也许的许,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,思,sī,沉思,沉思的思,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,床,chuáng,河床,河床的床,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,前,qián,以前,以前的前,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,光,guāng,月光,月光的光,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,低,dī,低头,低头的低,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,故,gù,故事,故事的故,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k8-W,第8课：静夜思,会写字,乡,xiāng,老乡,老乡的乡,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,色,sè,出色,出色的色,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,外,wài,窗外,窗外的外,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,看,kàn,看见,看见的看,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,爸,bà,爸爸,爸爸的爸,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,晚,wǎn,傍晚,傍晚的晚,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,笑,xiào,欢笑,欢笑的笑,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k9-W,第9课：夜色,会写字,再,zài,再说,再说的再,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,午,wǔ,中午,中午的午,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,节,jié,节日,节日的节,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,叶,yè,树叶,树叶的叶,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,米,mǐ,纳米,纳米的米,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,真,zhēn,认真,认真的真,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,分,fēn,分开,分开的分,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第4单元,1b-k10-W,第10课：端午粽,会写字,豆,dòu,豌豆,豌豆的豆,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,那,nà,那边,那边的那,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,着,zhe,看着,看着的着,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,到,dào,到底,到底的到,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,高,gāo,高兴,高兴的高,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,兴,xìng,高兴,高兴的兴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,千,qiān,秋千,秋千的千,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第4单元,1b-k11-W,第11课：彩虹,会写字,成,chéng,成功,成功的成,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,间,jiān,中间,中间的间,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,迷,mí,迷路,迷路的迷,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,造,zào,创造,创造的造,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,运,yùn,幸运,幸运的运,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,池,chí,池塘,池塘的池,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,欢,huān,欢笑,欢笑的欢,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s5-W,识字5：动物儿歌,会写字,网,wǎng,网球,网球的网,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,古,gǔ,古代,古代的古,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,凉,liáng,清凉,清凉的凉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,细,xì,仔细,仔细的细,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,夕,xī,夕阳,夕阳的夕,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,李,lǐ,李白,李白的李,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,语,yǔ,语调,语调的语,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s6-W,识字6：古对今,会写字,香,xiāng,香甜,香甜的香,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,打,dǎ,打扮,打扮的打,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,拍,pāi,拍打,拍打的拍,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,跑,pǎo,赛跑,赛跑的跑,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,足,zú,足迹,足迹的足,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,声,shēng,歌声,歌声的声,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,身,shēn,船身,船身的身,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s7-W,识字7：操场上,会写字,体,tǐ,身体,身体的体,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,之,zhī,总之,总之的之,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,相,xiāng,互相,互相的相,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,近,jìn,将近,将近的近,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,习,xí,学习,学习的习,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,远,yuǎn,永远,永远的远,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,玉,yù,玉米,玉米的玉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第5单元,1b-s8-W,识字8：人之初,会写字,义,yì,意义,意义的义,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,首,shǒu,昂首,昂首的首,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,采,cǎi,采用,采用的采,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,无,wú,无论,无论的无,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,树,shù,杨树,杨树的树,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,爱,ài,可爱,可爱的爱,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,尖,jiān,脚尖,脚尖的尖,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k12-W,第12课：古诗二首,会写字,角,jiǎo,尖角,尖角的角,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,亮,liàng,明亮,明亮的亮,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,机,jī,飞机,飞机的机,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,台,tái,台灯,台灯的台,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,放,fàng,放假,放假的放,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,鱼,yú,捕鱼,捕鱼的鱼,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,朵,duǒ,花朵,花朵的朵,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k13-W,第13课：荷叶圆圆,会写字,美,měi,美丽,美丽的美,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,直,zhí,笔直,笔直的直,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,呀,ya,快呀,快呀的呀,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,边,biān,那边,那边的边,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,呢,ne,你呢,你呢的呢,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,吗,ma,好吗,好吗的吗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,吧,ba,走吧,走吧的吧,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第6单元,1b-k14-W,第14课：要下雨了,会写字,加,jiā,加工,加工的加,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,文,wén,文艺,文艺的文,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,次,cì,次序,次序的次,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,找,zhǎo,寻找,寻找的找,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,平,píng,平常,平常的平,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,办,bàn,办法,办法的办,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,让,ràng,就让,就让的让,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k15-W,第15课：文具的家,会写字,包,bāo,包括,包括的包,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,钟,zhōng,钟楼,钟楼的钟,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,丁,dīng,丁零,丁零的丁,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,元,yuán,单元,单元的元,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,共,gòng,共同,共同的共,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,已,yǐ,已经,已经的已,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,经,jīng,已经,已经的经,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k16-W,第16课：一分钟,会写字,坐,zuò,坐在,坐在的坐,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,要,yào,主要,主要的要,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,连,lián,连同,连同的连,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,百,bǎi,百姓,百姓的百,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,还,hái,还有,还有的还,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,舌,shé,舌头,舌头的舌,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k17-W,第17课：动物王国开大会,会写字,点,diǎn,点头,点头的点,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,块,kuài,一块,一块的块,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,非,fēi,非常,非常的非,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,常,cháng,平常,平常的常,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,往,wǎng,往常,往常的往,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,瓜,guā,西瓜,西瓜的瓜,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,进,jìn,行进,行进的进,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第7单元,1b-k18-W,第18课：小猴子下山,会写字,空,kōng,天空,天空的空,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,病,bìng,毛病,毛病的病,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,医,yī,医生,医生的医,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,别,bié,特别,特别的别,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,干,gàn,干活,干活的干,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,奇,qí,奇怪,奇怪的奇,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,七,qī,七月,七月的七,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k19-W,第19课：棉花姑娘,会写字,星,xīng,火星,火星的星,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,吓,xià,吓一跳,吓一跳的吓,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,怕,pà,害怕,害怕的怕,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,跟,gēn,跟前,跟前的跟,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,家,jiā,回家,回家的家,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,羊,yáng,羊肉,羊肉的羊,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,象,xiàng,大象,大象的象,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k20-W,第20课：咕咚,会写字,都,dōu,都是,都是的都,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,捉,zhuō,捉住,捉住的捉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,条,tiáo,一条鱼,一条鱼的条,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,爬,pá,爬山,爬山的爬,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,姐,jiě,姐姐,姐姐的姐,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,您,nín,您好,您好的您,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,草,cǎo,枯草,枯草的草,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g1x,统编版（2016通行版）,第8单元,1b-k21-W,第21课：小壁虎借尾巴,会写字,房,fáng,房屋,房屋的房,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,两,liǎng,两个,两个的两,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,哪,nǎ,哪里,哪里的哪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,宽,kuān,宽阔,宽阔的宽,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,顶,dǐng,头顶,头顶的顶,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,眼,yǎn,眼睛,眼睛的眼,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,睛,jīng,眼睛,眼睛的睛,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,肚,dù,肚皮,肚皮的肚,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,皮,pí,肚皮,肚皮的皮,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,孩,hái,孩子,孩子的孩,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k1-W,第1课：小蝌蚪找妈妈,会写字,跳,tiào,跳舞,跳舞的跳,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,变,biàn,变化,变化的变,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,极,jí,极了,极了的极,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,片,piàn,一片,一片的片,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,傍,bàng,傍晚,傍晚的傍,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,海,hǎi,海洋,海洋的海,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,洋,yáng,海洋,海洋的洋,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,作,zuò,工作,工作的作,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,坏,huài,坏事,坏事的坏,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,给,gěi,送给,送给的给,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第1单元,2a-k2-W,第2课：我是什么,会写字,带,dài,带领,带领的带,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,法,fǎ,办法,办法的法,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,如,rú,如果,如果的如,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,公,gōng,公园,公园的公,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,它,tā,它们,它们的它,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,娃,wá,娃娃,娃娃的娃,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,她,tā,她们,她们的她,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,毛,máo,皮毛,皮毛的毛,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,更,gèng,更加,更加的更,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,知,zhī,知识,知识的知,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第1单元,2a-k3-W,第3课：植物妈妈有办法,会写字,识,shí,认识,认识的识,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,处,chù,到处,到处的处,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,园,yuán,花园,花园的园,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,桥,qiáo,石桥,石桥的桥,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,群,qún,群山,群山的群,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,队,duì,队旗,队旗的队,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,旗,qí,队旗,队旗的旗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,铜,tóng,铜号,铜号的铜,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,号,hào,口号,口号的号,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,领,lǐng,带领,带领的领,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s1-W,识字1：场景歌,会写字,巾,jīn,围巾,围巾的巾,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,杨,yáng,杨树,杨树的杨,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,壮,zhuàng,粗壮,粗壮的壮,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,桐,tóng,梧桐,梧桐的桐,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,枫,fēng,枫树,枫树的枫,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,松,sōng,松柏,松柏的松,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,柏,bǎi,松柏,松柏的柏,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,棉,mián,木棉,木棉的棉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,杉,shān,水杉,水杉的杉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,化,huà,化石,化石的化,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s2-W,识字2：树之歌,会写字,桂,guì,金桂,金桂的桂,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,歌,gē,唱歌,唱歌的歌,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,写,xiě,写字,写字的写,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,丛,cóng,丛林,丛林的丛,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,深,shēn,深处,深处的深,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,六,liù,六月,六月的六,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,熊,xióng,熊猫,熊猫的熊,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,猫,māo,熊猫,熊猫的猫,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,九,jiǔ,九个,九个的九,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,朋,péng,朋友,朋友的朋,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s3-W,识字3：拍手歌,会写字,友,yǒu,朋友,朋友的友,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,季,jì,四季,四季的季,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,吹,chuī,吹拂,吹拂的吹,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,肥,féi,肥料,肥料的肥,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,农,nóng,农事,农事的农,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,事,shì,农事,农事的事,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,忙,máng,连忙,连忙的忙,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,归,guī,归来,归来的归,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,戴,dài,穿戴,穿戴的戴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,辛,xīn,辛苦,辛苦的辛,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第2单元,2a-s4-W,识字4：田家四季歌,会写字,苦,kǔ,辛苦,辛苦的苦,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,称,chēng,称象,称象的称,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,柱,zhù,柱子,柱子的柱,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,底,dǐ,到底,到底的底,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,杆,gǎn,秤杆,秤杆的杆,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,秤,chèng,秤杆,秤杆的秤,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,做,zuò,做客,做客的做,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,岁,suì,岁月,岁月的岁,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,站,zhàn,小站,小站的站,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,船,chuán,船身,船身的船,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k4-W,第4课：曹冲称象,会写字,然,rán,果然,果然的然,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,画,huà,图画,图画的画,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,幅,fú,一幅,一幅的幅,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,评,píng,评奖,评奖的评,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,奖,jiǎng,评奖,评奖的奖,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,纸,zhǐ,报纸,报纸的纸,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,报,bào,报纸,报纸的报,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,另,lìng,另外,另外的另,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,及,jí,以及,以及的及,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,拿,ná,拿出,拿出的拿,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k5-W,第5课：玲玲的画,会写字,并,bìng,并且,并且的并,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,封,fēng,封面,封面的封,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,信,xìn,自信,自信的信,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,今,jīn,今天,今天的今,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,支,zhī,一支,一支的支,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,圆,yuán,团圆,团圆的圆,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,珠,zhū,汗珠,汗珠的珠,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,笔,bǐ,笔直,笔直的笔,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,灯,dēng,台灯,台灯的灯,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,电,diàn,电影,电影的电,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k6-W,第6课：一封信,会写字,影,yǐng,电影,电影的影,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,哄,hǒng,哄孩子,哄孩子的哄,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,先,xiān,先生,先生的先,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,闭,bì,闭眼,闭眼的闭,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,脸,liǎn,鬼脸,鬼脸的脸,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,沉,chén,沉思,沉思的沉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,发,fā,出发,出发的发,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,窗,chuāng,窗外,窗外的窗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第3单元,2a-k7-W,第7课：妈妈睡了,会写字,沙,shā,沙漠,沙漠的沙,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,依,yī,依旧,依旧的依,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,尽,jìn,尽头,尽头的尽,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,黄,huáng,黄山,黄山的黄,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,层,céng,一层,一层的层,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,照,zhào,按照,按照的照,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,炉,lú,火炉,火炉的炉,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,烟,yān,烟雾,烟雾的烟,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,挂,guà,挂出,挂出的挂,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k8-W,第8课：古诗二首,会写字,川,chuān,山川,山川的川,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,南,nán,南部,南部的南,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,部,bù,南部,南部的部,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,些,xiē,那些,那些的些,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,巨,jù,巨石,巨石的巨,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,位,wèi,座位,座位的位,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,向,xiàng,方向,方向的向,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,每,měi,每当,每当的每,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,升,shēng,上升,上升的升,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,闪,shǎn,闪电,闪电的闪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k9-W,第9课：黄山奇石,会写字,狗,gǒu,小狗,小狗的狗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,湾,wān,台湾,台湾的湾,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,名,míng,名贵,名贵的名,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,胜,shèng,胜利,胜利的胜,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,迹,jì,足迹,足迹的迹,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,央,yāng,中央,中央的央,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,丽,lì,美丽,美丽的丽,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,展,zhǎn,展现,展现的展,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k10-W,第10课：日月潭,会写字,现,xiàn,展现,展现的现,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,产,chǎn,出产,出产的产,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,份,fèn,月份,月份的份,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,坡,pō,山坡,山坡的坡,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,枝,zhī,枝叶,枝叶的枝,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,起,qǐ,起来,起来的起,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,客,kè,好客,好客的客,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,老,lǎo,老乡,老乡的老,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,收,shōu,丰收,丰收的收,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,城,chéng,城市,城市的城,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第4单元,2a-k11-W,第11课：葡萄沟,会写字,市,shì,城市,城市的市,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,井,jǐng,井沿,井沿的井,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,观,guān,观察,观察的观,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,沿,yán,井沿,井沿的沿,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,答,dá,回答,回答的答,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,渴,kě,口渴,口渴的渴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,喝,hē,喝水,喝水的喝,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,话,huà,大话,大话的话,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k12-W,第12课：坐井观天,会写字,际,jì,交际,交际的际,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,脚,jiǎo,山脚,山脚的脚,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,面,miàn,前面,前面的面,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,阵,zhèn,阵雨,阵雨的阵,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,朗,lǎng,晴朗,晴朗的朗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,枯,kū,枯草,枯草的枯,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,却,què,忘却,忘却的却,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,第,dì,第一,第一的第,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,将,jiāng,将来,将来的将,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,难,nán,难过,难过的难,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k13-W,第13课：寒号鸟,会写字,纷,fēn,纷纷,纷纷的纷,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,棵,kē,一棵,一棵的棵,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,谢,xiè,谢谢,谢谢的谢,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,想,xiǎng,幻想,幻想的想,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,盯,dīng,盯住,盯住的盯,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,言,yán,语言,语言的言,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,邻,lín,邻居,邻居的邻,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,治,zhì,治疗,治疗的治,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第5单元,2a-k14-W,第14课：我要的是葫芦,会写字,怪,guài,奇怪,奇怪的怪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,楼,lóu,楼梯,楼梯的楼,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,年,nián,年轻,年轻的年,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,夜,yè,深夜,深夜的夜,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,披,pī,披上,披上的披,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,轻,qīng,年轻,年轻的轻,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k15-W,第15课：八角楼上,会写字,利,lì,胜利,胜利的利,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,扁,biǎn,扁担,扁担的扁,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,担,dàn,扁担,扁担的担,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,志,zhì,同志,同志的志,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,伍,wǔ,队伍,队伍的伍,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,师,shī,会师,会师的师,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,军,jūn,军衣,军衣的军,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,战,zhàn,战士,战士的战,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k16-W,第16课：朱德的扁担,会写字,士,shì,战士,战士的士,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,忘,wàng,难忘,难忘的忘,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,泼,pō,活泼,活泼的泼,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,度,dù,角度,角度的度,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,龙,lóng,龙船,龙船的龙,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,炮,pào,花炮,花炮的炮,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,穿,chuān,穿戴,穿戴的穿,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,始,shǐ,开始,开始的始,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k17-W,第17课：难忘的泼水节,会写字,令,lìng,命令,命令的令,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,刘,liú,刘备,刘备的刘,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,民,mín,民兵,民兵的民,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,反,fǎn,反面,反面的反,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,村,cūn,村子,村子的村,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,被,bèi,被子,被子的被,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,关,guān,有关,有关的关,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,道,dào,知道,知道的道,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第6单元,2a-k18-W,第18课：刘胡兰,会写字,兵,bīng,民兵,民兵的兵,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,危,wēi,危险,危险的危,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,敢,gǎn,勇敢,勇敢的敢,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,惊,jīng,惊奇,惊奇的惊,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,阴,yīn,阴暗,阴暗的阴,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,似,sì,似乎,似乎的似,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,野,yě,野猪,野猪的野,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,苍,cāng,苍耳,苍耳的苍,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k19-W,第19课：古诗二首,会写字,茫,máng,茫茫,茫茫的茫,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,于,yú,于是,于是的于,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,论,lùn,无论,无论的论,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,岸,àn,岸边,岸边的岸,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,屋,wū,房屋,房屋的屋,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,切,qiè,一切,一切的切,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,久,jiǔ,不久,不久的久,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,散,sàn,散步,散步的散,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第7单元,2a-k20-W,第20课：雾在哪里,会写字,步,bù,散步,散步的步,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,唱,chàng,唱歌,唱歌的唱,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,赶,gǎn,赶快,赶快的赶,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,旺,wàng,兴旺,兴旺的旺,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,旁,páng,旁边,旁边的旁,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,浑,hún,浑身,浑身的浑,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,候,hòu,时候,时候的候,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,谁,shuí,谁家,谁家的谁,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第7单元,2a-k21-W,第21课：雪孩子,会写字,汽,qì,水汽,水汽的汽,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,食,shí,食物,食物的食,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,物,wù,食物,食物的物,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,爷,yé,爷爷,爷爷的爷,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,就,jiù,就是,就是的就,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,爪,zhuǎ,爪子,爪子的爪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,神,shén,神州,神州的神,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,活,huó,快活,快活的活,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k22-W,第22课：狐假虎威,会写字,猪,zhū,野猪,野猪的猪,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,折,zhé,折纸,折纸的折,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,张,zhāng,一张,一张的张,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,祝,zhù,祝福,祝福的祝,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,扎,zā,扎风筝,扎风筝的扎,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,抓,zhuā,抓住,抓住的抓,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,吵,chǎo,吵架,吵架的吵,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,但,dàn,但是,但是的但,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k23-W,第23课：纸船和风筝,会写字,哭,kū,哭声,哭声的哭,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,车,chē,风车,风车的车,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,得,de,觉得,觉得的得,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,秧,yāng,秧苗,秧苗的秧,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,苗,miáo,秧苗,秧苗的苗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,汗,hàn,汗珠,汗珠的汗,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,急,jí,急忙,急忙的急,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,场,chǎng,广场,广场的场,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,人工核定读音与适龄组词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,伤,shāng,伤心,伤心的伤,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词
+g2s,统编版（2016通行版）,第8单元,2a-k24-W,第24课：风娃娃,会写字,路,lù,路边,路边的路,feischi/panda-strokes (MIT) 统编版2016写字表核对,project-maintainer (clean-room audit),2026-12-31,基于 MIT 索引表独立选词

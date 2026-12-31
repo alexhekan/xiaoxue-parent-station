@@ -22,16 +22,12 @@ SOFTWARE.
 
 ---
 
-IMPORTANT SCOPE NOTE (CODE vs. BUILT-IN TEXTBOOK DATA & THIRD-PARTY ASSETS):
+THIRD-PARTY NOTICES:
+This repository bundles MIT, ISC, Apache-2.0, and SIL OFL 1.1 components
+(font, PDF libraries, inline icons, offline TTS-synthesized audio, and the
+MIT-licensed curriculum index reference `feischi/panda-strokes`).
+See `THIRD_PARTY_NOTICES.md` for full attributions and license texts.
 
-This MIT License applies ONLY to the original source code, styles, scripts, and
-documentation created for this repository.
-
-1. Built-in curriculum data (`src/data/textbook-data.js`) and dictation prompt
-   phrases derived from `miloding/primary-chinese-kb` are licensed separately
-   under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-   (CC BY-NC-SA 4.0). Commercial use is NOT permitted for that dataset until
-   replaced by an independently compiled dataset. See `assets/data/LICENSE-DATA.txt`
-   and `docs/DATA_REBUILD_PLAN.md`.
-2. Bundled font, PDF libraries, icons, and TTS-synthesized audio follow their
-   respective upstream licenses listed in `THIRD_PARTY_NOTICES.md`.
+Textbook prose, illustrations, scans, and official recordings are NOT included.
+All dictation prompts and curriculum organization in `data/curriculum_g1s_g1x_g2s.csv`
+and `src/data/textbook-data.js` are independently compiled and verified under MIT License.

@@ -1,23 +1,18 @@
 # Third-Party Notices & Licenses
 
-This file lists all third-party data, fonts, libraries, icons, and audio tools
-bundled with or used to build **小学生家长减负工作台**.
-
-Note the distinction between:
-- **Project source code**: MIT License (see [`LICENSE`](LICENSE))
-- **Current built-in textbook data (`src/data/textbook-data.js`)**: **CC BY-NC-SA 4.0** (non-commercial, ShareAlike)
+All components bundled in **小学生家长减负工作台** permit free redistribution
+and commercial use under permissive / open-font licenses (no CC BY-NC-SA or
+non-commercial data remains in this repository).
 
 ---
 
-## 1. Built-in Textbook Character & Phrase Data (Non-Commercial)
+## 1. Curriculum Index Reference (`data/curriculum_g1s_g1x_g2s.csv`, `src/data/textbook-data.js`)
 
-- **Source**: 吉娜教育 / Milo Ding：《小学语文识字与写字知识库》（`primary-chinese-kb`）
-- **Repository**: https://github.com/miloding/primary-chinese-kb
-- **Version**: `V1.4_20261204`
-- **License**: **CC BY-NC-SA 4.0** (Attribution-NonCommercial-ShareAlike 4.0 International)
-- **Full license & notice**: [`assets/data/LICENSE-DATA.txt`](assets/data/LICENSE-DATA.txt), [`assets/data/NOTICE-miloding.md`](assets/data/NOTICE-miloding.md)
-- **Scope**: Applies to `src/data/textbook-data.js`, `assets/audio/manifest.json`, and the phrase text read in `assets/audio/*.mp3`. Does NOT cover original textbook prose, illustrations, or scans.
-- **Commercial release requirement**: Must be replaced with an independently compiled dataset before any commercial monetization (see [`docs/DATA_REBUILD_PLAN.md`](docs/DATA_REBUILD_PLAN.md)).
+- **Reference Source**: `feischi/panda-strokes` (`server/seed/curriculum.json`, 统编版 2016 通行版课序与字表索引)
+- **Repository**: https://github.com/feischi/panda-strokes
+- **Copyright**: Copyright (c) 2026 feischi
+- **License**: **MIT License**
+- **Local Authorship**: All dictation phrases, polyphone disambiguation overrides, and context prompts (`phrase` / `prompt`) are independently authored, reviewed, and maintained in `data/curriculum_g1s_g1x_g2s.csv` (verified `2026-12-31`). No original textbook prose, illustrations, scans, or third-party non-commercial datasets are included.
 
 ---
 
@@ -40,7 +35,7 @@ Note the distinction between:
 - **Copyright**: Copyright (c) 2019 Andrew Dillon
 - **License**: **MIT License**
 - **Full license**: [`assets/vendor/pdf-lib-LICENSE.md`](assets/vendor/pdf-lib-LICENSE.md)
-- **Local patch**: `src/pdf-exporter.js` wraps `@pdf-lib/fontkit` at runtime (`wrapFontkitWithAlignedSubset`) to align odd-length `glyf` buffers to 2-byte boundaries during subset embedding.
+- **Local runtime patch**: `src/pdf-exporter.js` wraps `@pdf-lib/fontkit` (`wrapFontkitWithAlignedSubset`) to align odd-length `glyf` buffers to 2-byte boundaries during subset embedding.
 
 ---
 
@@ -61,10 +56,6 @@ Note the distinction between:
 - **Copyright**: Copyright (c) 2026 Lucide Icons and Contributors
 - **License**: **ISC License** (portions derived from Feather Icons, Copyright (c) 2013-2023 Cole Bemis, **MIT License**)
 
-Full ISC Notice:
-> Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
-> THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS.
-
 ---
 
 ## 6. Offline Mandarin Dictation Audio (`assets/audio/*.mp3`)
@@ -75,5 +66,6 @@ Full ISC Notice:
 - **Acoustic Model**: `vits-melo-tts-zh_en` (derived from MyShell MeloTTS, https://github.com/myshell-ai/MeloTTS)
   - Copyright (c) 2024 MyShell.ai
   - License: **MIT License**
+- **Spoken Text**: Independently authored prompts from `data/curriculum_g1s_g1x_g2s.csv` (MIT License).
 - **Full notice**: [`assets/audio/LICENSE.txt`](assets/audio/LICENSE.txt)
-- **Reproducibility**: Synthesized locally offline via `scripts/generate-audio.py` with no paid API and no Microsoft Edge Read Aloud service.
+- **Reproducibility**: Generated offline via `scripts/generate-audio.py` with no paid API and no Microsoft Edge Read Aloud service.

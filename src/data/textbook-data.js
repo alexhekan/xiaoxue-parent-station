@@ -1,13 +1,12 @@
 /**
- * 小学生家长减负工作台 · 同步教材字库数据
+ * 小学生家长减负工作台 · 同步教材字库数据（可商用 MIT 兼容版）
  *
- * 数据许可说明（重要）：
- * - 本文件整理自「吉娜教育 / Milo Ding：小学语文识字与写字知识库」
- *   https://github.com/miloding/primary-chinese-kb (data_version: V1.4_20261204)
- * - 改编数据部分遵循 CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享），
- *   详见 assets/data/LICENSE-DATA.txt 与 assets/data/NOTICE-miloding.md。
- * - 不包含教材原文、插图、扫描件或原版音频。
- * - 仅将已核验的册次标记为 status: "verified"；未核验册次标记为 "coming_soon"。
+ * 来源与许可说明：
+ * - 源表：data/curriculum_g1s_g1x_g2s.csv（构建脚本 scripts/build-textbook-data.py）
+ * - 课程与字表索引参考：feischi/panda-strokes（MIT License，统编版 2016 通行版）
+ * - 听写组词与语境提示：本项目独立编写与核对（核对日期：2026-12-31），
+ *   不包含任何原课文句子、插图、扫描件或非商业许可数据集内容。
+ * - 本文件随项目遵循 MIT License，详见根目录 LICENSE 与 THIRD_PARTY_NOTICES.md。
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -23,17 +22,17 @@
   {
     "id": "g1s",
     "label": "一年级上册",
-    "edition": "统编版（2024年秋季修订新版）",
+    "edition": "统编版（2016通行版）",
     "status": "verified",
     "writingCount": 100,
     "recognitionCount": 6,
-    "lessonCount": 26,
-    "charTypeSummary": "写字表 100 字（25 课/园地）+ 识字1 会认字 6 字",
-    "source": "国家中小学智慧教育平台统编版教材目录（经 primary-chinese-kb V1.4_20261204 核对整理）",
-    "editionNote": "2024新版已调整课序（如《日月山川》《对韵歌》《两件宝》），与2016版不同。",
+    "lessonCount": 27,
+    "charTypeSummary": "写字表 100 字 + 识字1 会认字 6 字（27 课/园地）",
+    "source": "统编版（2016通行版）写字表/识字表（索引参考 feischi/panda-strokes MIT，组词独立编写并核对）",
+    "editionNote": "统编版 2016 通行版课序（如《口耳目》《日月水火》）；2024 秋新版课序略有调整，请以孩子手中教材为准。",
     "lessons": [
       {
-        "id": "1A-L01-R",
+        "id": "1a-s1-R",
         "unit": "第1单元",
         "title": "识字1：天地人（会认字）",
         "lessonTitle": "识字1：天地人",
@@ -42,23 +41,23 @@
           {
             "char": "天",
             "pinyin": "tiān",
-            "phrase": "天地",
-            "prompt": "天地的天",
-            "audio": "assets/audio/c_8b3b887776.mp3"
+            "phrase": "天空",
+            "prompt": "天空的天",
+            "audio": "assets/audio/c_aa97e6964f.mp3"
           },
           {
             "char": "地",
             "pinyin": "dì",
-            "phrase": "天地",
-            "prompt": "天地的地",
-            "audio": "assets/audio/c_0160e3947c.mp3"
+            "phrase": "田地",
+            "prompt": "田地的地",
+            "audio": "assets/audio/c_29e028f49e.mp3"
           },
           {
             "char": "人",
             "pinyin": "rén",
-            "phrase": "人民",
-            "prompt": "人民的人",
-            "audio": "assets/audio/c_f091473ec9.mp3"
+            "phrase": "人们",
+            "prompt": "人们的人",
+            "audio": "assets/audio/c_ae942e9e74.mp3"
           },
           {
             "char": "你",
@@ -84,7 +83,7 @@
         ]
       },
       {
-        "id": "1A-L02-W",
+        "id": "1a-s2-W",
         "unit": "第1单元",
         "title": "识字2：金木水火土（会写字）",
         "lessonTitle": "识字2：金木水火土",
@@ -93,9 +92,9 @@
           {
             "char": "一",
             "pinyin": "yī",
-            "phrase": "一心",
-            "prompt": "一心的一",
-            "audio": "assets/audio/c_6ce57e4c6a.mp3"
+            "phrase": "一同",
+            "prompt": "一同的一",
+            "audio": "assets/audio/c_dd8551b292.mp3"
           },
           {
             "char": "二",
@@ -107,39 +106,32 @@
           {
             "char": "三",
             "pinyin": "sān",
-            "phrase": "三月",
-            "prompt": "三月的三",
-            "audio": "assets/audio/c_cf05d7e6d4.mp3"
+            "phrase": "三个",
+            "prompt": "三个的三",
+            "audio": "assets/audio/c_13402a1eba.mp3"
           },
           {
             "char": "上",
             "pinyin": "shàng",
-            "phrase": "上下",
-            "prompt": "上下的上",
-            "audio": "assets/audio/c_28e8f9af01.mp3"
+            "phrase": "上升",
+            "prompt": "上升的上",
+            "audio": "assets/audio/c_d36af535cb.mp3"
           }
         ]
       },
       {
-        "id": "1A-L03-W",
+        "id": "1a-s3-W",
         "unit": "第1单元",
-        "title": "识字3：口耳目手足（会写字）",
-        "lessonTitle": "识字3：口耳目手足",
+        "title": "识字3：口耳目（会写字）",
+        "lessonTitle": "识字3：口耳目",
         "category": "会写字",
         "items": [
           {
             "char": "口",
             "pinyin": "kǒu",
-            "phrase": "人口",
-            "prompt": "人口的口",
-            "audio": "assets/audio/c_adcc21566e.mp3"
-          },
-          {
-            "char": "耳",
-            "pinyin": "ěr",
-            "phrase": "耳朵",
-            "prompt": "耳朵的耳",
-            "audio": "assets/audio/c_daf6b0d56a.mp3"
+            "phrase": "口渴",
+            "prompt": "口渴的口",
+            "audio": "assets/audio/c_dbf77a0073.mp3"
           },
           {
             "char": "目",
@@ -149,41 +141,41 @@
             "audio": "assets/audio/c_46a4b75990.mp3"
           },
           {
+            "char": "耳",
+            "pinyin": "ěr",
+            "phrase": "苍耳",
+            "prompt": "苍耳的耳",
+            "audio": "assets/audio/c_e9ca8c621c.mp3"
+          },
+          {
             "char": "手",
             "pinyin": "shǒu",
-            "phrase": "双手",
-            "prompt": "双手的手",
-            "audio": "assets/audio/c_08ba8416ab.mp3"
+            "phrase": "手掌",
+            "prompt": "手掌的手",
+            "audio": "assets/audio/c_a71cb35464.mp3"
           }
         ]
       },
       {
-        "id": "1A-L04-W",
+        "id": "1a-s4-W",
         "unit": "第1单元",
-        "title": "识字4：日月山川（会写字）",
-        "lessonTitle": "识字4：日月山川",
+        "title": "识字4：日月水火（会写字）",
+        "lessonTitle": "识字4：日月水火",
         "category": "会写字",
         "items": [
           {
             "char": "日",
             "pinyin": "rì",
-            "phrase": "日月",
-            "prompt": "日月的日",
-            "audio": "assets/audio/c_1c301e3efa.mp3"
-          },
-          {
-            "char": "火",
-            "pinyin": "huǒ",
-            "phrase": "火山",
-            "prompt": "火山的火",
-            "audio": "assets/audio/c_005b25033f.mp3"
+            "phrase": "节日",
+            "prompt": "节日的日",
+            "audio": "assets/audio/c_fbd78ab62e.mp3"
           },
           {
             "char": "田",
             "pinyin": "tián",
-            "phrase": "水田",
-            "prompt": "水田的田",
-            "audio": "assets/audio/c_18f2642bd5.mp3"
+            "phrase": "田地",
+            "prompt": "田地的田",
+            "audio": "assets/audio/c_1520bed52b.mp3"
           },
           {
             "char": "禾",
@@ -191,118 +183,72 @@
             "phrase": "禾苗",
             "prompt": "禾苗的禾",
             "audio": "assets/audio/c_ac0e55415f.mp3"
+          },
+          {
+            "char": "火",
+            "pinyin": "huǒ",
+            "phrase": "火星",
+            "prompt": "火星的火",
+            "audio": "assets/audio/c_ffc7b238a9.mp3"
           }
         ]
       },
       {
-        "id": "1A-L05-W",
+        "id": "1a-s5-W",
         "unit": "第1单元",
-        "title": "语文园地1（会写字）",
-        "lessonTitle": "语文园地1",
+        "title": "识字5：对韵歌（会写字）",
+        "lessonTitle": "识字5：对韵歌",
         "category": "会写字",
         "items": [
           {
-            "char": "六",
-            "pinyin": "liù",
-            "phrase": "六月",
-            "prompt": "六月的六",
-            "audio": "assets/audio/c_d7cc5c6723.mp3"
+            "char": "虫",
+            "pinyin": "chóng",
+            "phrase": "毛虫",
+            "prompt": "毛虫的虫",
+            "audio": "assets/audio/c_245b447643.mp3"
           },
           {
-            "char": "七",
-            "pinyin": "qī",
-            "phrase": "七月",
-            "prompt": "七月的七",
-            "audio": "assets/audio/c_9b55c79423.mp3"
+            "char": "云",
+            "pinyin": "yún",
+            "phrase": "云海",
+            "prompt": "云海的云",
+            "audio": "assets/audio/c_41faf576de.mp3"
           },
+          {
+            "char": "山",
+            "pinyin": "shān",
+            "phrase": "黄山",
+            "prompt": "黄山的山",
+            "audio": "assets/audio/c_52b4cc1264.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-g1-W",
+        "unit": "第1单元",
+        "title": "语文园地一（会写字）",
+        "lessonTitle": "语文园地一",
+        "category": "会写字",
+        "items": [
           {
             "char": "八",
             "pinyin": "bā",
-            "phrase": "八方",
-            "prompt": "八方的八",
-            "audio": "assets/audio/c_281a897699.mp3"
+            "phrase": "八角楼",
+            "prompt": "八角楼的八",
+            "audio": "assets/audio/c_1afa0347f0.mp3"
           },
           {
             "char": "十",
             "pinyin": "shí",
-            "phrase": "十分",
-            "prompt": "十分的十",
-            "audio": "assets/audio/c_b5a59252cc.mp3"
+            "phrase": "十年",
+            "prompt": "十年的十",
+            "audio": "assets/audio/c_6acb56695c.mp3"
           }
         ]
       },
       {
-        "id": "1A-L08-W",
-        "unit": "第2单元",
-        "title": "语文园地2（会写字）",
-        "lessonTitle": "语文园地2",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "九",
-            "pinyin": "jiǔ",
-            "phrase": "九月",
-            "prompt": "九月的九",
-            "audio": "assets/audio/c_2c039033ee.mp3"
-          },
-          {
-            "char": "王",
-            "pinyin": "wáng",
-            "phrase": "国王",
-            "prompt": "国王的王",
-            "audio": "assets/audio/c_b1407c34cc.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L14-W",
-        "unit": "第3单元",
-        "title": "语文园地3（会写字）",
-        "lessonTitle": "语文园地3",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "午",
-            "pinyin": "wǔ",
-            "phrase": "上午",
-            "prompt": "上午的午",
-            "audio": "assets/audio/c_8d256031ce.mp3"
-          },
-          {
-            "char": "下",
-            "pinyin": "xià",
-            "phrase": "上下",
-            "prompt": "上下的下",
-            "audio": "assets/audio/c_1076550445.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L20-W",
+        "id": "1a-k1-W",
         "unit": "第4单元",
-        "title": "语文园地4（会写字）",
-        "lessonTitle": "语文园地4",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "个",
-            "pinyin": "gè",
-            "phrase": "个子",
-            "prompt": "个子的个",
-            "audio": "assets/audio/c_1352acbc76.mp3"
-          },
-          {
-            "char": "去",
-            "pinyin": "qù",
-            "phrase": "去年",
-            "prompt": "去年的去",
-            "audio": "assets/audio/c_0155aa5a8d.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L21-W",
-        "unit": "第5单元",
         "title": "第1课：秋天（会写字）",
         "lessonTitle": "第1课：秋天",
         "category": "会写字",
@@ -310,9 +256,9 @@
           {
             "char": "了",
             "pinyin": "le",
-            "phrase": "为了",
-            "prompt": "为了的了",
-            "audio": "assets/audio/c_92cf8b6b01.mp3"
+            "phrase": "走了",
+            "prompt": "走了、好了的了",
+            "audio": "assets/audio/c_fedfc656ee.mp3"
           },
           {
             "char": "子",
@@ -322,409 +268,34 @@
             "audio": "assets/audio/c_b975bfa60f.mp3"
           },
           {
-            "char": "大",
-            "pinyin": "dà",
-            "phrase": "大地",
-            "prompt": "大地的大",
-            "audio": "assets/audio/c_27f7d1179a.mp3"
-          },
-          {
             "char": "人",
             "pinyin": "rén",
-            "phrase": "人民",
-            "prompt": "人民的人",
-            "audio": "assets/audio/c_f091473ec9.mp3"
+            "phrase": "人们",
+            "prompt": "人们的人",
+            "audio": "assets/audio/c_ae942e9e74.mp3"
+          },
+          {
+            "char": "大",
+            "pinyin": "dà",
+            "phrase": "大人",
+            "prompt": "大人的大",
+            "audio": "assets/audio/c_420dc413cd.mp3"
           }
         ]
       },
       {
-        "id": "1A-L22-W",
-        "unit": "第5单元",
-        "title": "第2课：江南（会写字）",
-        "lessonTitle": "第2课：江南",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "可",
-            "pinyin": "kě",
-            "phrase": "可以",
-            "prompt": "可以的可",
-            "audio": "assets/audio/c_8acf8c4d4f.mp3"
-          },
-          {
-            "char": "叶",
-            "pinyin": "yè",
-            "phrase": "树叶",
-            "prompt": "树叶的叶",
-            "audio": "assets/audio/c_d2db23b890.mp3"
-          },
-          {
-            "char": "东",
-            "pinyin": "dōng",
-            "phrase": "东边",
-            "prompt": "东边的东",
-            "audio": "assets/audio/c_e207e31461.mp3"
-          },
-          {
-            "char": "西",
-            "pinyin": "xī",
-            "phrase": "西瓜",
-            "prompt": "西瓜的西",
-            "audio": "assets/audio/c_f2f8bf2d39.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L23-W",
-        "unit": "第5单元",
-        "title": "第3课：雪地里的小画家（会写字）",
-        "lessonTitle": "第3课：雪地里的小画家",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "竹",
-            "pinyin": "zhú",
-            "phrase": "竹叶",
-            "prompt": "竹叶的竹",
-            "audio": "assets/audio/c_606e3b5298.mp3"
-          },
-          {
-            "char": "马",
-            "pinyin": "mǎ",
-            "phrase": "马路",
-            "prompt": "马路的马",
-            "audio": "assets/audio/c_d3fc74f103.mp3"
-          },
-          {
-            "char": "牙",
-            "pinyin": "yá",
-            "phrase": "月牙",
-            "prompt": "月牙的牙",
-            "audio": "assets/audio/c_0745c18bae.mp3"
-          },
-          {
-            "char": "用",
-            "pinyin": "yòng",
-            "phrase": "不用",
-            "prompt": "不用的用",
-            "audio": "assets/audio/c_dc0b29437c.mp3"
-          },
-          {
-            "char": "几",
-            "pinyin": "jǐ",
-            "phrase": "几时",
-            "prompt": "几时的几",
-            "audio": "assets/audio/c_6779b3484c.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L24-W",
-        "unit": "第5单元",
-        "title": "第4课：四季（会写字）",
-        "lessonTitle": "第4课：四季",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "四",
-            "pinyin": "sì",
-            "phrase": "四季",
-            "prompt": "四季的四",
-            "audio": "assets/audio/c_ca8eb774ee.mp3"
-          },
-          {
-            "char": "小",
-            "pinyin": "xiǎo",
-            "phrase": "小桥",
-            "prompt": "小桥的小",
-            "audio": "assets/audio/c_2f5aaf8ce4.mp3"
-          },
-          {
-            "char": "鸟",
-            "pinyin": "niǎo",
-            "phrase": "小鸟",
-            "prompt": "小鸟的鸟",
-            "audio": "assets/audio/c_d0df554d19.mp3"
-          },
-          {
-            "char": "是",
-            "pinyin": "shì",
-            "phrase": "可是",
-            "prompt": "可是的是",
-            "audio": "assets/audio/c_8f03182cc0.mp3"
-          },
-          {
-            "char": "天",
-            "pinyin": "tiān",
-            "phrase": "秋天",
-            "prompt": "秋天的天",
-            "audio": "assets/audio/c_5b4ccd3ac7.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L25-W",
-        "unit": "第5单元",
-        "title": "语文园地5（会写字）",
-        "lessonTitle": "语文园地5",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "女",
-            "pinyin": "nǚ",
-            "phrase": "女生",
-            "prompt": "女生的女",
-            "audio": "assets/audio/c_b2af274f40.mp3"
-          },
-          {
-            "char": "开",
-            "pinyin": "kāi",
-            "phrase": "开花",
-            "prompt": "开花的开",
-            "audio": "assets/audio/c_1fcd8ee9d0.mp3"
-          },
-          {
-            "char": "关",
-            "pinyin": "guān",
-            "phrase": "关门",
-            "prompt": "关门的关",
-            "audio": "assets/audio/c_540d44f7aa.mp3"
-          },
-          {
-            "char": "先",
-            "pinyin": "xiān",
-            "phrase": "先后",
-            "prompt": "先后的先",
-            "audio": "assets/audio/c_9c0094fedb.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L26-W",
-        "unit": "第6单元",
-        "title": "识字5：对韵歌（会写字）",
-        "lessonTitle": "识字5：对韵歌",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "云",
-            "pinyin": "yún",
-            "phrase": "白云",
-            "prompt": "白云的云",
-            "audio": "assets/audio/c_de2a2e70a5.mp3"
-          },
-          {
-            "char": "雨",
-            "pinyin": "yǔ",
-            "phrase": "雨水",
-            "prompt": "雨水的雨",
-            "audio": "assets/audio/c_1e13b2aa16.mp3"
-          },
-          {
-            "char": "虫",
-            "pinyin": "chóng",
-            "phrase": "小虫",
-            "prompt": "小虫的虫",
-            "audio": "assets/audio/c_f11c7de13a.mp3"
-          },
-          {
-            "char": "山",
-            "pinyin": "shān",
-            "phrase": "山川",
-            "prompt": "山川的山",
-            "audio": "assets/audio/c_c521f45608.mp3"
-          },
-          {
-            "char": "水",
-            "pinyin": "shuǐ",
-            "phrase": "水果",
-            "prompt": "水果的水",
-            "audio": "assets/audio/c_7f3e187ef9.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L27-W",
-        "unit": "第6单元",
-        "title": "识字6：日月明（会写字）",
-        "lessonTitle": "识字6：日月明",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "力",
-            "pinyin": "lì",
-            "phrase": "力气",
-            "prompt": "力气的力",
-            "audio": "assets/audio/c_5b4f7f6d20.mp3"
-          },
-          {
-            "char": "男",
-            "pinyin": "nán",
-            "phrase": "男生",
-            "prompt": "男生的男",
-            "audio": "assets/audio/c_00b0d83341.mp3"
-          },
-          {
-            "char": "土",
-            "pinyin": "tǔ",
-            "phrase": "泥土",
-            "prompt": "泥土的土",
-            "audio": "assets/audio/c_cd63223099.mp3"
-          },
-          {
-            "char": "木",
-            "pinyin": "mù",
-            "phrase": "积木",
-            "prompt": "积木的木",
-            "audio": "assets/audio/c_b392133df5.mp3"
-          },
-          {
-            "char": "心",
-            "pinyin": "xīn",
-            "phrase": "心中",
-            "prompt": "心中的心",
-            "audio": "assets/audio/c_0791596e19.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L28-W",
-        "unit": "第6单元",
-        "title": "识字7：小书包（会写字）",
-        "lessonTitle": "识字7：小书包",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "尺",
-            "pinyin": "chǐ",
-            "phrase": "尺子",
-            "prompt": "尺子的尺",
-            "audio": "assets/audio/c_2756850846.mp3"
-          },
-          {
-            "char": "本",
-            "pinyin": "běn",
-            "phrase": "课本",
-            "prompt": "课本的本",
-            "audio": "assets/audio/c_03fc41c5e9.mp3"
-          },
-          {
-            "char": "刀",
-            "pinyin": "dāo",
-            "phrase": "小刀",
-            "prompt": "小刀的刀",
-            "audio": "assets/audio/c_6958e180d2.mp3"
-          },
-          {
-            "char": "不",
-            "pinyin": "bù",
-            "phrase": "不同",
-            "prompt": "不同的不",
-            "audio": "assets/audio/c_71a99ac9df.mp3"
-          },
-          {
-            "char": "少",
-            "pinyin": "shǎo",
-            "phrase": "很少",
-            "prompt": "很少的少",
-            "audio": "assets/audio/c_560ad20512.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L29-W",
-        "unit": "第6单元",
-        "title": "识字8：升国旗（会写字）",
-        "lessonTitle": "识字8：升国旗",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "中",
-            "pinyin": "zhōng",
-            "phrase": "中间",
-            "prompt": "中间的中",
-            "audio": "assets/audio/c_1767f35a77.mp3"
-          },
-          {
-            "char": "五",
-            "pinyin": "wǔ",
-            "phrase": "五官",
-            "prompt": "五官的五",
-            "audio": "assets/audio/c_6a39ba5721.mp3"
-          },
-          {
-            "char": "风",
-            "pinyin": "fēng",
-            "phrase": "大风",
-            "prompt": "大风的风",
-            "audio": "assets/audio/c_e7c1ee1414.mp3"
-          },
-          {
-            "char": "立",
-            "pinyin": "lì",
-            "phrase": "立正",
-            "prompt": "立正的立",
-            "audio": "assets/audio/c_fae28701c1.mp3"
-          },
-          {
-            "char": "正",
-            "pinyin": "zhèng",
-            "phrase": "正好",
-            "prompt": "正好的正",
-            "audio": "assets/audio/c_3928a52e38.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L30-W",
-        "unit": "第6单元",
-        "title": "语文园地6（会写字）",
-        "lessonTitle": "语文园地6",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "工",
-            "pinyin": "gōng",
-            "phrase": "工人",
-            "prompt": "工人的工",
-            "audio": "assets/audio/c_d5a7698f62.mp3"
-          },
-          {
-            "char": "厂",
-            "pinyin": "chǎng",
-            "phrase": "工厂",
-            "prompt": "工厂的厂",
-            "audio": "assets/audio/c_d27ef6b5ec.mp3"
-          },
-          {
-            "char": "门",
-            "pinyin": "mén",
-            "phrase": "门卫",
-            "prompt": "门卫的门",
-            "audio": "assets/audio/c_1a2059ca3a.mp3"
-          },
-          {
-            "char": "卫",
-            "pinyin": "wèi",
-            "phrase": "门卫",
-            "prompt": "门卫的卫",
-            "audio": "assets/audio/c_5788e32b85.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L31-W",
-        "unit": "第7单元",
-        "title": "第5课：小小的船（会写字）",
-        "lessonTitle": "第5课：小小的船",
+        "id": "1a-k2-W",
+        "unit": "第4单元",
+        "title": "第2课：小小的船（会写字）",
+        "lessonTitle": "第2课：小小的船",
         "category": "会写字",
         "items": [
           {
             "char": "月",
             "pinyin": "yuè",
-            "phrase": "日月",
-            "prompt": "日月的月",
-            "audio": "assets/audio/c_a148564987.mp3"
+            "phrase": "月光",
+            "prompt": "月光的月",
+            "audio": "assets/audio/c_2677bafc0f.mp3"
           },
           {
             "char": "儿",
@@ -736,16 +307,645 @@
           {
             "char": "头",
             "pinyin": "tóu",
-            "phrase": "两头",
-            "prompt": "两头的头",
-            "audio": "assets/audio/c_f2dbc2c12d.mp3"
+            "phrase": "头顶",
+            "prompt": "头顶的头",
+            "audio": "assets/audio/c_a265e45872.mp3"
           },
           {
             "char": "里",
             "pinyin": "lǐ",
-            "phrase": "里外",
-            "prompt": "里外的里",
-            "audio": "assets/audio/c_d580d38afe.mp3"
+            "phrase": "哪里",
+            "prompt": "哪里的里",
+            "audio": "assets/audio/c_df3a774efc.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k3-W",
+        "unit": "第4单元",
+        "title": "第3课：江南（会写字）",
+        "lessonTitle": "第3课：江南",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "可",
+            "pinyin": "kě",
+            "phrase": "可爱",
+            "prompt": "可爱的可",
+            "audio": "assets/audio/c_a2c25c06d3.mp3"
+          },
+          {
+            "char": "东",
+            "pinyin": "dōng",
+            "phrase": "东北",
+            "prompt": "东北的东",
+            "audio": "assets/audio/c_1ad48e3933.mp3"
+          },
+          {
+            "char": "西",
+            "pinyin": "xī",
+            "phrase": "东西",
+            "prompt": "东西的西",
+            "audio": "assets/audio/c_c28ac56fd0.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k4-W",
+        "unit": "第4单元",
+        "title": "第4课：四季（会写字）",
+        "lessonTitle": "第4课：四季",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "天",
+            "pinyin": "tiān",
+            "phrase": "蓝天",
+            "prompt": "蓝天的天",
+            "audio": "assets/audio/c_90e07bdae5.mp3"
+          },
+          {
+            "char": "四",
+            "pinyin": "sì",
+            "phrase": "四季",
+            "prompt": "四季的四",
+            "audio": "assets/audio/c_ca8eb774ee.mp3"
+          },
+          {
+            "char": "是",
+            "pinyin": "shì",
+            "phrase": "于是",
+            "prompt": "于是的是",
+            "audio": "assets/audio/c_4f31a91a83.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-g4-W",
+        "unit": "第4单元",
+        "title": "语文园地四（会写字）",
+        "lessonTitle": "语文园地四",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "女",
+            "pinyin": "nǚ",
+            "phrase": "女人",
+            "prompt": "女人的女",
+            "audio": "assets/audio/c_f5f459ed84.mp3"
+          },
+          {
+            "char": "开",
+            "pinyin": "kāi",
+            "phrase": "开心",
+            "prompt": "开心的开",
+            "audio": "assets/audio/c_d4d0101168.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-s6-W",
+        "unit": "第5单元",
+        "title": "识字6：画（会写字）",
+        "lessonTitle": "识字6：画",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "水",
+            "pinyin": "shuǐ",
+            "phrase": "水杉",
+            "prompt": "水杉的水",
+            "audio": "assets/audio/c_59cbce206e.mp3"
+          },
+          {
+            "char": "去",
+            "pinyin": "qù",
+            "phrase": "过去",
+            "prompt": "过去的去",
+            "audio": "assets/audio/c_3b9e14a85a.mp3"
+          },
+          {
+            "char": "来",
+            "pinyin": "lái",
+            "phrase": "出来",
+            "prompt": "出来的来",
+            "audio": "assets/audio/c_44f4f9f5dc.mp3"
+          },
+          {
+            "char": "不",
+            "pinyin": "bù",
+            "phrase": "不久",
+            "prompt": "不久的不",
+            "audio": "assets/audio/c_da32b3b0be.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-s7-W",
+        "unit": "第5单元",
+        "title": "识字7：大小多少（会写字）",
+        "lessonTitle": "识字7：大小多少",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "小",
+            "pinyin": "xiǎo",
+            "phrase": "小心",
+            "prompt": "小心的小",
+            "audio": "assets/audio/c_94570ec40f.mp3"
+          },
+          {
+            "char": "少",
+            "pinyin": "shǎo",
+            "phrase": "少见",
+            "prompt": "多少的少",
+            "audio": "assets/audio/c_56c3c308b3.mp3"
+          },
+          {
+            "char": "牛",
+            "pinyin": "niú",
+            "phrase": "牛奶",
+            "prompt": "牛奶的牛",
+            "audio": "assets/audio/c_f10fbde984.mp3"
+          },
+          {
+            "char": "果",
+            "pinyin": "guǒ",
+            "phrase": "如果",
+            "prompt": "如果的果",
+            "audio": "assets/audio/c_04ae281521.mp3"
+          },
+          {
+            "char": "鸟",
+            "pinyin": "niǎo",
+            "phrase": "翠鸟",
+            "prompt": "翠鸟的鸟",
+            "audio": "assets/audio/c_137c9f5678.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-s8-W",
+        "unit": "第5单元",
+        "title": "识字8：小书包（会写字）",
+        "lessonTitle": "识字8：小书包",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "早",
+            "pinyin": "zǎo",
+            "phrase": "清早",
+            "prompt": "清早的早",
+            "audio": "assets/audio/c_e8e41d3a96.mp3"
+          },
+          {
+            "char": "书",
+            "pinyin": "shū",
+            "phrase": "书刊",
+            "prompt": "书刊的书",
+            "audio": "assets/audio/c_eedc923470.mp3"
+          },
+          {
+            "char": "刀",
+            "pinyin": "dāo",
+            "phrase": "刀剑",
+            "prompt": "刀剑的刀",
+            "audio": "assets/audio/c_e645def6a1.mp3"
+          },
+          {
+            "char": "尺",
+            "pinyin": "chǐ",
+            "phrase": "四尺",
+            "prompt": "四尺的尺",
+            "audio": "assets/audio/c_f6cb0ebba5.mp3"
+          },
+          {
+            "char": "本",
+            "pinyin": "běn",
+            "phrase": "课本",
+            "prompt": "课本的本",
+            "audio": "assets/audio/c_87cd5a5270.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-s9-W",
+        "unit": "第5单元",
+        "title": "识字9：日月明（会写字）",
+        "lessonTitle": "识字9：日月明",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "木",
+            "pinyin": "mù",
+            "phrase": "木棉",
+            "prompt": "木棉的木",
+            "audio": "assets/audio/c_b03eb18ea4.mp3"
+          },
+          {
+            "char": "林",
+            "pinyin": "lín",
+            "phrase": "丛林",
+            "prompt": "丛林的林",
+            "audio": "assets/audio/c_f7ada393eb.mp3"
+          },
+          {
+            "char": "土",
+            "pinyin": "tǔ",
+            "phrase": "尘土",
+            "prompt": "尘土的土",
+            "audio": "assets/audio/c_7a8e396b47.mp3"
+          },
+          {
+            "char": "力",
+            "pinyin": "lì",
+            "phrase": "力气",
+            "prompt": "力气的力",
+            "audio": "assets/audio/c_5b4f7f6d20.mp3"
+          },
+          {
+            "char": "心",
+            "pinyin": "xīn",
+            "phrase": "开心",
+            "prompt": "开心的心",
+            "audio": "assets/audio/c_603ebea1bc.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-s10-W",
+        "unit": "第5单元",
+        "title": "识字10：升国旗（会写字）",
+        "lessonTitle": "识字10：升国旗",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "中",
+            "pinyin": "zhōng",
+            "phrase": "中国",
+            "prompt": "中国的中",
+            "audio": "assets/audio/c_acfc7f3d50.mp3"
+          },
+          {
+            "char": "五",
+            "pinyin": "wǔ",
+            "phrase": "五个",
+            "prompt": "五个的五",
+            "audio": "assets/audio/c_2ecded2237.mp3"
+          },
+          {
+            "char": "立",
+            "pinyin": "lì",
+            "phrase": "立刻",
+            "prompt": "立刻的立",
+            "audio": "assets/audio/c_8e46c66193.mp3"
+          },
+          {
+            "char": "正",
+            "pinyin": "zhèng",
+            "phrase": "正好",
+            "prompt": "正好的正",
+            "audio": "assets/audio/c_3928a52e38.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k5-W",
+        "unit": "第6单元",
+        "title": "第5课：影子（会写字）",
+        "lessonTitle": "第5课：影子",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "在",
+            "pinyin": "zài",
+            "phrase": "现在",
+            "prompt": "现在的在",
+            "audio": "assets/audio/c_608d20d8de.mp3"
+          },
+          {
+            "char": "后",
+            "pinyin": "hòu",
+            "phrase": "身后",
+            "prompt": "身后的后",
+            "audio": "assets/audio/c_05756f8906.mp3"
+          },
+          {
+            "char": "我",
+            "pinyin": "wǒ",
+            "phrase": "我们",
+            "prompt": "我们的我",
+            "audio": "assets/audio/c_3cb75618df.mp3"
+          },
+          {
+            "char": "好",
+            "pinyin": "hǎo",
+            "phrase": "好朋友",
+            "prompt": "好朋友的好",
+            "audio": "assets/audio/c_35a3ff9d38.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k6-W",
+        "unit": "第6单元",
+        "title": "第6课：比尾巴（会写字）",
+        "lessonTitle": "第6课：比尾巴",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "长",
+            "pinyin": "cháng",
+            "phrase": "很长",
+            "prompt": "长短的长",
+            "audio": "assets/audio/c_9ad070f681.mp3"
+          },
+          {
+            "char": "比",
+            "pinyin": "bǐ",
+            "phrase": "比如",
+            "prompt": "比如的比",
+            "audio": "assets/audio/c_1b8c17bdf5.mp3"
+          },
+          {
+            "char": "巴",
+            "pinyin": "bā",
+            "phrase": "下巴",
+            "prompt": "下巴的巴",
+            "audio": "assets/audio/c_902050a9b9.mp3"
+          },
+          {
+            "char": "把",
+            "pinyin": "bǎ",
+            "phrase": "一把伞",
+            "prompt": "一把伞的把",
+            "audio": "assets/audio/c_5c6abbae97.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k7-W",
+        "unit": "第6单元",
+        "title": "第7课：青蛙写诗（会写字）",
+        "lessonTitle": "第7课：青蛙写诗",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "下",
+            "pinyin": "xià",
+            "phrase": "下降",
+            "prompt": "下降的下",
+            "audio": "assets/audio/c_4344a0a04d.mp3"
+          },
+          {
+            "char": "个",
+            "pinyin": "gè",
+            "phrase": "两个",
+            "prompt": "两个的个",
+            "audio": "assets/audio/c_6c092b690d.mp3"
+          },
+          {
+            "char": "雨",
+            "pinyin": "yǔ",
+            "phrase": "雷雨",
+            "prompt": "雷雨的雨",
+            "audio": "assets/audio/c_a90498a912.mp3"
+          },
+          {
+            "char": "们",
+            "pinyin": "men",
+            "phrase": "人们",
+            "prompt": "人们的们",
+            "audio": "assets/audio/c_b6e55bb1c1.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k8-W",
+        "unit": "第6单元",
+        "title": "第8课：雨点儿（会写字）",
+        "lessonTitle": "第8课：雨点儿",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "问",
+            "pinyin": "wèn",
+            "phrase": "访问",
+            "prompt": "访问的问",
+            "audio": "assets/audio/c_36b12c98e2.mp3"
+          },
+          {
+            "char": "有",
+            "pinyin": "yǒu",
+            "phrase": "还有",
+            "prompt": "还有的有",
+            "audio": "assets/audio/c_b9d9d4e2c4.mp3"
+          },
+          {
+            "char": "半",
+            "pinyin": "bàn",
+            "phrase": "一半",
+            "prompt": "一半的半",
+            "audio": "assets/audio/c_5f4d382f2e.mp3"
+          },
+          {
+            "char": "从",
+            "pinyin": "cóng",
+            "phrase": "从前",
+            "prompt": "从前的从",
+            "audio": "assets/audio/c_206705c0d0.mp3"
+          },
+          {
+            "char": "你",
+            "pinyin": "nǐ",
+            "phrase": "你们",
+            "prompt": "你们的你",
+            "audio": "assets/audio/c_17691a328c.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k9-W",
+        "unit": "第7单元",
+        "title": "第9课：明天要远足（会写字）",
+        "lessonTitle": "第9课：明天要远足",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "才",
+            "pinyin": "cái",
+            "phrase": "才干",
+            "prompt": "才干的才",
+            "audio": "assets/audio/c_303cfa0358.mp3"
+          },
+          {
+            "char": "明",
+            "pinyin": "míng",
+            "phrase": "明亮",
+            "prompt": "明亮的明",
+            "audio": "assets/audio/c_79eb098821.mp3"
+          },
+          {
+            "char": "同",
+            "pinyin": "tóng",
+            "phrase": "一同",
+            "prompt": "一同的同",
+            "audio": "assets/audio/c_f1d89935ef.mp3"
+          },
+          {
+            "char": "学",
+            "pinyin": "xué",
+            "phrase": "同学",
+            "prompt": "同学的学",
+            "audio": "assets/audio/c_f26b09fb42.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k10-W",
+        "unit": "第7单元",
+        "title": "第10课：大还是小（会写字）",
+        "lessonTitle": "第10课：大还是小",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "自",
+            "pinyin": "zì",
+            "phrase": "自己",
+            "prompt": "自己的自",
+            "audio": "assets/audio/c_768c8bf265.mp3"
+          },
+          {
+            "char": "己",
+            "pinyin": "jǐ",
+            "phrase": "自己",
+            "prompt": "自己的己",
+            "audio": "assets/audio/c_9e31424f38.mp3"
+          },
+          {
+            "char": "门",
+            "pinyin": "mén",
+            "phrase": "门板",
+            "prompt": "门板的门",
+            "audio": "assets/audio/c_e8b54fd453.mp3"
+          },
+          {
+            "char": "衣",
+            "pinyin": "yī",
+            "phrase": "棉衣",
+            "prompt": "棉衣的衣",
+            "audio": "assets/audio/c_77cd5455e5.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k11-W",
+        "unit": "第7单元",
+        "title": "第11课：项链（会写字）",
+        "lessonTitle": "第11课：项链",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "白",
+            "pinyin": "bái",
+            "phrase": "雪白",
+            "prompt": "雪白的白",
+            "audio": "assets/audio/c_bcc7cfbfd3.mp3"
+          },
+          {
+            "char": "的",
+            "pinyin": "de",
+            "phrase": "红色的",
+            "prompt": "红色的的",
+            "audio": "assets/audio/c_8ef7424484.mp3"
+          },
+          {
+            "char": "又",
+            "pinyin": "yòu",
+            "phrase": "又名",
+            "prompt": "又名的又",
+            "audio": "assets/audio/c_736307b4ce.mp3"
+          },
+          {
+            "char": "和",
+            "pinyin": "hé",
+            "phrase": "我和你",
+            "prompt": "我和你的和",
+            "audio": "assets/audio/c_dd0c823c69.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k12-W",
+        "unit": "第8单元",
+        "title": "第12课：雪地里的小画家（会写字）",
+        "lessonTitle": "第12课：雪地里的小画家",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "竹",
+            "pinyin": "zhú",
+            "phrase": "竹林",
+            "prompt": "竹林的竹",
+            "audio": "assets/audio/c_ae7c0f98a5.mp3"
+          },
+          {
+            "char": "牙",
+            "pinyin": "yá",
+            "phrase": "牙齿",
+            "prompt": "牙齿的牙",
+            "audio": "assets/audio/c_7107ab224a.mp3"
+          },
+          {
+            "char": "马",
+            "pinyin": "mǎ",
+            "phrase": "骏马",
+            "prompt": "骏马的马",
+            "audio": "assets/audio/c_05b0a5bbed.mp3"
+          },
+          {
+            "char": "用",
+            "pinyin": "yòng",
+            "phrase": "使用",
+            "prompt": "使用的用",
+            "audio": "assets/audio/c_caf6164045.mp3"
+          },
+          {
+            "char": "几",
+            "pinyin": "jǐ",
+            "phrase": "几个",
+            "prompt": "几个的几",
+            "audio": "assets/audio/c_4da947d9d9.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1a-k13-W",
+        "unit": "第8单元",
+        "title": "第13课：乌鸦喝水（会写字）",
+        "lessonTitle": "第13课：乌鸦喝水",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "只",
+            "pinyin": "zhī",
+            "phrase": "一只鸟",
+            "prompt": "一只鸟的只",
+            "audio": "assets/audio/c_15a209f013.mp3"
+          },
+          {
+            "char": "石",
+            "pinyin": "shí",
+            "phrase": "石桥",
+            "prompt": "石桥的石",
+            "audio": "assets/audio/c_48500e0cc2.mp3"
+          },
+          {
+            "char": "出",
+            "pinyin": "chū",
+            "phrase": "出来",
+            "prompt": "出来的出",
+            "audio": "assets/audio/c_65304091a6.mp3"
           },
           {
             "char": "见",
@@ -757,254 +957,62 @@
         ]
       },
       {
-        "id": "1A-L32-W",
-        "unit": "第7单元",
-        "title": "第6课：影子（会写字）",
-        "lessonTitle": "第6课：影子",
+        "id": "1a-k14-W",
+        "unit": "第8单元",
+        "title": "第14课：小蜗牛（会写字）",
+        "lessonTitle": "第14课：小蜗牛",
         "category": "会写字",
         "items": [
           {
-            "char": "在",
-            "pinyin": "zài",
-            "phrase": "正在",
-            "prompt": "正在的在",
-            "audio": "assets/audio/c_dc8b220596.mp3"
-          },
-          {
-            "char": "我",
-            "pinyin": "wǒ",
-            "phrase": "我们",
-            "prompt": "我们的我",
-            "audio": "assets/audio/c_3cb75618df.mp3"
-          },
-          {
-            "char": "左",
-            "pinyin": "zuǒ",
-            "phrase": "左右",
-            "prompt": "左右的左",
-            "audio": "assets/audio/c_9738b72cf1.mp3"
-          },
-          {
-            "char": "右",
-            "pinyin": "yòu",
-            "phrase": "左右",
-            "prompt": "左右的右",
-            "audio": "assets/audio/c_122df86fb3.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L33-W",
-        "unit": "第7单元",
-        "title": "第7课：两件宝（会写字）",
-        "lessonTitle": "第7课：两件宝",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "和",
-            "pinyin": "hé",
-            "phrase": "和平",
-            "prompt": "和平的和",
-            "audio": "assets/audio/c_21a00ad8b1.mp3"
-          },
-          {
-            "char": "也",
-            "pinyin": "yě",
-            "phrase": "也许",
-            "prompt": "也许的也",
-            "audio": "assets/audio/c_971c5dfba5.mp3"
-          },
-          {
-            "char": "又",
-            "pinyin": "yòu",
-            "phrase": "又名",
-            "prompt": "又名的又",
-            "audio": "assets/audio/c_736307b4ce.mp3"
-          },
-          {
-            "char": "才",
-            "pinyin": "cái",
-            "phrase": "才能",
-            "prompt": "才能的才",
-            "audio": "assets/audio/c_ddd6b46313.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L34-W",
-        "unit": "第7单元",
-        "title": "语文园地7（会写字）",
-        "lessonTitle": "语文园地7",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "爸",
-            "pinyin": "bà",
-            "phrase": "老爸",
-            "prompt": "老爸的爸",
-            "audio": "assets/audio/c_b8a31c46e0.mp3"
+            "char": "对",
+            "pinyin": "duì",
+            "phrase": "对岸",
+            "prompt": "对岸的对",
+            "audio": "assets/audio/c_8d728cc464.mp3"
           },
           {
             "char": "妈",
             "pinyin": "mā",
-            "phrase": "大妈",
-            "prompt": "大妈的妈",
-            "audio": "assets/audio/c_a1d017c66c.mp3"
+            "phrase": "妈妈",
+            "prompt": "妈妈的妈",
+            "audio": "assets/audio/c_56fe66fa2f.mp3"
+          },
+          {
+            "char": "全",
+            "pinyin": "quán",
+            "phrase": "全国",
+            "prompt": "全国的全",
+            "audio": "assets/audio/c_1b0050b870.mp3"
+          },
+          {
+            "char": "回",
+            "pinyin": "huí",
+            "phrase": "回答",
+            "prompt": "回答的回",
+            "audio": "assets/audio/c_331036c18f.mp3"
           }
         ]
       },
       {
-        "id": "1A-L35-W",
+        "id": "1a-g8-W",
         "unit": "第8单元",
-        "title": "第8课：比尾巴（会写字）",
-        "lessonTitle": "第8课：比尾巴",
+        "title": "语文园地八（会写字）",
+        "lessonTitle": "语文园地八",
         "category": "会写字",
         "items": [
           {
-            "char": "比",
-            "pinyin": "bǐ",
-            "phrase": "比较",
-            "prompt": "比较的比",
-            "audio": "assets/audio/c_877d8e79f1.mp3"
-          },
-          {
-            "char": "巴",
-            "pinyin": "bā",
-            "phrase": "尾巴",
-            "prompt": "尾巴的巴",
-            "audio": "assets/audio/c_a775d97f33.mp3"
-          },
-          {
-            "char": "长",
-            "pinyin": "cháng",
-            "phrase": "长短",
-            "prompt": "长短的长",
-            "audio": "assets/audio/c_9ad070f681.mp3"
-          },
-          {
-            "char": "公",
+            "char": "工",
             "pinyin": "gōng",
-            "phrase": "公鸡",
-            "prompt": "公鸡的公",
-            "audio": "assets/audio/c_1c025c9039.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L36-W",
-        "unit": "第8单元",
-        "title": "第9课：乌鸦喝水（会写字）",
-        "lessonTitle": "第9课：乌鸦喝水",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "只",
-            "pinyin": "zhī",
-            "phrase": "一只鸟",
-            "prompt": "一只鸟的只",
-            "audio": "assets/audio/c_e9d333f2d2.mp3"
+            "phrase": "工作",
+            "prompt": "工作的工",
+            "audio": "assets/audio/c_72884673d4.mp3"
           },
           {
-            "char": "多",
-            "pinyin": "duō",
-            "phrase": "多么",
-            "prompt": "多么的多",
-            "audio": "assets/audio/c_1d434dea69.mp3"
-          },
-          {
-            "char": "办",
-            "pinyin": "bàn",
-            "phrase": "办法",
-            "prompt": "办法的办",
-            "audio": "assets/audio/c_c6ce520501.mp3"
-          },
-          {
-            "char": "石",
-            "pinyin": "shí",
-            "phrase": "石子",
-            "prompt": "石子的石",
-            "audio": "assets/audio/c_e03dc0ffbf.mp3"
-          },
-          {
-            "char": "出",
-            "pinyin": "chū",
-            "phrase": "出来",
-            "prompt": "出来的出",
-            "audio": "assets/audio/c_65304091a6.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L37-W",
-        "unit": "第8单元",
-        "title": "第10课：雨点儿（会写字）",
-        "lessonTitle": "第10课：雨点儿",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "来",
-            "pinyin": "lái",
-            "phrase": "回来",
-            "prompt": "回来的来",
-            "audio": "assets/audio/c_1378bf6f1d.mp3"
-          },
-          {
-            "char": "半",
-            "pinyin": "bàn",
-            "phrase": "半空",
-            "prompt": "半空的半",
-            "audio": "assets/audio/c_c8eb37b83e.mp3"
-          },
-          {
-            "char": "你",
-            "pinyin": "nǐ",
-            "phrase": "你们",
-            "prompt": "你们的你",
-            "audio": "assets/audio/c_17691a328c.mp3"
-          },
-          {
-            "char": "有",
-            "pinyin": "yǒu",
-            "phrase": "没有",
-            "prompt": "没有的有",
-            "audio": "assets/audio/c_f8b6f81ddd.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1A-L38-W",
-        "unit": "第8单元",
-        "title": "语文园地8（会写字）",
-        "lessonTitle": "语文园地8",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "牛",
-            "pinyin": "niú",
-            "phrase": "小牛",
-            "prompt": "小牛的牛",
-            "audio": "assets/audio/c_5d2357e217.mp3"
-          },
-          {
-            "char": "羊",
-            "pinyin": "yáng",
-            "phrase": "小羊",
-            "prompt": "小羊的羊",
-            "audio": "assets/audio/c_59b3bce5e4.mp3"
-          },
-          {
-            "char": "爪",
-            "pinyin": "zhuǎ",
-            "phrase": "爪子",
-            "prompt": "爪子的爪",
-            "audio": "assets/audio/c_d5d75886e6.mp3"
-          },
-          {
-            "char": "白",
-            "pinyin": "bái",
-            "phrase": "白菜",
-            "prompt": "白菜的白",
-            "audio": "assets/audio/c_8fd325019f.mp3"
+            "char": "厂",
+            "pinyin": "chǎng",
+            "phrase": "工厂",
+            "prompt": "工厂的厂",
+            "audio": "assets/audio/c_d27ef6b5ec.mp3"
           }
         ]
       }
@@ -1013,17 +1021,17 @@
   {
     "id": "g1x",
     "label": "一年级下册",
-    "edition": "统编版（2025年春季修订版）",
+    "edition": "统编版（2016通行版）",
     "status": "verified",
     "writingCount": 200,
     "recognitionCount": 0,
-    "lessonCount": 36,
-    "charTypeSummary": "写字表 200 字（36 课/园地）",
-    "source": "国家中小学智慧教育平台统编版教材目录（经 primary-chinese-kb V1.4_20261204 核对整理）",
-    "editionNote": "仅收录写字表（会写字）；与早期2016版可能存在个别课次差异。",
+    "lessonCount": 29,
+    "charTypeSummary": "写字表 200 字（29 课/园地）",
+    "source": "统编版（2016通行版）写字表/识字表（索引参考 feischi/panda-strokes MIT，组词独立编写并核对）",
+    "editionNote": "收录写字表全部 200 字，组词与听写提示均为独立编写。",
     "lessons": [
       {
-        "id": "1B-L01-W",
+        "id": "1b-s1-W",
         "unit": "第1单元",
         "title": "识字1：春夏秋冬（会写字）",
         "lessonTitle": "识字1：春夏秋冬",
@@ -1032,54 +1040,68 @@
           {
             "char": "春",
             "pinyin": "chūn",
-            "phrase": "春风",
-            "prompt": "春风的春",
-            "audio": "assets/audio/c_37af1ac31c.mp3"
+            "phrase": "春天",
+            "prompt": "春天的春",
+            "audio": "assets/audio/c_bc39cb8f17.mp3"
           },
           {
             "char": "冬",
             "pinyin": "dōng",
-            "phrase": "冬雪",
-            "prompt": "冬雪的冬",
-            "audio": "assets/audio/c_6a58383a62.mp3"
+            "phrase": "冬天",
+            "prompt": "冬天的冬",
+            "audio": "assets/audio/c_45522dbd9c.mp3"
           },
           {
-            "char": "吹",
-            "pinyin": "chuī",
-            "phrase": "吹风",
-            "prompt": "吹风的吹",
-            "audio": "assets/audio/c_b1e8723925.mp3"
+            "char": "风",
+            "pinyin": "fēng",
+            "phrase": "风光",
+            "prompt": "风光的风",
+            "audio": "assets/audio/c_d6e8134d39.mp3"
+          },
+          {
+            "char": "雪",
+            "pinyin": "xuě",
+            "phrase": "雪白",
+            "prompt": "雪白的雪",
+            "audio": "assets/audio/c_1d5d264ad0.mp3"
           },
           {
             "char": "花",
             "pinyin": "huā",
-            "phrase": "红花",
-            "prompt": "红花的花",
-            "audio": "assets/audio/c_9f42214491.mp3"
+            "phrase": "花朵",
+            "prompt": "花朵的花",
+            "audio": "assets/audio/c_6f87fb877f.mp3"
           },
           {
             "char": "飞",
             "pinyin": "fēi",
-            "phrase": "飞鸟",
-            "prompt": "飞鸟的飞",
-            "audio": "assets/audio/c_136c62b0f2.mp3"
+            "phrase": "飞快",
+            "prompt": "飞快的飞",
+            "audio": "assets/audio/c_ac079447f7.mp3"
           },
           {
             "char": "入",
             "pinyin": "rù",
-            "phrase": "入口",
-            "prompt": "入口的入",
-            "audio": "assets/audio/c_35ebfa105c.mp3"
+            "phrase": "加入",
+            "prompt": "加入的入",
+            "audio": "assets/audio/c_5c0adab35c.mp3"
           }
         ]
       },
       {
-        "id": "1B-L02-W",
+        "id": "1b-s2-W",
         "unit": "第1单元",
         "title": "识字2：姓氏歌（会写字）",
         "lessonTitle": "识字2：姓氏歌",
         "category": "会写字",
         "items": [
+          {
+            "char": "姓",
+            "pinyin": "xìng",
+            "phrase": "姓氏",
+            "prompt": "姓氏的姓",
+            "audio": "assets/audio/c_574d1edf44.mp3"
+          },
           {
             "char": "什",
             "pinyin": "shén",
@@ -1095,37 +1117,37 @@
             "audio": "assets/audio/c_6a66cfcbe3.mp3"
           },
           {
-            "char": "古",
-            "pinyin": "gǔ",
-            "phrase": "古代",
-            "prompt": "古代的古",
-            "audio": "assets/audio/c_05241a2069.mp3"
-          },
-          {
-            "char": "胡",
-            "pinyin": "hú",
-            "phrase": "胡子",
-            "prompt": "胡子的胡",
-            "audio": "assets/audio/c_351a939db9.mp3"
-          },
-          {
             "char": "双",
             "pinyin": "shuāng",
-            "phrase": "双手",
-            "prompt": "双手的双",
-            "audio": "assets/audio/c_87971cd64e.mp3"
+            "phrase": "双臂",
+            "prompt": "双臂的双",
+            "audio": "assets/audio/c_595ec3a484.mp3"
           },
           {
-            "char": "言",
-            "pinyin": "yán",
-            "phrase": "语言",
-            "prompt": "语言的言",
-            "audio": "assets/audio/c_f931922f46.mp3"
+            "char": "国",
+            "pinyin": "guó",
+            "phrase": "出国",
+            "prompt": "出国的国",
+            "audio": "assets/audio/c_70b50fabf7.mp3"
+          },
+          {
+            "char": "王",
+            "pinyin": "wáng",
+            "phrase": "国王",
+            "prompt": "国王的王",
+            "audio": "assets/audio/c_b1407c34cc.mp3"
+          },
+          {
+            "char": "方",
+            "pinyin": "fāng",
+            "phrase": "地方",
+            "prompt": "地方的方",
+            "audio": "assets/audio/c_fc8fdb35d4.mp3"
           }
         ]
       },
       {
-        "id": "1B-L03-W",
+        "id": "1b-s3-W",
         "unit": "第1单元",
         "title": "识字3：小青蛙（会写字）",
         "lessonTitle": "识字3：小青蛙",
@@ -1134,9 +1156,9 @@
           {
             "char": "青",
             "pinyin": "qīng",
-            "phrase": "青蛙",
-            "prompt": "青蛙的青",
-            "audio": "assets/audio/c_96e5d5f1cd.mp3"
+            "phrase": "青草",
+            "prompt": "青草的青",
+            "audio": "assets/audio/c_5e98bf8954.mp3"
           },
           {
             "char": "清",
@@ -1146,6 +1168,13 @@
             "audio": "assets/audio/c_c602fb2c27.mp3"
           },
           {
+            "char": "气",
+            "pinyin": "qì",
+            "phrase": "力气",
+            "prompt": "力气的气",
+            "audio": "assets/audio/c_f320fcf42c.mp3"
+          },
+          {
             "char": "晴",
             "pinyin": "qíng",
             "phrase": "晴天",
@@ -1153,11 +1182,11 @@
             "audio": "assets/audio/c_f570f64c47.mp3"
           },
           {
-            "char": "苗",
-            "pinyin": "miáo",
-            "phrase": "禾苗",
-            "prompt": "禾苗的苗",
-            "audio": "assets/audio/c_87b1e395b0.mp3"
+            "char": "情",
+            "pinyin": "qíng",
+            "phrase": "心情",
+            "prompt": "心情的情",
+            "audio": "assets/audio/c_5f75e8ccea.mp3"
           },
           {
             "char": "请",
@@ -1169,14 +1198,14 @@
           {
             "char": "生",
             "pinyin": "shēng",
-            "phrase": "生病",
-            "prompt": "生病的生",
-            "audio": "assets/audio/c_03fa422dbd.mp3"
+            "phrase": "生气",
+            "prompt": "生气的生",
+            "audio": "assets/audio/c_3370b5e98e.mp3"
           }
         ]
       },
       {
-        "id": "1B-L04-W",
+        "id": "1b-s4-W",
         "unit": "第1单元",
         "title": "识字4：猜字谜（会写字）",
         "lessonTitle": "识字4：猜字谜",
@@ -1185,220 +1214,146 @@
           {
             "char": "字",
             "pinyin": "zì",
-            "phrase": "字谜",
-            "prompt": "字谜的字",
-            "audio": "assets/audio/c_84c4f27f97.mp3"
+            "phrase": "写字",
+            "prompt": "写字的字",
+            "audio": "assets/audio/c_92de6a3de2.mp3"
+          },
+          {
+            "char": "左",
+            "pinyin": "zuǒ",
+            "phrase": "左右",
+            "prompt": "左右的左",
+            "audio": "assets/audio/c_9738b72cf1.mp3"
+          },
+          {
+            "char": "右",
+            "pinyin": "yòu",
+            "phrase": "左右",
+            "prompt": "左右的右",
+            "audio": "assets/audio/c_122df86fb3.mp3"
           },
           {
             "char": "红",
             "pinyin": "hóng",
-            "phrase": "红花",
-            "prompt": "红花的红",
-            "audio": "assets/audio/c_51f8786535.mp3"
+            "phrase": "红军",
+            "prompt": "红军的红",
+            "audio": "assets/audio/c_c383e3b513.mp3"
+          },
+          {
+            "char": "时",
+            "pinyin": "shí",
+            "phrase": "时间",
+            "prompt": "时间的时",
+            "audio": "assets/audio/c_89ddd130f5.mp3"
           },
           {
             "char": "动",
             "pinyin": "dòng",
-            "phrase": "感动",
-            "prompt": "感动的动",
-            "audio": "assets/audio/c_3844899cfe.mp3"
+            "phrase": "劳动",
+            "prompt": "劳动的动",
+            "audio": "assets/audio/c_7346c3d9ef.mp3"
           },
           {
             "char": "万",
             "pinyin": "wàn",
-            "phrase": "千万",
-            "prompt": "千万的万",
-            "audio": "assets/audio/c_d9d16973d6.mp3"
-          },
-          {
-            "char": "无",
-            "pinyin": "wú",
-            "phrase": "无法",
-            "prompt": "无法的无",
-            "audio": "assets/audio/c_6f74458494.mp3"
-          },
-          {
-            "char": "明",
-            "pinyin": "míng",
-            "phrase": "明亮",
-            "prompt": "明亮的明",
-            "audio": "assets/audio/c_79eb098821.mp3"
+            "phrase": "万物",
+            "prompt": "万物的万",
+            "audio": "assets/audio/c_3e80248120.mp3"
           }
         ]
       },
       {
-        "id": "1B-L05-W",
-        "unit": "第1单元",
-        "title": "语文园地1（会写字）",
-        "lessonTitle": "语文园地1",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "文",
-            "pinyin": "wén",
-            "phrase": "课文",
-            "prompt": "课文的文",
-            "audio": "assets/audio/c_6008674525.mp3"
-          },
-          {
-            "char": "卡",
-            "pinyin": "kǎ",
-            "phrase": "卡片",
-            "prompt": "卡片的卡",
-            "audio": "assets/audio/c_b22f2f9952.mp3"
-          },
-          {
-            "char": "片",
-            "pinyin": "piàn",
-            "phrase": "卡片",
-            "prompt": "卡片的片",
-            "audio": "assets/audio/c_d2c6d7e8d5.mp3"
-          },
-          {
-            "char": "合",
-            "pinyin": "hé",
-            "phrase": "合唱",
-            "prompt": "合唱的合",
-            "audio": "assets/audio/c_8a56fc2d62.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L06-W",
+        "id": "1b-k1-W",
         "unit": "第2单元",
-        "title": "第1课：热爱中国共产党（会写字）",
-        "lessonTitle": "第1课：热爱中国共产党",
+        "title": "第1课：吃水不忘挖井人（会写字）",
+        "lessonTitle": "第1课：吃水不忘挖井人",
         "category": "会写字",
         "items": [
           {
-            "char": "共",
-            "pinyin": "gòng",
-            "phrase": "共同",
-            "prompt": "共同的共",
-            "audio": "assets/audio/c_f37fe4a07d.mp3"
+            "char": "吃",
+            "pinyin": "chī",
+            "phrase": "吃惊",
+            "prompt": "吃惊的吃",
+            "audio": "assets/audio/c_9e6187f927.mp3"
           },
           {
-            "char": "产",
-            "pinyin": "chǎn",
-            "phrase": "生产",
-            "prompt": "生产的产",
-            "audio": "assets/audio/c_ab59e0755b.mp3"
-          },
-          {
-            "char": "党",
-            "pinyin": "dǎng",
-            "phrase": "党员",
-            "prompt": "党员的党",
-            "audio": "assets/audio/c_704b94cfbb.mp3"
-          },
-          {
-            "char": "太",
-            "pinyin": "tài",
-            "phrase": "太阳",
-            "prompt": "太阳的太",
-            "audio": "assets/audio/c_aa67c7ea52.mp3"
-          },
-          {
-            "char": "阳",
-            "pinyin": "yáng",
-            "phrase": "阳光",
-            "prompt": "阳光的阳",
-            "audio": "assets/audio/c_41f2a09995.mp3"
-          },
-          {
-            "char": "光",
-            "pinyin": "guāng",
-            "phrase": "阳光",
-            "prompt": "阳光的光",
-            "audio": "assets/audio/c_66333e102d.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L07-W",
-        "unit": "第2单元",
-        "title": "第2课：吃水不忘挖井人（会写字）",
-        "lessonTitle": "第2课：吃水不忘挖井人",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "井",
-            "pinyin": "jǐng",
-            "phrase": "水井",
-            "prompt": "水井的井",
-            "audio": "assets/audio/c_8bac95cc02.mp3"
+            "char": "叫",
+            "pinyin": "jiào",
+            "phrase": "尖叫",
+            "prompt": "尖叫的叫",
+            "audio": "assets/audio/c_8951845a75.mp3"
           },
           {
             "char": "主",
             "pinyin": "zhǔ",
-            "phrase": "主席",
-            "prompt": "主席的主",
-            "audio": "assets/audio/c_baa60fcfd9.mp3"
+            "phrase": "公主",
+            "prompt": "公主的主",
+            "audio": "assets/audio/c_7d468e20cd.mp3"
           },
           {
             "char": "江",
             "pinyin": "jiāng",
-            "phrase": "江水",
-            "prompt": "江水的江",
-            "audio": "assets/audio/c_8c946650eb.mp3"
+            "phrase": "江河",
+            "prompt": "江河的江",
+            "audio": "assets/audio/c_e751333dc1.mp3"
           },
           {
             "char": "住",
             "pinyin": "zhù",
-            "phrase": "居住",
-            "prompt": "居住的住",
-            "audio": "assets/audio/c_fdd422ca6a.mp3"
+            "phrase": "不住",
+            "prompt": "不住的住",
+            "audio": "assets/audio/c_956ec3395f.mp3"
           },
           {
-            "char": "方",
-            "pinyin": "fāng",
-            "phrase": "方向",
-            "prompt": "方向的方",
-            "audio": "assets/audio/c_5c02074deb.mp3"
+            "char": "没",
+            "pinyin": "méi",
+            "phrase": "没有",
+            "prompt": "没有的没",
+            "audio": "assets/audio/c_dad9c0e26a.mp3"
           },
           {
-            "char": "后",
-            "pinyin": "hòu",
-            "phrase": "以后",
-            "prompt": "以后的后",
-            "audio": "assets/audio/c_daf61dd3f1.mp3"
+            "char": "以",
+            "pinyin": "yǐ",
+            "phrase": "以前",
+            "prompt": "以前的以",
+            "audio": "assets/audio/c_64a855db3c.mp3"
           }
         ]
       },
       {
-        "id": "1B-L08-W",
+        "id": "1b-k2-W",
         "unit": "第2单元",
-        "title": "第3课：我多想去看看（会写字）",
-        "lessonTitle": "第3课：我多想去看看",
+        "title": "第2课：我多想去看看（会写字）",
+        "lessonTitle": "第2课：我多想去看看",
         "category": "会写字",
         "items": [
           {
-            "char": "告",
-            "pinyin": "gào",
-            "phrase": "告诉",
-            "prompt": "告诉的告",
-            "audio": "assets/audio/c_cf6b941430.mp3"
-          },
-          {
-            "char": "的",
-            "pinyin": "de",
-            "phrase": "有的",
-            "prompt": "有的的的",
-            "audio": "assets/audio/c_9a58ab063f.mp3"
+            "char": "多",
+            "pinyin": "duō",
+            "phrase": "多么",
+            "prompt": "多么的多",
+            "audio": "assets/audio/c_1d434dea69.mp3"
           },
           {
             "char": "会",
             "pinyin": "huì",
-            "phrase": "开会",
-            "prompt": "开会的会",
-            "audio": "assets/audio/c_91bc4c84ec.mp3"
+            "phrase": "会师",
+            "prompt": "会师的会",
+            "audio": "assets/audio/c_574a85b26f.mp3"
+          },
+          {
+            "char": "走",
+            "pinyin": "zǒu",
+            "phrase": "走廊",
+            "prompt": "走廊的走",
+            "audio": "assets/audio/c_7a8043361b.mp3"
           },
           {
             "char": "北",
             "pinyin": "běi",
-            "phrase": "北方",
-            "prompt": "北方的北",
-            "audio": "assets/audio/c_c3d33efd48.mp3"
+            "phrase": "东北",
+            "prompt": "东北的北",
+            "audio": "assets/audio/c_bb7836fac0.mp3"
           },
           {
             "char": "京",
@@ -1417,48 +1372,148 @@
         ]
       },
       {
-        "id": "1B-L09-W",
+        "id": "1b-k3-W",
         "unit": "第2单元",
-        "title": "语文园地2（会写字）",
-        "lessonTitle": "语文园地2",
+        "title": "第3课：一个接一个（会写字）",
+        "lessonTitle": "第3课：一个接一个",
         "category": "会写字",
         "items": [
           {
-            "char": "写",
-            "pinyin": "xiě",
-            "phrase": "写字",
-            "prompt": "写字的写",
-            "audio": "assets/audio/c_ab9cfc0778.mp3"
+            "char": "过",
+            "pinyin": "guò",
+            "phrase": "难过",
+            "prompt": "难过的过",
+            "audio": "assets/audio/c_9228fc9ac3.mp3"
           },
           {
-            "char": "认",
-            "pinyin": "rèn",
-            "phrase": "认识",
-            "prompt": "认识的认",
-            "audio": "assets/audio/c_e12d6e6511.mp3"
+            "char": "各",
+            "pinyin": "gè",
+            "phrase": "各自",
+            "prompt": "各自的各",
+            "audio": "assets/audio/c_cb1a857ac8.mp3"
+          },
+          {
+            "char": "种",
+            "pinyin": "zhǒng",
+            "phrase": "种子",
+            "prompt": "种子的种",
+            "audio": "assets/audio/c_0142ef78b8.mp3"
+          },
+          {
+            "char": "样",
+            "pinyin": "yàng",
+            "phrase": "样子",
+            "prompt": "样子的样",
+            "audio": "assets/audio/c_5d2480dfdb.mp3"
+          },
+          {
+            "char": "伙",
+            "pinyin": "huǒ",
+            "phrase": "伙伴",
+            "prompt": "伙伴的伙",
+            "audio": "assets/audio/c_a4f0180bc0.mp3"
+          },
+          {
+            "char": "伴",
+            "pinyin": "bàn",
+            "phrase": "伙伴",
+            "prompt": "伙伴的伴",
+            "audio": "assets/audio/c_51c94c3f0b.mp3"
+          },
+          {
+            "char": "这",
+            "pinyin": "zhè",
+            "phrase": "这时",
+            "prompt": "这时的这",
+            "audio": "assets/audio/c_d05f5e0d5e.mp3"
           }
         ]
       },
       {
-        "id": "1B-L10-W",
-        "unit": "第3单元",
-        "title": "第4课：小公鸡和小鸭子（会写字）",
-        "lessonTitle": "第4课：小公鸡和小鸭子",
+        "id": "1b-k4-W",
+        "unit": "第2单元",
+        "title": "第4课：四个太阳（会写字）",
+        "lessonTitle": "第4课：四个太阳",
         "category": "会写字",
         "items": [
           {
-            "char": "走",
-            "pinyin": "zǒu",
-            "phrase": "走出",
-            "prompt": "走出的走",
-            "audio": "assets/audio/c_24c6c9a659.mp3"
+            "char": "太",
+            "pinyin": "tài",
+            "phrase": "太太",
+            "prompt": "太太的太",
+            "audio": "assets/audio/c_668683e00f.mp3"
+          },
+          {
+            "char": "阳",
+            "pinyin": "yáng",
+            "phrase": "阳光",
+            "prompt": "阳光的阳",
+            "audio": "assets/audio/c_41f2a09995.mp3"
+          },
+          {
+            "char": "校",
+            "pinyin": "xiào",
+            "phrase": "学校",
+            "prompt": "学校的校",
+            "audio": "assets/audio/c_ae2c91431a.mp3"
+          },
+          {
+            "char": "金",
+            "pinyin": "jīn",
+            "phrase": "金桂",
+            "prompt": "金桂的金",
+            "audio": "assets/audio/c_2a99ee4091.mp3"
+          },
+          {
+            "char": "秋",
+            "pinyin": "qiū",
+            "phrase": "秋千",
+            "prompt": "秋千的秋",
+            "audio": "assets/audio/c_db001fcfd0.mp3"
+          },
+          {
+            "char": "因",
+            "pinyin": "yīn",
+            "phrase": "因此",
+            "prompt": "因此的因",
+            "audio": "assets/audio/c_93bf1cc6b3.mp3"
+          },
+          {
+            "char": "为",
+            "pinyin": "wèi",
+            "phrase": "为什么",
+            "prompt": "为什么的为",
+            "audio": "assets/audio/c_383379abf1.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k5-W",
+        "unit": "第3单元",
+        "title": "第5课：小公鸡和小鸭子（会写字）",
+        "lessonTitle": "第5课：小公鸡和小鸭子",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "他",
+            "pinyin": "tā",
+            "phrase": "他们",
+            "prompt": "他们的他",
+            "audio": "assets/audio/c_6a95e0a641.mp3"
+          },
+          {
+            "char": "地",
+            "pinyin": "dì",
+            "phrase": "土地",
+            "prompt": "土地的地",
+            "audio": "assets/audio/c_5175548a3f.mp3"
           },
           {
             "char": "河",
             "pinyin": "hé",
-            "phrase": "小河",
-            "prompt": "小河的河",
-            "audio": "assets/audio/c_822ff54324.mp3"
+            "phrase": "江河",
+            "prompt": "江河的河",
+            "audio": "assets/audio/c_0f28a779f5.mp3"
           },
           {
             "char": "说",
@@ -1468,92 +1523,69 @@
             "audio": "assets/audio/c_c69ab9b706.mp3"
           },
           {
-            "char": "让",
-            "pinyin": "ràng",
-            "phrase": "让开",
-            "prompt": "让开的让",
-            "audio": "assets/audio/c_6ed12e0285.mp3"
+            "char": "也",
+            "pinyin": "yě",
+            "phrase": "也许",
+            "prompt": "也许的也",
+            "audio": "assets/audio/c_971c5dfba5.mp3"
           },
           {
-            "char": "自",
-            "pinyin": "zì",
-            "phrase": "自己",
-            "prompt": "自己的自",
-            "audio": "assets/audio/c_768c8bf265.mp3"
+            "char": "听",
+            "pinyin": "tīng",
+            "phrase": "听见",
+            "prompt": "听见的听",
+            "audio": "assets/audio/c_e1f74d2e36.mp3"
           },
           {
-            "char": "己",
-            "pinyin": "jǐ",
-            "phrase": "自己",
-            "prompt": "自己的己",
-            "audio": "assets/audio/c_9e31424f38.mp3"
+            "char": "哥",
+            "pinyin": "gē",
+            "phrase": "哥哥",
+            "prompt": "哥哥的哥",
+            "audio": "assets/audio/c_00418b0723.mp3"
           }
         ]
       },
       {
-        "id": "1B-L11-W",
+        "id": "1b-k6-W",
         "unit": "第3单元",
-        "title": "第5课：树和喜鹊（会写字）",
-        "lessonTitle": "第5课：树和喜鹊",
+        "title": "第6课：树和喜鹊（会写字）",
+        "lessonTitle": "第6课：树和喜鹊",
         "category": "会写字",
         "items": [
           {
-            "char": "从",
-            "pinyin": "cóng",
-            "phrase": "从前",
-            "prompt": "从前的从",
-            "audio": "assets/audio/c_206705c0d0.mp3"
+            "char": "单",
+            "pinyin": "dān",
+            "phrase": "单独",
+            "prompt": "单独的单",
+            "audio": "assets/audio/c_700162423f.mp3"
           },
           {
-            "char": "好",
-            "pinyin": "hǎo",
-            "phrase": "好看",
-            "prompt": "好看的好",
-            "audio": "assets/audio/c_293d626094.mp3"
+            "char": "居",
+            "pinyin": "jū",
+            "phrase": "邻居",
+            "prompt": "邻居的居",
+            "audio": "assets/audio/c_c0a6f78192.mp3"
           },
           {
-            "char": "们",
-            "pinyin": "men",
-            "phrase": "他们",
-            "prompt": "他们的们",
-            "audio": "assets/audio/c_5caec9b9bc.mp3"
+            "char": "招",
+            "pinyin": "zhāo",
+            "phrase": "招引",
+            "prompt": "招引的招",
+            "audio": "assets/audio/c_e67053dcff.mp3"
           },
           {
-            "char": "叫",
-            "pinyin": "jiào",
-            "phrase": "叫声",
-            "prompt": "叫声的叫",
-            "audio": "assets/audio/c_59b526446c.mp3"
+            "char": "呼",
+            "pinyin": "hū",
+            "phrase": "欢呼",
+            "prompt": "欢呼的呼",
+            "audio": "assets/audio/c_06be3ccb97.mp3"
           },
-          {
-            "char": "他",
-            "pinyin": "tā",
-            "phrase": "他们",
-            "prompt": "他们的他",
-            "audio": "assets/audio/c_6a95e0a641.mp3"
-          },
-          {
-            "char": "回",
-            "pinyin": "huí",
-            "phrase": "回来",
-            "prompt": "回来的回",
-            "audio": "assets/audio/c_dd9f726883.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L12-W",
-        "unit": "第3单元",
-        "title": "第6课：怎么都快乐（会写字）",
-        "lessonTitle": "第6课：怎么都快乐",
-        "category": "会写字",
-        "items": [
           {
             "char": "快",
             "pinyin": "kuài",
-            "phrase": "快乐",
-            "prompt": "快乐的快",
-            "audio": "assets/audio/c_30b7e55250.mp3"
+            "phrase": "赶快",
+            "prompt": "赶快的快",
+            "audio": "assets/audio/c_720e02a253.mp3"
           },
           {
             "char": "乐",
@@ -1561,6 +1593,29 @@
             "phrase": "快乐",
             "prompt": "快乐的乐",
             "audio": "assets/audio/c_d4d3e26800.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k7-W",
+        "unit": "第3单元",
+        "title": "第7课：怎么都快乐（会写字）",
+        "lessonTitle": "第7课：怎么都快乐",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "玩",
+            "pinyin": "wán",
+            "phrase": "玩耍",
+            "prompt": "玩耍的玩",
+            "audio": "assets/audio/c_ac7be3c760.mp3"
+          },
+          {
+            "char": "很",
+            "pinyin": "hěn",
+            "phrase": "很多",
+            "prompt": "很多的很",
+            "audio": "assets/audio/c_d42fcc7b94.mp3"
           },
           {
             "char": "当",
@@ -1570,208 +1625,192 @@
             "audio": "assets/audio/c_753b9e0e15.mp3"
           },
           {
-            "char": "书",
-            "pinyin": "shū",
-            "phrase": "看书",
-            "prompt": "看书的书",
-            "audio": "assets/audio/c_e08022b623.mp3"
+            "char": "音",
+            "pinyin": "yīn",
+            "phrase": "声音",
+            "prompt": "声音的音",
+            "audio": "assets/audio/c_43d4787501.mp3"
           },
           {
-            "char": "画",
-            "pinyin": "huà",
-            "phrase": "图画",
-            "prompt": "图画的画",
-            "audio": "assets/audio/c_c91ea32c21.mp3"
+            "char": "讲",
+            "pinyin": "jiǎng",
+            "phrase": "讲桌",
+            "prompt": "讲桌的讲",
+            "audio": "assets/audio/c_f2b8038fb4.mp3"
           },
           {
-            "char": "毛",
-            "pinyin": "máo",
-            "phrase": "羽毛",
-            "prompt": "羽毛的毛",
-            "audio": "assets/audio/c_da37be2e66.mp3"
+            "char": "行",
+            "pinyin": "xíng",
+            "phrase": "行走",
+            "prompt": "行走的行",
+            "audio": "assets/audio/c_1646072f77.mp3"
+          },
+          {
+            "char": "许",
+            "pinyin": "xǔ",
+            "phrase": "也许",
+            "prompt": "也许的许",
+            "audio": "assets/audio/c_5c40b84212.mp3"
           }
         ]
       },
       {
-        "id": "1B-L13-W",
-        "unit": "第3单元",
-        "title": "语文园地3（会写字）",
-        "lessonTitle": "语文园地3",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "止",
-            "pinyin": "zhǐ",
-            "phrase": "停止",
-            "prompt": "停止的止",
-            "audio": "assets/audio/c_9244826235.mp3"
-          },
-          {
-            "char": "斤",
-            "pinyin": "jīn",
-            "phrase": "公斤",
-            "prompt": "公斤的斤",
-            "audio": "assets/audio/c_9decdeda6a.mp3"
-          },
-          {
-            "char": "寸",
-            "pinyin": "cùn",
-            "phrase": "尺寸",
-            "prompt": "尺寸的寸",
-            "audio": "assets/audio/c_0de033a763.mp3"
-          },
-          {
-            "char": "丁",
-            "pinyin": "dīng",
-            "phrase": "园丁",
-            "prompt": "园丁的丁",
-            "audio": "assets/audio/c_7ac5a5d6b8.mp3"
-          },
-          {
-            "char": "千",
-            "pinyin": "qiān",
-            "phrase": "千万",
-            "prompt": "千万的千",
-            "audio": "assets/audio/c_559fd87ae3.mp3"
-          },
-          {
-            "char": "旦",
-            "pinyin": "dàn",
-            "phrase": "元旦",
-            "prompt": "元旦的旦",
-            "audio": "assets/audio/c_105d6bf553.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L14-W",
+        "id": "1b-k8-W",
         "unit": "第4单元",
-        "title": "第7课：静夜思（会写字）",
-        "lessonTitle": "第7课：静夜思",
+        "title": "第8课：静夜思（会写字）",
+        "lessonTitle": "第8课：静夜思",
         "category": "会写字",
         "items": [
           {
             "char": "思",
             "pinyin": "sī",
-            "phrase": "思念",
-            "prompt": "思念的思",
-            "audio": "assets/audio/c_0aea202998.mp3"
+            "phrase": "沉思",
+            "prompt": "沉思的思",
+            "audio": "assets/audio/c_321bc24b08.mp3"
           },
           {
             "char": "床",
             "pinyin": "chuáng",
-            "phrase": "床前",
-            "prompt": "床前的床",
-            "audio": "assets/audio/c_731ee5d0b7.mp3"
+            "phrase": "河床",
+            "prompt": "河床的床",
+            "audio": "assets/audio/c_0a21886abc.mp3"
           },
           {
             "char": "前",
             "pinyin": "qián",
-            "phrase": "床前",
-            "prompt": "床前的前",
-            "audio": "assets/audio/c_cae0277d6f.mp3"
+            "phrase": "以前",
+            "prompt": "以前的前",
+            "audio": "assets/audio/c_03288b7aba.mp3"
           },
           {
-            "char": "地",
-            "pinyin": "dì",
-            "phrase": "地上",
-            "prompt": "地上的地",
-            "audio": "assets/audio/c_8c4df29617.mp3"
+            "char": "光",
+            "pinyin": "guāng",
+            "phrase": "月光",
+            "prompt": "月光的光",
+            "audio": "assets/audio/c_4c36e4798a.mp3"
+          },
+          {
+            "char": "低",
+            "pinyin": "dī",
+            "phrase": "低头",
+            "prompt": "低头的低",
+            "audio": "assets/audio/c_c1ef5c70e8.mp3"
           },
           {
             "char": "故",
             "pinyin": "gù",
-            "phrase": "故乡",
-            "prompt": "故乡的故",
-            "audio": "assets/audio/c_66771ee6ca.mp3"
+            "phrase": "故事",
+            "prompt": "故事的故",
+            "audio": "assets/audio/c_9da6c3ec65.mp3"
           },
           {
             "char": "乡",
             "pinyin": "xiāng",
-            "phrase": "乡亲",
-            "prompt": "乡亲的乡",
-            "audio": "assets/audio/c_95ce61090a.mp3"
+            "phrase": "老乡",
+            "prompt": "老乡的乡",
+            "audio": "assets/audio/c_5266e5ab66.mp3"
           }
         ]
       },
       {
-        "id": "1B-L15-W",
+        "id": "1b-k9-W",
         "unit": "第4单元",
-        "title": "第8课：夜色（会写字）",
-        "lessonTitle": "第8课：夜色",
+        "title": "第9课：夜色（会写字）",
+        "lessonTitle": "第9课：夜色",
         "category": "会写字",
         "items": [
           {
             "char": "色",
             "pinyin": "sè",
-            "phrase": "夜色",
-            "prompt": "夜色的色",
-            "audio": "assets/audio/c_13571a087e.mp3"
+            "phrase": "出色",
+            "prompt": "出色的色",
+            "audio": "assets/audio/c_a1268fbe78.mp3"
           },
           {
-            "char": "把",
-            "pinyin": "bǎ",
-            "phrase": "把手",
-            "prompt": "把手的把",
-            "audio": "assets/audio/c_e73c037313.mp3"
+            "char": "外",
+            "pinyin": "wài",
+            "phrase": "窗外",
+            "prompt": "窗外的外",
+            "audio": "assets/audio/c_75e9c076f7.mp3"
           },
           {
-            "char": "讲",
-            "pinyin": "jiǎng",
-            "phrase": "讲故事",
-            "prompt": "讲故事的讲",
-            "audio": "assets/audio/c_4a4cd0a216.mp3"
+            "char": "看",
+            "pinyin": "kàn",
+            "phrase": "看见",
+            "prompt": "看见的看",
+            "audio": "assets/audio/c_cb585a9af4.mp3"
           },
           {
-            "char": "样",
-            "pinyin": "yàng",
-            "phrase": "一样",
-            "prompt": "一样的样",
-            "audio": "assets/audio/c_9813e994c9.mp3"
+            "char": "爸",
+            "pinyin": "bà",
+            "phrase": "爸爸",
+            "prompt": "爸爸的爸",
+            "audio": "assets/audio/c_3fac7e0acb.mp3"
+          },
+          {
+            "char": "晚",
+            "pinyin": "wǎn",
+            "phrase": "傍晚",
+            "prompt": "傍晚的晚",
+            "audio": "assets/audio/c_4cc8cebba9.mp3"
           },
           {
             "char": "笑",
             "pinyin": "xiào",
-            "phrase": "微笑",
-            "prompt": "微笑的笑",
-            "audio": "assets/audio/c_e86a01861c.mp3"
+            "phrase": "欢笑",
+            "prompt": "欢笑的笑",
+            "audio": "assets/audio/c_7ecdccce74.mp3"
           },
           {
             "char": "再",
             "pinyin": "zài",
-            "phrase": "再见",
-            "prompt": "再见的再",
-            "audio": "assets/audio/c_bb0245b114.mp3"
+            "phrase": "再说",
+            "prompt": "再说的再",
+            "audio": "assets/audio/c_68de6a08a6.mp3"
           }
         ]
       },
       {
-        "id": "1B-L16-W",
+        "id": "1b-k10-W",
         "unit": "第4单元",
-        "title": "第9课：端午粽（会写字）",
-        "lessonTitle": "第9课：端午粽",
+        "title": "第10课：端午粽（会写字）",
+        "lessonTitle": "第10课：端午粽",
         "category": "会写字",
         "items": [
           {
+            "char": "午",
+            "pinyin": "wǔ",
+            "phrase": "中午",
+            "prompt": "中午的午",
+            "audio": "assets/audio/c_1ee14d54af.mp3"
+          },
+          {
             "char": "节",
             "pinyin": "jié",
-            "phrase": "端午节",
-            "prompt": "端午节的节",
-            "audio": "assets/audio/c_88c014e2a5.mp3"
+            "phrase": "节日",
+            "prompt": "节日的节",
+            "audio": "assets/audio/c_061ce1883d.mp3"
+          },
+          {
+            "char": "叶",
+            "pinyin": "yè",
+            "phrase": "树叶",
+            "prompt": "树叶的叶",
+            "audio": "assets/audio/c_d2db23b890.mp3"
           },
           {
             "char": "米",
             "pinyin": "mǐ",
-            "phrase": "糯米",
-            "prompt": "糯米的米",
-            "audio": "assets/audio/c_8d56353a44.mp3"
+            "phrase": "纳米",
+            "prompt": "纳米的米",
+            "audio": "assets/audio/c_a581abca9d.mp3"
           },
           {
-            "char": "间",
-            "pinyin": "jiān",
-            "phrase": "中间",
-            "prompt": "中间的间",
-            "audio": "assets/audio/c_f2720b0311.mp3"
+            "char": "真",
+            "pinyin": "zhēn",
+            "phrase": "认真",
+            "prompt": "认真的真",
+            "audio": "assets/audio/c_99fc0be0b7.mp3"
           },
           {
             "char": "分",
@@ -1781,71 +1820,92 @@
             "audio": "assets/audio/c_6e4ec7c509.mp3"
           },
           {
-            "char": "吃",
-            "pinyin": "chī",
-            "phrase": "好吃",
-            "prompt": "好吃的吃",
-            "audio": "assets/audio/c_07b2e1c052.mp3"
-          },
-          {
-            "char": "肉",
-            "pinyin": "ròu",
-            "phrase": "鲜肉",
-            "prompt": "鲜肉的肉",
-            "audio": "assets/audio/c_519dadd537.mp3"
+            "char": "豆",
+            "pinyin": "dòu",
+            "phrase": "豌豆",
+            "prompt": "豌豆的豆",
+            "audio": "assets/audio/c_e16e94b49f.mp3"
           }
         ]
       },
       {
-        "id": "1B-L17-W",
+        "id": "1b-k11-W",
         "unit": "第4单元",
-        "title": "语文园地4（会写字）",
-        "lessonTitle": "语文园地4",
+        "title": "第11课：彩虹（会写字）",
+        "lessonTitle": "第11课：彩虹",
         "category": "会写字",
         "items": [
           {
-            "char": "册",
-            "pinyin": "cè",
-            "phrase": "书册",
-            "prompt": "书册的册",
-            "audio": "assets/audio/c_725b6f9ddb.mp3"
+            "char": "那",
+            "pinyin": "nà",
+            "phrase": "那边",
+            "prompt": "那边的那",
+            "audio": "assets/audio/c_36e1fe525c.mp3"
           },
           {
-            "char": "支",
-            "pinyin": "zhī",
-            "phrase": "支持",
-            "prompt": "支持的支",
-            "audio": "assets/audio/c_e06e1dcb69.mp3"
+            "char": "着",
+            "pinyin": "zhe",
+            "phrase": "看着",
+            "prompt": "看着的着",
+            "audio": "assets/audio/c_f5e4960520.mp3"
           },
           {
-            "char": "电",
-            "pinyin": "diàn",
-            "phrase": "电视",
-            "prompt": "电视的电",
-            "audio": "assets/audio/c_42b1fc7bf6.mp3"
+            "char": "到",
+            "pinyin": "dào",
+            "phrase": "到底",
+            "prompt": "到底的到",
+            "audio": "assets/audio/c_992c5e9576.mp3"
           },
           {
-            "char": "衣",
-            "pinyin": "yī",
-            "phrase": "上衣",
-            "prompt": "上衣的衣",
-            "audio": "assets/audio/c_3b9d4ce2ae.mp3"
+            "char": "高",
+            "pinyin": "gāo",
+            "phrase": "高兴",
+            "prompt": "高兴的高",
+            "audio": "assets/audio/c_98266d5233.mp3"
+          },
+          {
+            "char": "兴",
+            "pinyin": "xìng",
+            "phrase": "高兴",
+            "prompt": "高兴的兴",
+            "audio": "assets/audio/c_09d7d2f593.mp3"
+          },
+          {
+            "char": "千",
+            "pinyin": "qiān",
+            "phrase": "秋千",
+            "prompt": "秋千的千",
+            "audio": "assets/audio/c_2902e6e779.mp3"
+          },
+          {
+            "char": "成",
+            "pinyin": "chéng",
+            "phrase": "成功",
+            "prompt": "成功的成",
+            "audio": "assets/audio/c_ceaaac56a6.mp3"
           }
         ]
       },
       {
-        "id": "1B-L18-W",
+        "id": "1b-s5-W",
         "unit": "第5单元",
         "title": "识字5：动物儿歌（会写字）",
         "lessonTitle": "识字5：动物儿歌",
         "category": "会写字",
         "items": [
           {
-            "char": "物",
-            "pinyin": "wù",
-            "phrase": "动物",
-            "prompt": "动物的物",
-            "audio": "assets/audio/c_fe4430f3c5.mp3"
+            "char": "间",
+            "pinyin": "jiān",
+            "phrase": "中间",
+            "prompt": "中间的间",
+            "audio": "assets/audio/c_f2720b0311.mp3"
+          },
+          {
+            "char": "迷",
+            "pinyin": "mí",
+            "phrase": "迷路",
+            "prompt": "迷路的迷",
+            "audio": "assets/audio/c_34cb88d77e.mp3"
           },
           {
             "char": "造",
@@ -1857,67 +1917,60 @@
           {
             "char": "运",
             "pinyin": "yùn",
-            "phrase": "运输",
-            "prompt": "运输的运",
-            "audio": "assets/audio/c_e5eac3c8d5.mp3"
+            "phrase": "幸运",
+            "prompt": "幸运的运",
+            "audio": "assets/audio/c_1096f17d17.mp3"
+          },
+          {
+            "char": "池",
+            "pinyin": "chí",
+            "phrase": "池塘",
+            "prompt": "池塘的池",
+            "audio": "assets/audio/c_244d074a18.mp3"
           },
           {
             "char": "欢",
             "pinyin": "huān",
-            "phrase": "欢乐",
-            "prompt": "欢乐的欢",
-            "audio": "assets/audio/c_e70ba294fe.mp3"
-          },
-          {
-            "char": "房",
-            "pinyin": "fáng",
-            "phrase": "房前",
-            "prompt": "房前的房",
-            "audio": "assets/audio/c_da8c0a1d7f.mp3"
+            "phrase": "欢笑",
+            "prompt": "欢笑的欢",
+            "audio": "assets/audio/c_6040db1af9.mp3"
           },
           {
             "char": "网",
             "pinyin": "wǎng",
-            "phrase": "结网",
-            "prompt": "结网的网",
-            "audio": "assets/audio/c_b7bdd7121b.mp3"
+            "phrase": "网球",
+            "prompt": "网球的网",
+            "audio": "assets/audio/c_0c8faa89ad.mp3"
           }
         ]
       },
       {
-        "id": "1B-L19-W",
+        "id": "1b-s6-W",
         "unit": "第5单元",
         "title": "识字6：古对今（会写字）",
         "lessonTitle": "识字6：古对今",
         "category": "会写字",
         "items": [
           {
-            "char": "对",
-            "pinyin": "duì",
-            "phrase": "对方",
-            "prompt": "对方的对",
-            "audio": "assets/audio/c_939c74533f.mp3"
+            "char": "古",
+            "pinyin": "gǔ",
+            "phrase": "古代",
+            "prompt": "古代的古",
+            "audio": "assets/audio/c_05241a2069.mp3"
           },
           {
-            "char": "今",
-            "pinyin": "jīn",
-            "phrase": "古今",
-            "prompt": "古今的今",
-            "audio": "assets/audio/c_39c23b418d.mp3"
-          },
-          {
-            "char": "雪",
-            "pinyin": "xuě",
-            "phrase": "雪花",
-            "prompt": "雪花的雪",
-            "audio": "assets/audio/c_63d0afcaa5.mp3"
+            "char": "凉",
+            "pinyin": "liáng",
+            "phrase": "清凉",
+            "prompt": "清凉的凉",
+            "audio": "assets/audio/c_dee6428579.mp3"
           },
           {
             "char": "细",
             "pinyin": "xì",
-            "phrase": "细雨",
-            "prompt": "细雨的细",
-            "audio": "assets/audio/c_449e053ba1.mp3"
+            "phrase": "仔细",
+            "prompt": "仔细的细",
+            "audio": "assets/audio/c_8db686b791.mp3"
           },
           {
             "char": "夕",
@@ -1927,16 +1980,30 @@
             "audio": "assets/audio/c_49294fc472.mp3"
           },
           {
+            "char": "李",
+            "pinyin": "lǐ",
+            "phrase": "李白",
+            "prompt": "李白的李",
+            "audio": "assets/audio/c_5ed443eb89.mp3"
+          },
+          {
             "char": "语",
             "pinyin": "yǔ",
-            "phrase": "鸟语",
-            "prompt": "鸟语的语",
-            "audio": "assets/audio/c_575dc04cb3.mp3"
+            "phrase": "语调",
+            "prompt": "语调的语",
+            "audio": "assets/audio/c_774ce9d622.mp3"
+          },
+          {
+            "char": "香",
+            "pinyin": "xiāng",
+            "phrase": "香甜",
+            "prompt": "香甜的香",
+            "audio": "assets/audio/c_6d19a80525.mp3"
           }
         ]
       },
       {
-        "id": "1B-L20-W",
+        "id": "1b-s7-W",
         "unit": "第5单元",
         "title": "识字7：操场上（会写字）",
         "lessonTitle": "识字7：操场上",
@@ -1945,60 +2012,81 @@
           {
             "char": "打",
             "pinyin": "dǎ",
-            "phrase": "打球",
-            "prompt": "打球的打",
-            "audio": "assets/audio/c_105866bb8c.mp3"
+            "phrase": "打扮",
+            "prompt": "打扮的打",
+            "audio": "assets/audio/c_d9d3ca8c63.mp3"
           },
           {
-            "char": "皮",
-            "pinyin": "pí",
-            "phrase": "皮球",
-            "prompt": "皮球的皮",
-            "audio": "assets/audio/c_1b0e4658bb.mp3"
+            "char": "拍",
+            "pinyin": "pāi",
+            "phrase": "拍打",
+            "prompt": "拍打的拍",
+            "audio": "assets/audio/c_42e75bf9dd.mp3"
           },
           {
             "char": "跑",
             "pinyin": "pǎo",
-            "phrase": "跑步",
-            "prompt": "跑步的跑",
-            "audio": "assets/audio/c_b61261b50a.mp3"
+            "phrase": "赛跑",
+            "prompt": "赛跑的跑",
+            "audio": "assets/audio/c_9092ed4a00.mp3"
           },
           {
             "char": "足",
             "pinyin": "zú",
-            "phrase": "足球",
-            "prompt": "足球的足",
-            "audio": "assets/audio/c_0f2fe7bd92.mp3"
+            "phrase": "足迹",
+            "prompt": "足迹的足",
+            "audio": "assets/audio/c_103c4dd665.mp3"
           },
           {
-            "char": "沙",
-            "pinyin": "shā",
-            "phrase": "沙包",
-            "prompt": "沙包的沙",
-            "audio": "assets/audio/c_efbeb38dd8.mp3"
+            "char": "声",
+            "pinyin": "shēng",
+            "phrase": "歌声",
+            "prompt": "歌声的声",
+            "audio": "assets/audio/c_65b38f502a.mp3"
           },
           {
-            "char": "包",
-            "pinyin": "bāo",
-            "phrase": "沙包",
-            "prompt": "沙包的包",
-            "audio": "assets/audio/c_6ae0147045.mp3"
+            "char": "身",
+            "pinyin": "shēn",
+            "phrase": "船身",
+            "prompt": "船身的身",
+            "audio": "assets/audio/c_d19c2a0226.mp3"
+          },
+          {
+            "char": "体",
+            "pinyin": "tǐ",
+            "phrase": "身体",
+            "prompt": "身体的体",
+            "audio": "assets/audio/c_2d6e632533.mp3"
           }
         ]
       },
       {
-        "id": "1B-L21-W",
+        "id": "1b-s8-W",
         "unit": "第5单元",
         "title": "识字8：人之初（会写字）",
         "lessonTitle": "识字8：人之初",
         "category": "会写字",
         "items": [
           {
+            "char": "之",
+            "pinyin": "zhī",
+            "phrase": "总之",
+            "prompt": "总之的之",
+            "audio": "assets/audio/c_798be3cf3f.mp3"
+          },
+          {
+            "char": "相",
+            "pinyin": "xiāng",
+            "phrase": "互相",
+            "prompt": "互相的相",
+            "audio": "assets/audio/c_d059423b68.mp3"
+          },
+          {
             "char": "近",
             "pinyin": "jìn",
-            "phrase": "相近",
-            "prompt": "相近的近",
-            "audio": "assets/audio/c_eb6136fc21.mp3"
+            "phrase": "将近",
+            "prompt": "将近的近",
+            "audio": "assets/audio/c_dde351b702.mp3"
           },
           {
             "char": "习",
@@ -2010,23 +2098,16 @@
           {
             "char": "远",
             "pinyin": "yuǎn",
-            "phrase": "远方",
-            "prompt": "远方的远",
-            "audio": "assets/audio/c_4250c9e6bb.mp3"
-          },
-          {
-            "char": "学",
-            "pinyin": "xué",
-            "phrase": "学习",
-            "prompt": "学习的学",
-            "audio": "assets/audio/c_58403258ec.mp3"
+            "phrase": "永远",
+            "prompt": "永远的远",
+            "audio": "assets/audio/c_cba150f4c1.mp3"
           },
           {
             "char": "玉",
             "pinyin": "yù",
-            "phrase": "玉石",
-            "prompt": "玉石的玉",
-            "audio": "assets/audio/c_b706e6a1c8.mp3"
+            "phrase": "玉米",
+            "prompt": "玉米的玉",
+            "audio": "assets/audio/c_1a21e0ba7b.mp3"
           },
           {
             "char": "义",
@@ -2038,62 +2119,53 @@
         ]
       },
       {
-        "id": "1B-L22-W",
-        "unit": "第5单元",
-        "title": "语文园地5（会写字）",
-        "lessonTitle": "语文园地5",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "饱",
-            "pinyin": "bǎo",
-            "phrase": "吃饱",
-            "prompt": "吃饱的饱",
-            "audio": "assets/audio/c_fb064c5940.mp3"
-          },
-          {
-            "char": "抱",
-            "pinyin": "bào",
-            "phrase": "怀抱",
-            "prompt": "怀抱的抱",
-            "audio": "assets/audio/c_914ad7b7c4.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L23-W",
+        "id": "1b-k12-W",
         "unit": "第6单元",
-        "title": "第10课：古诗二首（会写字）",
-        "lessonTitle": "第10课：古诗二首",
+        "title": "第12课：古诗二首（会写字）",
+        "lessonTitle": "第12课：古诗二首",
         "category": "会写字",
         "items": [
           {
             "char": "首",
             "pinyin": "shǒu",
-            "phrase": "首先",
-            "prompt": "首先的首",
-            "audio": "assets/audio/c_e4a7d322a2.mp3"
-          },
-          {
-            "char": "池",
-            "pinyin": "chí",
-            "phrase": "水池",
-            "prompt": "水池的池",
-            "audio": "assets/audio/c_ef98954ffb.mp3"
+            "phrase": "昂首",
+            "prompt": "昂首的首",
+            "audio": "assets/audio/c_8f3f278ffa.mp3"
           },
           {
             "char": "采",
             "pinyin": "cǎi",
-            "phrase": "采莲",
-            "prompt": "采莲的采",
-            "audio": "assets/audio/c_b90b1bee2b.mp3"
+            "phrase": "采用",
+            "prompt": "采用的采",
+            "audio": "assets/audio/c_5ea91b8306.mp3"
+          },
+          {
+            "char": "无",
+            "pinyin": "wú",
+            "phrase": "无论",
+            "prompt": "无论的无",
+            "audio": "assets/audio/c_e5b9784fd8.mp3"
+          },
+          {
+            "char": "树",
+            "pinyin": "shù",
+            "phrase": "杨树",
+            "prompt": "杨树的树",
+            "audio": "assets/audio/c_f491c1a683.mp3"
+          },
+          {
+            "char": "爱",
+            "pinyin": "ài",
+            "phrase": "可爱",
+            "prompt": "可爱的爱",
+            "audio": "assets/audio/c_3bb88c1879.mp3"
           },
           {
             "char": "尖",
             "pinyin": "jiān",
-            "phrase": "尖角",
-            "prompt": "尖角的尖",
-            "audio": "assets/audio/c_d21ec5e274.mp3"
+            "phrase": "脚尖",
+            "prompt": "脚尖的尖",
+            "audio": "assets/audio/c_2cb7ba112c.mp3"
           },
           {
             "char": "角",
@@ -2101,80 +2173,29 @@
             "phrase": "尖角",
             "prompt": "尖角的角",
             "audio": "assets/audio/c_4dec1d30a2.mp3"
-          },
-          {
-            "char": "早",
-            "pinyin": "zǎo",
-            "phrase": "早上",
-            "prompt": "早上的早",
-            "audio": "assets/audio/c_aea4f9cac2.mp3"
           }
         ]
       },
       {
-        "id": "1B-L24-W",
+        "id": "1b-k13-W",
         "unit": "第6单元",
-        "title": "第11课：浪花（会写字）",
-        "lessonTitle": "第11课：浪花",
+        "title": "第13课：荷叶圆圆（会写字）",
+        "lessonTitle": "第13课：荷叶圆圆",
         "category": "会写字",
         "items": [
           {
-            "char": "眼",
-            "pinyin": "yǎn",
-            "phrase": "眼泪",
-            "prompt": "眼泪的眼",
-            "audio": "assets/audio/c_446e28b797.mp3"
+            "char": "亮",
+            "pinyin": "liàng",
+            "phrase": "明亮",
+            "prompt": "明亮的亮",
+            "audio": "assets/audio/c_e7656242c8.mp3"
           },
-          {
-            "char": "泪",
-            "pinyin": "lèi",
-            "phrase": "眼泪",
-            "prompt": "眼泪的泪",
-            "audio": "assets/audio/c_174ed9b51f.mp3"
-          },
-          {
-            "char": "它",
-            "pinyin": "tā",
-            "phrase": "它们",
-            "prompt": "它们的它",
-            "audio": "assets/audio/c_fb3209d936.mp3"
-          },
-          {
-            "char": "贝",
-            "pinyin": "bèi",
-            "phrase": "贝壳",
-            "prompt": "贝壳的贝",
-            "audio": "assets/audio/c_89040d351e.mp3"
-          },
-          {
-            "char": "气",
-            "pinyin": "qì",
-            "phrase": "淘气",
-            "prompt": "淘气的气",
-            "audio": "assets/audio/c_b61a01fb0e.mp3"
-          },
-          {
-            "char": "娃",
-            "pinyin": "wá",
-            "phrase": "女娃",
-            "prompt": "女娃的娃",
-            "audio": "assets/audio/c_335c9259f2.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L25-W",
-        "unit": "第6单元",
-        "title": "第12课：荷叶圆圆（会写字）",
-        "lessonTitle": "第12课：荷叶圆圆",
-        "category": "会写字",
-        "items": [
           {
             "char": "机",
             "pinyin": "jī",
-            "phrase": "手机",
-            "prompt": "手机的机",
-            "audio": "assets/audio/c_6e659ccc3c.mp3"
+            "phrase": "飞机",
+            "prompt": "飞机的机",
+            "audio": "assets/audio/c_004ff0fc05.mp3"
           },
           {
             "char": "台",
@@ -2184,18 +2205,18 @@
             "audio": "assets/audio/c_601f5d04ec.mp3"
           },
           {
-            "char": "唱",
-            "pinyin": "chàng",
-            "phrase": "歌唱",
-            "prompt": "歌唱的唱",
-            "audio": "assets/audio/c_3c24260066.mp3"
+            "char": "放",
+            "pinyin": "fàng",
+            "phrase": "放假",
+            "prompt": "放假的放",
+            "audio": "assets/audio/c_ed17288d03.mp3"
           },
           {
-            "char": "伞",
-            "pinyin": "sǎn",
-            "phrase": "凉伞",
-            "prompt": "凉伞的伞",
-            "audio": "assets/audio/c_0555a5f297.mp3"
+            "char": "鱼",
+            "pinyin": "yú",
+            "phrase": "捕鱼",
+            "prompt": "捕鱼的鱼",
+            "audio": "assets/audio/c_38f5bec3a1.mp3"
           },
           {
             "char": "朵",
@@ -2214,702 +2235,155 @@
         ]
       },
       {
-        "id": "1B-L26-W",
+        "id": "1b-k14-W",
         "unit": "第6单元",
-        "title": "第13课：要下雨了（会写字）",
-        "lessonTitle": "第13课：要下雨了",
+        "title": "第14课：要下雨了（会写字）",
+        "lessonTitle": "第14课：要下雨了",
         "category": "会写字",
         "items": [
           {
-            "char": "这",
-            "pinyin": "zhè",
-            "phrase": "这个",
-            "prompt": "这个的这",
-            "audio": "assets/audio/c_41954daeeb.mp3"
+            "char": "直",
+            "pinyin": "zhí",
+            "phrase": "笔直",
+            "prompt": "笔直的直",
+            "audio": "assets/audio/c_603655fa8e.mp3"
           },
           {
-            "char": "看",
-            "pinyin": "kàn",
-            "phrase": "看见",
-            "prompt": "看见的看",
-            "audio": "assets/audio/c_cb585a9af4.mp3"
-          },
-          {
-            "char": "鱼",
-            "pinyin": "yú",
-            "phrase": "小鱼",
-            "prompt": "小鱼的鱼",
-            "audio": "assets/audio/c_7619e2dde8.mp3"
-          },
-          {
-            "char": "面",
-            "pinyin": "miàn",
-            "phrase": "水面",
-            "prompt": "水面的面",
-            "audio": "assets/audio/c_486dde64b8.mp3"
-          },
-          {
-            "char": "问",
-            "pinyin": "wèn",
-            "phrase": "问好",
-            "prompt": "问好的问",
-            "audio": "assets/audio/c_88076502f5.mp3"
-          },
-          {
-            "char": "加",
-            "pinyin": "jiā",
-            "phrase": "加快",
-            "prompt": "加快的加",
-            "audio": "assets/audio/c_9c0b18ba6d.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L27-W",
-        "unit": "第6单元",
-        "title": "语文园地6（会写字）",
-        "lessonTitle": "语文园地6",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "豆",
-            "pinyin": "dòu",
-            "phrase": "绿豆",
-            "prompt": "绿豆的豆",
-            "audio": "assets/audio/c_a7816ed038.mp3"
-          },
-          {
-            "char": "斗",
-            "pinyin": "dǒu",
-            "phrase": "烟斗",
-            "prompt": "烟斗的斗",
-            "audio": "assets/audio/c_0ac3ee4b73.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L28-W",
-        "unit": "第7单元",
-        "title": "第14课：文具的家（会写字）",
-        "lessonTitle": "第14课：文具的家",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "笔",
-            "pinyin": "bǐ",
-            "phrase": "铅笔",
-            "prompt": "铅笔的笔",
-            "audio": "assets/audio/c_239791a094.mp3"
-          },
-          {
-            "char": "知",
-            "pinyin": "zhī",
-            "phrase": "知道",
-            "prompt": "知道的知",
-            "audio": "assets/audio/c_82397b6be5.mp3"
-          },
-          {
-            "char": "道",
-            "pinyin": "dào",
-            "phrase": "道理",
-            "prompt": "道理的道",
-            "audio": "assets/audio/c_6aacdeed05.mp3"
-          },
-          {
-            "char": "放",
-            "pinyin": "fàng",
-            "phrase": "放学",
-            "prompt": "放学的放",
-            "audio": "assets/audio/c_13113f8923.mp3"
-          },
-          {
-            "char": "平",
-            "pinyin": "píng",
-            "phrase": "平安",
-            "prompt": "平安的平",
-            "audio": "assets/audio/c_1f634ad65d.mp3"
-          },
-          {
-            "char": "安",
-            "pinyin": "ān",
-            "phrase": "平安",
-            "prompt": "平安的安",
-            "audio": "assets/audio/c_2d5f064bed.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L29-W",
-        "unit": "第7单元",
-        "title": "第15课：一分钟（会写字）",
-        "lessonTitle": "第15课：一分钟",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "元",
-            "pinyin": "yuán",
-            "phrase": "元旦",
-            "prompt": "元旦的元",
-            "audio": "assets/audio/c_714a12e879.mp3"
-          },
-          {
-            "char": "灯",
-            "pinyin": "dēng",
-            "phrase": "红灯",
-            "prompt": "红灯的灯",
-            "audio": "assets/audio/c_6458074220.mp3"
-          },
-          {
-            "char": "车",
-            "pinyin": "chē",
-            "phrase": "汽车",
-            "prompt": "汽车的车",
-            "audio": "assets/audio/c_901ccb4104.mp3"
-          },
-          {
-            "char": "站",
-            "pinyin": "zhàn",
-            "phrase": "车站",
-            "prompt": "车站的站",
-            "audio": "assets/audio/c_66d2264e38.mp3"
-          },
-          {
-            "char": "坐",
-            "pinyin": "zuò",
-            "phrase": "坐下",
-            "prompt": "坐下的坐",
-            "audio": "assets/audio/c_2c8427b40b.mp3"
-          },
-          {
-            "char": "老",
-            "pinyin": "lǎo",
-            "phrase": "老师",
-            "prompt": "老师的老",
-            "audio": "assets/audio/c_691ef19bc3.mp3"
-          },
-          {
-            "char": "师",
-            "pinyin": "shī",
-            "phrase": "老师",
-            "prompt": "老师的师",
-            "audio": "assets/audio/c_48412a82e8.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L30-W",
-        "unit": "第7单元",
-        "title": "第16课：动物王国开大会（会写字）",
-        "lessonTitle": "第16课：动物王国开大会",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "国",
-            "pinyin": "guó",
-            "phrase": "王国",
-            "prompt": "王国的国",
-            "audio": "assets/audio/c_15b854f864.mp3"
-          },
-          {
-            "char": "都",
-            "pinyin": "dōu",
-            "phrase": "都是",
-            "prompt": "都是的都",
-            "audio": "assets/audio/c_15f8ae8896.mp3"
-          },
-          {
-            "char": "百",
-            "pinyin": "bǎi",
-            "phrase": "百姓",
-            "prompt": "百姓的百",
-            "audio": "assets/audio/c_4273065d02.mp3"
-          },
-          {
-            "char": "听",
-            "pinyin": "tīng",
-            "phrase": "听见",
-            "prompt": "听见的听",
-            "audio": "assets/audio/c_e1f74d2e36.mp3"
-          },
-          {
-            "char": "时",
-            "pinyin": "shí",
-            "phrase": "时候",
-            "prompt": "时候的时",
-            "audio": "assets/audio/c_a12ae19503.mp3"
-          },
-          {
-            "char": "点",
-            "pinyin": "diǎn",
-            "phrase": "八点",
-            "prompt": "八点的点",
-            "audio": "assets/audio/c_576b3edfc8.mp3"
-          },
-          {
-            "char": "林",
-            "pinyin": "lín",
-            "phrase": "森林",
-            "prompt": "森林的林",
-            "audio": "assets/audio/c_5928f33789.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L31-W",
-        "unit": "第7单元",
-        "title": "第17课：小猴子下山（会写字）",
-        "lessonTitle": "第17课：小猴子下山",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "高",
-            "pinyin": "gāo",
-            "phrase": "高兴",
-            "prompt": "高兴的高",
-            "audio": "assets/audio/c_98266d5233.mp3"
-          },
-          {
-            "char": "兴",
-            "pinyin": "xìng",
-            "phrase": "高兴",
-            "prompt": "高兴的兴",
-            "audio": "assets/audio/c_09d7d2f593.mp3"
-          },
-          {
-            "char": "着",
-            "pinyin": "zhe",
-            "phrase": "接着",
-            "prompt": "接着的着",
-            "audio": "assets/audio/c_9169409f65.mp3"
-          },
-          {
-            "char": "往",
-            "pinyin": "wǎng",
-            "phrase": "往前",
-            "prompt": "往前的往",
-            "audio": "assets/audio/c_abe8429dcc.mp3"
-          },
-          {
-            "char": "瓜",
-            "pinyin": "guā",
-            "phrase": "西瓜",
-            "prompt": "西瓜的瓜",
-            "audio": "assets/audio/c_d3cf889d3d.mp3"
-          },
-          {
-            "char": "兔",
-            "pinyin": "tù",
-            "phrase": "兔子",
-            "prompt": "兔子的兔",
-            "audio": "assets/audio/c_2a0333089f.mp3"
-          },
-          {
-            "char": "进",
-            "pinyin": "jìn",
-            "phrase": "跑进",
-            "prompt": "跑进的进",
-            "audio": "assets/audio/c_d620fd71f5.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L32-W",
-        "unit": "第7单元",
-        "title": "语文园地7（会写字）",
-        "lessonTitle": "语文园地7",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "巾",
-            "pinyin": "jīn",
-            "phrase": "毛巾",
-            "prompt": "毛巾的巾",
-            "audio": "assets/audio/c_7a20fdec15.mp3"
-          },
-          {
-            "char": "洗",
-            "pinyin": "xǐ",
-            "phrase": "洗澡",
-            "prompt": "洗澡的洗",
-            "audio": "assets/audio/c_ed181aa80d.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L33-W",
-        "unit": "第8单元",
-        "title": "第18课：棉花姑娘（会写字）",
-        "lessonTitle": "第18课：棉花姑娘",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "她",
-            "pinyin": "tā",
-            "phrase": "她们",
-            "prompt": "她们的她",
-            "audio": "assets/audio/c_d2cfa086fd.mp3"
-          },
-          {
-            "char": "空",
-            "pinyin": "kōng",
-            "phrase": "空中",
-            "prompt": "空中的空",
-            "audio": "assets/audio/c_d997b2ef62.mp3"
-          },
-          {
-            "char": "还",
-            "pinyin": "hái",
-            "phrase": "还是",
-            "prompt": "还是的还",
-            "audio": "assets/audio/c_18ffd50976.mp3"
-          },
-          {
-            "char": "干",
-            "pinyin": "gàn",
-            "phrase": "树干",
-            "prompt": "树干的干",
-            "audio": "assets/audio/c_b44fe72d94.mp3"
-          },
-          {
-            "char": "身",
-            "pinyin": "shēn",
-            "phrase": "身体",
-            "prompt": "身体的身",
-            "audio": "assets/audio/c_d88c83297b.mp3"
-          },
-          {
-            "char": "星",
-            "pinyin": "xīng",
-            "phrase": "星空",
-            "prompt": "星空的星",
-            "audio": "assets/audio/c_b001c9079c.mp3"
-          },
-          {
-            "char": "久",
-            "pinyin": "jiǔ",
-            "phrase": "不久",
-            "prompt": "不久的久",
-            "audio": "assets/audio/c_c237979df5.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L34-W",
-        "unit": "第8单元",
-        "title": "第19课：咕咚（会写字）",
-        "lessonTitle": "第19课：咕咚",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "吓",
-            "pinyin": "xià",
-            "phrase": "吓人",
-            "prompt": "吓人的吓",
-            "audio": "assets/audio/c_991be16bc0.mp3"
-          },
-          {
-            "char": "为",
-            "pinyin": "wèi",
-            "phrase": "因为",
-            "prompt": "因为的为",
-            "audio": "assets/audio/c_06b0313bb3.mp3"
-          },
-          {
-            "char": "怕",
-            "pinyin": "pà",
-            "phrase": "可怕",
-            "prompt": "可怕的怕",
-            "audio": "assets/audio/c_f3d808e31b.mp3"
-          },
-          {
-            "char": "家",
-            "pinyin": "jiā",
-            "phrase": "回家",
-            "prompt": "回家的家",
-            "audio": "assets/audio/c_69c42071db.mp3"
-          },
-          {
-            "char": "象",
-            "pinyin": "xiàng",
-            "phrase": "大象",
-            "prompt": "大象的象",
-            "audio": "assets/audio/c_c254d85d04.mp3"
-          },
-          {
-            "char": "没",
-            "pinyin": "méi",
-            "phrase": "没有",
-            "prompt": "没有的没",
-            "audio": "assets/audio/c_dad9c0e26a.mp3"
-          },
-          {
-            "char": "到",
-            "pinyin": "dào",
-            "phrase": "来到",
-            "prompt": "来到的到",
-            "audio": "assets/audio/c_7633cd5693.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L35-W",
-        "unit": "第8单元",
-        "title": "第20课：小壁虎借尾巴（会写字）",
-        "lessonTitle": "第20课：小壁虎借尾巴",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "向",
-            "pinyin": "xiàng",
-            "phrase": "方向",
-            "prompt": "方向的向",
-            "audio": "assets/audio/c_fc6c94b962.mp3"
+            "char": "呀",
+            "pinyin": "ya",
+            "phrase": "快呀",
+            "prompt": "快呀的呀",
+            "audio": "assets/audio/c_c8d9a3ca9d.mp3"
           },
           {
             "char": "边",
             "pinyin": "biān",
-            "phrase": "左边",
-            "prompt": "左边的边",
-            "audio": "assets/audio/c_2247a58202.mp3"
+            "phrase": "那边",
+            "prompt": "那边的边",
+            "audio": "assets/audio/c_1d0bea5621.mp3"
           },
           {
-            "char": "行",
-            "pinyin": "xíng",
-            "phrase": "不行",
-            "prompt": "不行的行",
-            "audio": "assets/audio/c_ab610eef9c.mp3"
+            "char": "呢",
+            "pinyin": "ne",
+            "phrase": "你呢",
+            "prompt": "你呢的呢",
+            "audio": "assets/audio/c_80ce0f2749.mp3"
           },
           {
-            "char": "草",
-            "pinyin": "cǎo",
-            "phrase": "小草",
-            "prompt": "小草的草",
-            "audio": "assets/audio/c_e6a2f4cf42.mp3"
+            "char": "吗",
+            "pinyin": "ma",
+            "phrase": "好吗",
+            "prompt": "好吗的吗",
+            "audio": "assets/audio/c_5c1ea2b1ab.mp3"
           },
           {
-            "char": "赶",
-            "pinyin": "gǎn",
-            "phrase": "赶蝇",
-            "prompt": "赶蝇的赶",
-            "audio": "assets/audio/c_443ca6b6c6.mp3"
+            "char": "吧",
+            "pinyin": "ba",
+            "phrase": "走吧",
+            "prompt": "走吧的吧",
+            "audio": "assets/audio/c_7462ba1c56.mp3"
           },
           {
-            "char": "过",
-            "pinyin": "guò",
-            "phrase": "经过",
-            "prompt": "经过的过",
-            "audio": "assets/audio/c_4281d5ab38.mp3"
+            "char": "加",
+            "pinyin": "jiā",
+            "phrase": "加工",
+            "prompt": "加工的加",
+            "audio": "assets/audio/c_4a91f39772.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k15-W",
+        "unit": "第7单元",
+        "title": "第15课：文具的家（会写字）",
+        "lessonTitle": "第15课：文具的家",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "文",
+            "pinyin": "wén",
+            "phrase": "文艺",
+            "prompt": "文艺的文",
+            "audio": "assets/audio/c_1a0dc170ac.mp3"
+          },
+          {
+            "char": "次",
+            "pinyin": "cì",
+            "phrase": "次序",
+            "prompt": "次序的次",
+            "audio": "assets/audio/c_d1ce8dada5.mp3"
           },
           {
             "char": "找",
             "pinyin": "zhǎo",
-            "phrase": "找人",
-            "prompt": "找人的找",
-            "audio": "assets/audio/c_f3617e69b2.mp3"
-          }
-        ]
-      },
-      {
-        "id": "1B-L36-W",
-        "unit": "第8单元",
-        "title": "语文园地8（会写字）",
-        "lessonTitle": "语文园地8",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "页",
-            "pinyin": "yè",
-            "phrase": "页码",
-            "prompt": "页码的页",
-            "audio": "assets/audio/c_51e9c81cc8.mp3"
+            "phrase": "寻找",
+            "prompt": "寻找的找",
+            "audio": "assets/audio/c_ad49c98d44.mp3"
           },
           {
-            "char": "户",
-            "pinyin": "hù",
-            "phrase": "门户",
-            "prompt": "门户的户",
-            "audio": "assets/audio/c_f512e1af95.mp3"
+            "char": "平",
+            "pinyin": "píng",
+            "phrase": "平常",
+            "prompt": "平常的平",
+            "audio": "assets/audio/c_bb3f31bc40.mp3"
           },
           {
-            "char": "交",
-            "pinyin": "jiāo",
-            "phrase": "交给",
-            "prompt": "交给的交",
-            "audio": "assets/audio/c_c02864169b.mp3"
-          },
-          {
-            "char": "父",
-            "pinyin": "fù",
-            "phrase": "父亲",
-            "prompt": "父亲的父",
-            "audio": "assets/audio/c_2d6c77ccc3.mp3"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "g2s",
-    "label": "二年级上册",
-    "edition": "统编版（2025年秋季修订版）",
-    "status": "verified",
-    "writingCount": 250,
-    "recognitionCount": 0,
-    "lessonCount": 35,
-    "charTypeSummary": "写字表 250 字（35 课/园地）",
-    "source": "国家中小学智慧教育平台统编版教材目录（经 primary-chinese-kb V1.4_20261204 核对整理）",
-    "editionNote": "仅收录写字表（会写字）；其中5个语气词/量词无双字词，已补充语境提示。",
-    "lessons": [
-      {
-        "id": "2A-L01-W",
-        "unit": "第1单元",
-        "title": "第1课：小蝌蚪找妈妈（会写字）",
-        "lessonTitle": "第1课：小蝌蚪找妈妈",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "两",
-            "pinyin": "liǎng",
-            "phrase": "两边",
-            "prompt": "两边的两",
-            "audio": "assets/audio/c_baecc0aa74.mp3"
-          },
-          {
-            "char": "条",
-            "pinyin": "tiáo",
-            "phrase": "面条",
-            "prompt": "面条的条",
-            "audio": "assets/audio/c_79fc16598d.mp3"
-          },
-          {
-            "char": "哪",
-            "pinyin": "nǎ",
-            "phrase": "哪里",
-            "prompt": "哪里的哪",
-            "audio": "assets/audio/c_3448afd4a7.mp3"
-          },
-          {
-            "char": "宽",
-            "pinyin": "kuān",
-            "phrase": "宽大",
-            "prompt": "宽大的宽",
-            "audio": "assets/audio/c_9b84ca0666.mp3"
-          },
-          {
-            "char": "那",
-            "pinyin": "nà",
-            "phrase": "那边",
-            "prompt": "那边的那",
-            "audio": "assets/audio/c_36e1fe525c.mp3"
-          },
-          {
-            "char": "短",
-            "pinyin": "duǎn",
-            "phrase": "短小",
-            "prompt": "短小的短",
-            "audio": "assets/audio/c_de5a156b1b.mp3"
-          },
-          {
-            "char": "孩",
-            "pinyin": "hái",
-            "phrase": "孩子",
-            "prompt": "孩子的孩",
-            "audio": "assets/audio/c_eaea6e84e3.mp3"
-          },
-          {
-            "char": "成",
-            "pinyin": "chéng",
-            "phrase": "长成",
-            "prompt": "长成的成",
-            "audio": "assets/audio/c_bc3992e5ca.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L02-W",
-        "unit": "第1单元",
-        "title": "第2课：我是什么（会写字）",
-        "lessonTitle": "第2课：我是什么",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "升",
-            "pinyin": "shēng",
-            "phrase": "升起",
-            "prompt": "升起的升",
-            "audio": "assets/audio/c_519e64cff1.mp3"
-          },
-          {
-            "char": "连",
-            "pinyin": "lián",
-            "phrase": "连接",
-            "prompt": "连接的连",
-            "audio": "assets/audio/c_46acfce085.mp3"
-          },
-          {
-            "char": "起",
-            "pinyin": "qǐ",
-            "phrase": "一起",
-            "prompt": "一起的起",
-            "audio": "assets/audio/c_8b1b39d3cb.mp3"
-          },
-          {
-            "char": "海",
-            "pinyin": "hǎi",
-            "phrase": "海洋",
-            "prompt": "海洋的海",
-            "audio": "assets/audio/c_f4244a13ac.mp3"
-          },
-          {
-            "char": "洋",
-            "pinyin": "yáng",
-            "phrase": "海洋",
-            "prompt": "海洋的洋",
-            "audio": "assets/audio/c_d361f9a6b6.mp3"
-          },
-          {
-            "char": "许",
-            "pinyin": "xǔ",
-            "phrase": "许多",
-            "prompt": "许多的许",
-            "audio": "assets/audio/c_18116e0571.mp3"
-          },
-          {
-            "char": "作",
-            "pinyin": "zuò",
-            "phrase": "工作",
-            "prompt": "工作的作",
-            "audio": "assets/audio/c_5865f47966.mp3"
-          },
-          {
-            "char": "法",
-            "pinyin": "fǎ",
+            "char": "办",
+            "pinyin": "bàn",
             "phrase": "办法",
-            "prompt": "办法的法",
-            "audio": "assets/audio/c_8ec16a3b31.mp3"
+            "prompt": "办法的办",
+            "audio": "assets/audio/c_c6ce520501.mp3"
+          },
+          {
+            "char": "让",
+            "pinyin": "ràng",
+            "phrase": "就让",
+            "prompt": "就让的让",
+            "audio": "assets/audio/c_eaba8208a0.mp3"
+          },
+          {
+            "char": "包",
+            "pinyin": "bāo",
+            "phrase": "包括",
+            "prompt": "包括的包",
+            "audio": "assets/audio/c_6e318bed23.mp3"
           }
         ]
       },
       {
-        "id": "2A-L03-W",
-        "unit": "第1单元",
-        "title": "第3课：植物妈妈有办法（会写字）",
-        "lessonTitle": "第3课：植物妈妈有办法",
+        "id": "1b-k16-W",
+        "unit": "第7单元",
+        "title": "第16课：一分钟（会写字）",
+        "lessonTitle": "第16课：一分钟",
         "category": "会写字",
         "items": [
           {
-            "char": "如",
-            "pinyin": "rú",
-            "phrase": "如果",
-            "prompt": "如果的如",
-            "audio": "assets/audio/c_daf9bf54f8.mp3"
+            "char": "钟",
+            "pinyin": "zhōng",
+            "phrase": "钟楼",
+            "prompt": "钟楼的钟",
+            "audio": "assets/audio/c_3494faf6fb.mp3"
           },
           {
-            "char": "果",
-            "pinyin": "guǒ",
-            "phrase": "如果",
-            "prompt": "如果的果",
-            "audio": "assets/audio/c_04ae281521.mp3"
+            "char": "丁",
+            "pinyin": "dīng",
+            "phrase": "丁零",
+            "prompt": "丁零的丁",
+            "audio": "assets/audio/c_d4556eaaf4.mp3"
+          },
+          {
+            "char": "元",
+            "pinyin": "yuán",
+            "phrase": "单元",
+            "prompt": "单元的元",
+            "audio": "assets/audio/c_a5245de993.mp3"
+          },
+          {
+            "char": "共",
+            "pinyin": "gòng",
+            "phrase": "共同",
+            "prompt": "共同的共",
+            "audio": "assets/audio/c_f37fe4a07d.mp3"
           },
           {
             "char": "已",
@@ -2926,74 +2400,550 @@
             "audio": "assets/audio/c_ee0f3931ab.mp3"
           },
           {
+            "char": "坐",
+            "pinyin": "zuò",
+            "phrase": "坐在",
+            "prompt": "坐在的坐",
+            "audio": "assets/audio/c_d19bd36e38.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k17-W",
+        "unit": "第7单元",
+        "title": "第17课：动物王国开大会（会写字）",
+        "lessonTitle": "第17课：动物王国开大会",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "要",
+            "pinyin": "yào",
+            "phrase": "主要",
+            "prompt": "主要的要",
+            "audio": "assets/audio/c_d510aa8282.mp3"
+          },
+          {
+            "char": "连",
+            "pinyin": "lián",
+            "phrase": "连同",
+            "prompt": "连同的连",
+            "audio": "assets/audio/c_20ac1b865f.mp3"
+          },
+          {
+            "char": "百",
+            "pinyin": "bǎi",
+            "phrase": "百姓",
+            "prompt": "百姓的百",
+            "audio": "assets/audio/c_4273065d02.mp3"
+          },
+          {
+            "char": "还",
+            "pinyin": "hái",
+            "phrase": "还有",
+            "prompt": "还有的还",
+            "audio": "assets/audio/c_8a7a81c8d0.mp3"
+          },
+          {
+            "char": "舌",
+            "pinyin": "shé",
+            "phrase": "舌头",
+            "prompt": "舌头的舌",
+            "audio": "assets/audio/c_030f21398e.mp3"
+          },
+          {
+            "char": "点",
+            "pinyin": "diǎn",
+            "phrase": "点头",
+            "prompt": "点头的点",
+            "audio": "assets/audio/c_9992a435af.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k18-W",
+        "unit": "第7单元",
+        "title": "第18课：小猴子下山（会写字）",
+        "lessonTitle": "第18课：小猴子下山",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "块",
+            "pinyin": "kuài",
+            "phrase": "一块",
+            "prompt": "一块的块",
+            "audio": "assets/audio/c_15746513df.mp3"
+          },
+          {
+            "char": "非",
+            "pinyin": "fēi",
+            "phrase": "非常",
+            "prompt": "非常的非",
+            "audio": "assets/audio/c_811f5ff14f.mp3"
+          },
+          {
+            "char": "常",
+            "pinyin": "cháng",
+            "phrase": "平常",
+            "prompt": "平常的常",
+            "audio": "assets/audio/c_bb921a7946.mp3"
+          },
+          {
+            "char": "往",
+            "pinyin": "wǎng",
+            "phrase": "往常",
+            "prompt": "往常的往",
+            "audio": "assets/audio/c_25a6b3f0b9.mp3"
+          },
+          {
+            "char": "瓜",
+            "pinyin": "guā",
+            "phrase": "西瓜",
+            "prompt": "西瓜的瓜",
+            "audio": "assets/audio/c_d3cf889d3d.mp3"
+          },
+          {
+            "char": "进",
+            "pinyin": "jìn",
+            "phrase": "行进",
+            "prompt": "行进的进",
+            "audio": "assets/audio/c_4687380cc1.mp3"
+          },
+          {
+            "char": "空",
+            "pinyin": "kōng",
+            "phrase": "天空",
+            "prompt": "天空的空",
+            "audio": "assets/audio/c_159a87b985.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k19-W",
+        "unit": "第8单元",
+        "title": "第19课：棉花姑娘（会写字）",
+        "lessonTitle": "第19课：棉花姑娘",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "病",
+            "pinyin": "bìng",
+            "phrase": "毛病",
+            "prompt": "毛病的病",
+            "audio": "assets/audio/c_762d5335b5.mp3"
+          },
+          {
+            "char": "医",
+            "pinyin": "yī",
+            "phrase": "医生",
+            "prompt": "医生的医",
+            "audio": "assets/audio/c_0e346a22a1.mp3"
+          },
+          {
             "char": "别",
             "pinyin": "bié",
-            "phrase": "告别",
-            "prompt": "告别的别",
-            "audio": "assets/audio/c_bb823bdad5.mp3"
+            "phrase": "特别",
+            "prompt": "特别的别",
+            "audio": "assets/audio/c_0f343da6eb.mp3"
           },
           {
-            "char": "轻",
-            "pinyin": "qīng",
-            "phrase": "轻松",
-            "prompt": "轻松的轻",
-            "audio": "assets/audio/c_9a8539f255.mp3"
+            "char": "干",
+            "pinyin": "gàn",
+            "phrase": "干活",
+            "prompt": "干活的干",
+            "audio": "assets/audio/c_c94ed56857.mp3"
           },
           {
-            "char": "发",
-            "pinyin": "fā",
-            "phrase": "出发",
-            "prompt": "出发的发",
-            "audio": "assets/audio/c_d638b17020.mp3"
+            "char": "奇",
+            "pinyin": "qí",
+            "phrase": "奇怪",
+            "prompt": "奇怪的奇",
+            "audio": "assets/audio/c_fb415b7ffa.mp3"
           },
           {
-            "char": "胆",
-            "pinyin": "dǎn",
-            "phrase": "胆子",
-            "prompt": "胆子的胆",
-            "audio": "assets/audio/c_ac8429520c.mp3"
+            "char": "七",
+            "pinyin": "qī",
+            "phrase": "七月",
+            "prompt": "七月的七",
+            "audio": "assets/audio/c_9b55c79423.mp3"
+          },
+          {
+            "char": "星",
+            "pinyin": "xīng",
+            "phrase": "火星",
+            "prompt": "火星的星",
+            "audio": "assets/audio/c_56d5619b6a.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k20-W",
+        "unit": "第8单元",
+        "title": "第20课：咕咚（会写字）",
+        "lessonTitle": "第20课：咕咚",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "吓",
+            "pinyin": "xià",
+            "phrase": "吓一跳",
+            "prompt": "吓一跳的吓",
+            "audio": "assets/audio/c_ce842e2395.mp3"
+          },
+          {
+            "char": "怕",
+            "pinyin": "pà",
+            "phrase": "害怕",
+            "prompt": "害怕的怕",
+            "audio": "assets/audio/c_1c440d20a4.mp3"
+          },
+          {
+            "char": "跟",
+            "pinyin": "gēn",
+            "phrase": "跟前",
+            "prompt": "跟前的跟",
+            "audio": "assets/audio/c_7402db7a40.mp3"
+          },
+          {
+            "char": "家",
+            "pinyin": "jiā",
+            "phrase": "回家",
+            "prompt": "回家的家",
+            "audio": "assets/audio/c_69c42071db.mp3"
+          },
+          {
+            "char": "羊",
+            "pinyin": "yáng",
+            "phrase": "羊肉",
+            "prompt": "羊肉的羊",
+            "audio": "assets/audio/c_abb74b1a5d.mp3"
+          },
+          {
+            "char": "象",
+            "pinyin": "xiàng",
+            "phrase": "大象",
+            "prompt": "大象的象",
+            "audio": "assets/audio/c_c254d85d04.mp3"
+          },
+          {
+            "char": "都",
+            "pinyin": "dōu",
+            "phrase": "都是",
+            "prompt": "都是的都",
+            "audio": "assets/audio/c_15f8ae8896.mp3"
+          }
+        ]
+      },
+      {
+        "id": "1b-k21-W",
+        "unit": "第8单元",
+        "title": "第21课：小壁虎借尾巴（会写字）",
+        "lessonTitle": "第21课：小壁虎借尾巴",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "捉",
+            "pinyin": "zhuō",
+            "phrase": "捉住",
+            "prompt": "捉住的捉",
+            "audio": "assets/audio/c_dfad3bc28b.mp3"
+          },
+          {
+            "char": "条",
+            "pinyin": "tiáo",
+            "phrase": "一条鱼",
+            "prompt": "一条鱼的条",
+            "audio": "assets/audio/c_eaead89dd4.mp3"
+          },
+          {
+            "char": "爬",
+            "pinyin": "pá",
+            "phrase": "爬山",
+            "prompt": "爬山的爬",
+            "audio": "assets/audio/c_c3837b02de.mp3"
+          },
+          {
+            "char": "姐",
+            "pinyin": "jiě",
+            "phrase": "姐姐",
+            "prompt": "姐姐的姐",
+            "audio": "assets/audio/c_725f1e19b0.mp3"
+          },
+          {
+            "char": "您",
+            "pinyin": "nín",
+            "phrase": "您好",
+            "prompt": "您好的您",
+            "audio": "assets/audio/c_ceecb5099d.mp3"
+          },
+          {
+            "char": "草",
+            "pinyin": "cǎo",
+            "phrase": "枯草",
+            "prompt": "枯草的草",
+            "audio": "assets/audio/c_2fd382756c.mp3"
+          },
+          {
+            "char": "房",
+            "pinyin": "fáng",
+            "phrase": "房屋",
+            "prompt": "房屋的房",
+            "audio": "assets/audio/c_edb6c9031a.mp3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g2s",
+    "label": "二年级上册",
+    "edition": "统编版（2016通行版）",
+    "status": "verified",
+    "writingCount": 250,
+    "recognitionCount": 0,
+    "lessonCount": 28,
+    "charTypeSummary": "写字表 250 字（28 课/园地）",
+    "source": "统编版（2016通行版）写字表/识字表（索引参考 feischi/panda-strokes MIT，组词独立编写并核对）",
+    "editionNote": "收录写字表全部 250 字，组词与听写提示均为独立编写。",
+    "lessons": [
+      {
+        "id": "2a-k1-W",
+        "unit": "第1单元",
+        "title": "第1课：小蝌蚪找妈妈（会写字）",
+        "lessonTitle": "第1课：小蝌蚪找妈妈",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "两",
+            "pinyin": "liǎng",
+            "phrase": "两个",
+            "prompt": "两个的两",
+            "audio": "assets/audio/c_718976161d.mp3"
+          },
+          {
+            "char": "哪",
+            "pinyin": "nǎ",
+            "phrase": "哪里",
+            "prompt": "哪里的哪",
+            "audio": "assets/audio/c_3448afd4a7.mp3"
+          },
+          {
+            "char": "宽",
+            "pinyin": "kuān",
+            "phrase": "宽阔",
+            "prompt": "宽阔的宽",
+            "audio": "assets/audio/c_4c3687a0dd.mp3"
+          },
+          {
+            "char": "顶",
+            "pinyin": "dǐng",
+            "phrase": "头顶",
+            "prompt": "头顶的顶",
+            "audio": "assets/audio/c_2f611e1977.mp3"
+          },
+          {
+            "char": "眼",
+            "pinyin": "yǎn",
+            "phrase": "眼睛",
+            "prompt": "眼睛的眼",
+            "audio": "assets/audio/c_5ce0efba9c.mp3"
+          },
+          {
+            "char": "睛",
+            "pinyin": "jīng",
+            "phrase": "眼睛",
+            "prompt": "眼睛的睛",
+            "audio": "assets/audio/c_29aa6abdab.mp3"
           },
           {
             "char": "肚",
             "pinyin": "dù",
-            "phrase": "肚子",
-            "prompt": "肚子的肚",
-            "audio": "assets/audio/c_bbc5c375c8.mp3"
+            "phrase": "肚皮",
+            "prompt": "肚皮的肚",
+            "audio": "assets/audio/c_3d6158fe78.mp3"
+          },
+          {
+            "char": "皮",
+            "pinyin": "pí",
+            "phrase": "肚皮",
+            "prompt": "肚皮的皮",
+            "audio": "assets/audio/c_dac46ed211.mp3"
+          },
+          {
+            "char": "孩",
+            "pinyin": "hái",
+            "phrase": "孩子",
+            "prompt": "孩子的孩",
+            "audio": "assets/audio/c_eaea6e84e3.mp3"
+          },
+          {
+            "char": "跳",
+            "pinyin": "tiào",
+            "phrase": "跳舞",
+            "prompt": "跳舞的跳",
+            "audio": "assets/audio/c_c282514c67.mp3"
+          }
+        ]
+      },
+      {
+        "id": "2a-k2-W",
+        "unit": "第1单元",
+        "title": "第2课：我是什么（会写字）",
+        "lessonTitle": "第2课：我是什么",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "变",
+            "pinyin": "biàn",
+            "phrase": "变化",
+            "prompt": "变化的变",
+            "audio": "assets/audio/c_672268d680.mp3"
+          },
+          {
+            "char": "极",
+            "pinyin": "jí",
+            "phrase": "极了",
+            "prompt": "极了的极",
+            "audio": "assets/audio/c_4aa1ed1bea.mp3"
+          },
+          {
+            "char": "片",
+            "pinyin": "piàn",
+            "phrase": "一片",
+            "prompt": "一片的片",
+            "audio": "assets/audio/c_9fb2ed970d.mp3"
+          },
+          {
+            "char": "傍",
+            "pinyin": "bàng",
+            "phrase": "傍晚",
+            "prompt": "傍晚的傍",
+            "audio": "assets/audio/c_43fef0cae3.mp3"
+          },
+          {
+            "char": "海",
+            "pinyin": "hǎi",
+            "phrase": "海洋",
+            "prompt": "海洋的海",
+            "audio": "assets/audio/c_f4244a13ac.mp3"
+          },
+          {
+            "char": "洋",
+            "pinyin": "yáng",
+            "phrase": "海洋",
+            "prompt": "海洋的洋",
+            "audio": "assets/audio/c_d361f9a6b6.mp3"
+          },
+          {
+            "char": "作",
+            "pinyin": "zuò",
+            "phrase": "工作",
+            "prompt": "工作的作",
+            "audio": "assets/audio/c_5865f47966.mp3"
+          },
+          {
+            "char": "坏",
+            "pinyin": "huài",
+            "phrase": "坏事",
+            "prompt": "坏事的坏",
+            "audio": "assets/audio/c_f8179f86e9.mp3"
+          },
+          {
+            "char": "给",
+            "pinyin": "gěi",
+            "phrase": "送给",
+            "prompt": "送给的给",
+            "audio": "assets/audio/c_6e23973a02.mp3"
+          },
+          {
+            "char": "带",
+            "pinyin": "dài",
+            "phrase": "带领",
+            "prompt": "带领的带",
+            "audio": "assets/audio/c_7da50145a8.mp3"
+          }
+        ]
+      },
+      {
+        "id": "2a-k3-W",
+        "unit": "第1单元",
+        "title": "第3课：植物妈妈有办法（会写字）",
+        "lessonTitle": "第3课：植物妈妈有办法",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "法",
+            "pinyin": "fǎ",
+            "phrase": "办法",
+            "prompt": "办法的法",
+            "audio": "assets/audio/c_8ec16a3b31.mp3"
+          },
+          {
+            "char": "如",
+            "pinyin": "rú",
+            "phrase": "如果",
+            "prompt": "如果的如",
+            "audio": "assets/audio/c_daf9bf54f8.mp3"
+          },
+          {
+            "char": "公",
+            "pinyin": "gōng",
+            "phrase": "公园",
+            "prompt": "公园的公",
+            "audio": "assets/audio/c_8bb47c0724.mp3"
+          },
+          {
+            "char": "它",
+            "pinyin": "tā",
+            "phrase": "它们",
+            "prompt": "它们的它",
+            "audio": "assets/audio/c_fb3209d936.mp3"
+          },
+          {
+            "char": "娃",
+            "pinyin": "wá",
+            "phrase": "娃娃",
+            "prompt": "娃娃的娃",
+            "audio": "assets/audio/c_5812a2d33d.mp3"
+          },
+          {
+            "char": "她",
+            "pinyin": "tā",
+            "phrase": "她们",
+            "prompt": "她们的她",
+            "audio": "assets/audio/c_d2cfa086fd.mp3"
+          },
+          {
+            "char": "毛",
+            "pinyin": "máo",
+            "phrase": "皮毛",
+            "prompt": "皮毛的毛",
+            "audio": "assets/audio/c_9436e9d0b9.mp3"
+          },
+          {
+            "char": "更",
+            "pinyin": "gèng",
+            "phrase": "更加",
+            "prompt": "更加的更",
+            "audio": "assets/audio/c_b0fb03736f.mp3"
+          },
+          {
+            "char": "知",
+            "pinyin": "zhī",
+            "phrase": "知识",
+            "prompt": "知识的知",
+            "audio": "assets/audio/c_0fdf8b7ec0.mp3"
           },
           {
             "char": "识",
             "pinyin": "shí",
-            "phrase": "知识",
-            "prompt": "知识的识",
-            "audio": "assets/audio/c_ae6a29fdc0.mp3"
+            "phrase": "认识",
+            "prompt": "认识的识",
+            "audio": "assets/audio/c_30ab3511ec.mp3"
           }
         ]
       },
       {
-        "id": "2A-L04-W",
-        "unit": "第1单元",
-        "title": "语文园地1（会写字）",
-        "lessonTitle": "语文园地1",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "转",
-            "pinyin": "zhuǎn",
-            "phrase": "转晴",
-            "prompt": "转晴的转",
-            "audio": "assets/audio/c_b82059e716.mp3"
-          },
-          {
-            "char": "夹",
-            "pinyin": "jiā",
-            "phrase": "雨夹雪",
-            "prompt": "雨夹雪的夹",
-            "audio": "assets/audio/c_565ea910ae.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L05-W",
+        "id": "2a-s1-W",
         "unit": "第2单元",
         "title": "识字1：场景歌（会写字）",
         "lessonTitle": "识字1：场景歌",
@@ -3007,20 +2957,6 @@
             "audio": "assets/audio/c_b1a0e8e6b7.mp3"
           },
           {
-            "char": "块",
-            "pinyin": "kuài",
-            "phrase": "土块",
-            "prompt": "土块的块",
-            "audio": "assets/audio/c_25b07a90e2.mp3"
-          },
-          {
-            "char": "座",
-            "pinyin": "zuò",
-            "phrase": "座位",
-            "prompt": "座位的座",
-            "audio": "assets/audio/c_33859fd617.mp3"
-          },
-          {
             "char": "园",
             "pinyin": "yuán",
             "phrase": "花园",
@@ -3028,55 +2964,97 @@
             "audio": "assets/audio/c_837f405a6b.mp3"
           },
           {
+            "char": "桥",
+            "pinyin": "qiáo",
+            "phrase": "石桥",
+            "prompt": "石桥的桥",
+            "audio": "assets/audio/c_ead06eb0a5.mp3"
+          },
+          {
             "char": "群",
             "pinyin": "qún",
-            "phrase": "人群",
-            "prompt": "人群的群",
-            "audio": "assets/audio/c_f8301a919b.mp3"
+            "phrase": "群山",
+            "prompt": "群山的群",
+            "audio": "assets/audio/c_407185864c.mp3"
           },
           {
             "char": "队",
             "pinyin": "duì",
-            "phrase": "队伍",
-            "prompt": "队伍的队",
-            "audio": "assets/audio/c_0595d0c732.mp3"
+            "phrase": "队旗",
+            "prompt": "队旗的队",
+            "audio": "assets/audio/c_41d5c8bdde.mp3"
+          },
+          {
+            "char": "旗",
+            "pinyin": "qí",
+            "phrase": "队旗",
+            "prompt": "队旗的旗",
+            "audio": "assets/audio/c_f4ebd1d7d9.mp3"
+          },
+          {
+            "char": "铜",
+            "pinyin": "tóng",
+            "phrase": "铜号",
+            "prompt": "铜号的铜",
+            "audio": "assets/audio/c_a057e36041.mp3"
+          },
+          {
+            "char": "号",
+            "pinyin": "hào",
+            "phrase": "口号",
+            "prompt": "口号的号",
+            "audio": "assets/audio/c_bd1d4e013f.mp3"
           },
           {
             "char": "领",
             "pinyin": "lǐng",
-            "phrase": "红领巾",
-            "prompt": "红领巾的领",
-            "audio": "assets/audio/c_924af70f14.mp3"
+            "phrase": "带领",
+            "prompt": "带领的领",
+            "audio": "assets/audio/c_415dd72502.mp3"
+          },
+          {
+            "char": "巾",
+            "pinyin": "jīn",
+            "phrase": "围巾",
+            "prompt": "围巾的巾",
+            "audio": "assets/audio/c_f8021d0bbe.mp3"
           }
         ]
       },
       {
-        "id": "2A-L06-W",
+        "id": "2a-s2-W",
         "unit": "第2单元",
         "title": "识字2：树之歌（会写字）",
         "lessonTitle": "识字2：树之歌",
         "category": "会写字",
         "items": [
           {
-            "char": "树",
-            "pinyin": "shù",
-            "phrase": "杨树",
-            "prompt": "杨树的树",
-            "audio": "assets/audio/c_f491c1a683.mp3"
-          },
-          {
-            "char": "之",
-            "pinyin": "zhī",
-            "phrase": "之后",
-            "prompt": "之后的之",
-            "audio": "assets/audio/c_b339f616e8.mp3"
-          },
-          {
             "char": "杨",
             "pinyin": "yáng",
             "phrase": "杨树",
             "prompt": "杨树的杨",
             "audio": "assets/audio/c_e9a03c9bfd.mp3"
+          },
+          {
+            "char": "壮",
+            "pinyin": "zhuàng",
+            "phrase": "粗壮",
+            "prompt": "粗壮的壮",
+            "audio": "assets/audio/c_93ffd7a4aa.mp3"
+          },
+          {
+            "char": "桐",
+            "pinyin": "tóng",
+            "phrase": "梧桐",
+            "prompt": "梧桐的桐",
+            "audio": "assets/audio/c_ed3894b392.mp3"
+          },
+          {
+            "char": "枫",
+            "pinyin": "fēng",
+            "phrase": "枫树",
+            "prompt": "枫树的枫",
+            "audio": "assets/audio/c_de0fdcc45c.mp3"
           },
           {
             "char": "松",
@@ -3093,18 +3071,25 @@
             "audio": "assets/audio/c_9f4dbf4e7c.mp3"
           },
           {
+            "char": "棉",
+            "pinyin": "mián",
+            "phrase": "木棉",
+            "prompt": "木棉的棉",
+            "audio": "assets/audio/c_81efef9f33.mp3"
+          },
+          {
+            "char": "杉",
+            "pinyin": "shān",
+            "phrase": "水杉",
+            "prompt": "水杉的杉",
+            "audio": "assets/audio/c_322a773aa7.mp3"
+          },
+          {
             "char": "化",
             "pinyin": "huà",
             "phrase": "化石",
             "prompt": "化石的化",
             "audio": "assets/audio/c_f6e44c15b7.mp3"
-          },
-          {
-            "char": "金",
-            "pinyin": "jīn",
-            "phrase": "金桂",
-            "prompt": "金桂的金",
-            "audio": "assets/audio/c_2a99ee4091.mp3"
           },
           {
             "char": "桂",
@@ -3116,39 +3101,25 @@
         ]
       },
       {
-        "id": "2A-L07-W",
+        "id": "2a-s3-W",
         "unit": "第2单元",
         "title": "识字3：拍手歌（会写字）",
         "lessonTitle": "识字3：拍手歌",
         "category": "会写字",
         "items": [
           {
-            "char": "拍",
-            "pinyin": "pāi",
-            "phrase": "拍手",
-            "prompt": "拍手的拍",
-            "audio": "assets/audio/c_d0500c49ac.mp3"
+            "char": "歌",
+            "pinyin": "gē",
+            "phrase": "唱歌",
+            "prompt": "唱歌的歌",
+            "audio": "assets/audio/c_0f49d70109.mp3"
           },
           {
-            "char": "世",
-            "pinyin": "shì",
-            "phrase": "世界",
-            "prompt": "世界的世",
-            "audio": "assets/audio/c_ce4a1883d7.mp3"
-          },
-          {
-            "char": "界",
-            "pinyin": "jiè",
-            "phrase": "世界",
-            "prompt": "世界的界",
-            "audio": "assets/audio/c_1376d081af.mp3"
-          },
-          {
-            "char": "彩",
-            "pinyin": "cǎi",
-            "phrase": "彩色",
-            "prompt": "彩色的彩",
-            "audio": "assets/audio/c_416ed668db.mp3"
+            "char": "写",
+            "pinyin": "xiě",
+            "phrase": "写字",
+            "prompt": "写字的写",
+            "audio": "assets/audio/c_ab9cfc0778.mp3"
           },
           {
             "char": "丛",
@@ -3158,11 +3129,39 @@
             "audio": "assets/audio/c_87053d23fd.mp3"
           },
           {
-            "char": "休",
-            "pinyin": "xiū",
-            "phrase": "休息",
-            "prompt": "休息的休",
-            "audio": "assets/audio/c_a7fcd8b467.mp3"
+            "char": "深",
+            "pinyin": "shēn",
+            "phrase": "深处",
+            "prompt": "深处的深",
+            "audio": "assets/audio/c_dfcf0a455c.mp3"
+          },
+          {
+            "char": "六",
+            "pinyin": "liù",
+            "phrase": "六月",
+            "prompt": "六月的六",
+            "audio": "assets/audio/c_d7cc5c6723.mp3"
+          },
+          {
+            "char": "熊",
+            "pinyin": "xióng",
+            "phrase": "熊猫",
+            "prompt": "熊猫的熊",
+            "audio": "assets/audio/c_d07866bf85.mp3"
+          },
+          {
+            "char": "猫",
+            "pinyin": "māo",
+            "phrase": "熊猫",
+            "prompt": "熊猫的猫",
+            "audio": "assets/audio/c_aa7e212cec.mp3"
+          },
+          {
+            "char": "九",
+            "pinyin": "jiǔ",
+            "phrase": "九个",
+            "prompt": "九个的九",
+            "audio": "assets/audio/c_2c8064f4ae.mp3"
           },
           {
             "char": "朋",
@@ -3174,28 +3173,14 @@
           {
             "char": "友",
             "pinyin": "yǒu",
-            "phrase": "友好",
-            "prompt": "友好的友",
-            "audio": "assets/audio/c_4b938fd668.mp3"
-          },
-          {
-            "char": "保",
-            "pinyin": "bǎo",
-            "phrase": "保护",
-            "prompt": "保护的保",
-            "audio": "assets/audio/c_bc015358d7.mp3"
-          },
-          {
-            "char": "护",
-            "pinyin": "hù",
-            "phrase": "保护",
-            "prompt": "保护的护",
-            "audio": "assets/audio/c_ca4df0a323.mp3"
+            "phrase": "朋友",
+            "prompt": "朋友的友",
+            "audio": "assets/audio/c_ce3141c914.mp3"
           }
         ]
       },
       {
-        "id": "2A-L08-W",
+        "id": "2a-s4-W",
         "unit": "第2单元",
         "title": "识字4：田家四季歌（会写字）",
         "lessonTitle": "识字4：田家四季歌",
@@ -3209,11 +3194,18 @@
             "audio": "assets/audio/c_0edd643bcf.mp3"
           },
           {
+            "char": "吹",
+            "pinyin": "chuī",
+            "phrase": "吹拂",
+            "prompt": "吹拂的吹",
+            "audio": "assets/audio/c_b665871941.mp3"
+          },
+          {
             "char": "肥",
             "pinyin": "féi",
-            "phrase": "肥大",
-            "prompt": "肥大的肥",
-            "audio": "assets/audio/c_360cdd09b7.mp3"
+            "phrase": "肥料",
+            "prompt": "肥料的肥",
+            "audio": "assets/audio/c_260ffbedef.mp3"
           },
           {
             "char": "农",
@@ -3230,18 +3222,25 @@
             "audio": "assets/audio/c_334819cdc2.mp3"
           },
           {
-            "char": "谷",
-            "pinyin": "gǔ",
-            "phrase": "稻谷",
-            "prompt": "稻谷的谷",
-            "audio": "assets/audio/c_3205f3e218.mp3"
+            "char": "忙",
+            "pinyin": "máng",
+            "phrase": "连忙",
+            "prompt": "连忙的忙",
+            "audio": "assets/audio/c_83cb5b6d2b.mp3"
           },
           {
-            "char": "体",
-            "pinyin": "tǐ",
-            "phrase": "身体",
-            "prompt": "身体的体",
-            "audio": "assets/audio/c_2d6e632533.mp3"
+            "char": "归",
+            "pinyin": "guī",
+            "phrase": "归来",
+            "prompt": "归来的归",
+            "audio": "assets/audio/c_3a1936791b.mp3"
+          },
+          {
+            "char": "戴",
+            "pinyin": "dài",
+            "phrase": "穿戴",
+            "prompt": "穿戴的戴",
+            "audio": "assets/audio/c_d2ca867db4.mp3"
           },
           {
             "char": "辛",
@@ -3256,321 +3255,324 @@
             "phrase": "辛苦",
             "prompt": "辛苦的苦",
             "audio": "assets/audio/c_a96b26afb4.mp3"
-          },
-          {
-            "char": "初",
-            "pinyin": "chū",
-            "phrase": "初冬",
-            "prompt": "初冬的初",
-            "audio": "assets/audio/c_403ffa5188.mp3"
-          },
-          {
-            "char": "年",
-            "pinyin": "nián",
-            "phrase": "新年",
-            "prompt": "新年的年",
-            "audio": "assets/audio/c_61ccb7965a.mp3"
           }
         ]
       },
       {
-        "id": "2A-L09-W",
-        "unit": "第2单元",
-        "title": "语文园地2（会写字）",
-        "lessonTitle": "语文园地2",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "丑",
-            "pinyin": "chǒu",
-            "phrase": "丑小鸭",
-            "prompt": "丑小鸭的丑",
-            "audio": "assets/audio/c_3d5860afe6.mp3"
-          },
-          {
-            "char": "诚",
-            "pinyin": "chéng",
-            "phrase": "真诚",
-            "prompt": "真诚的诚",
-            "audio": "assets/audio/c_0362bed489.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L10-W",
+        "id": "2a-k4-W",
         "unit": "第3单元",
-        "title": "第4课：彩虹（会写字）",
-        "lessonTitle": "第4课：彩虹",
+        "title": "第4课：曹冲称象（会写字）",
+        "lessonTitle": "第4课：曹冲称象",
         "category": "会写字",
         "items": [
           {
-            "char": "丽",
-            "pinyin": "lì",
-            "phrase": "美丽",
-            "prompt": "美丽的丽",
-            "audio": "assets/audio/c_4b2adb23bc.mp3"
+            "char": "称",
+            "pinyin": "chēng",
+            "phrase": "称象",
+            "prompt": "称象的称",
+            "audio": "assets/audio/c_4cea2baa40.mp3"
           },
           {
-            "char": "提",
-            "pinyin": "tí",
-            "phrase": "提水",
-            "prompt": "提水的提",
-            "audio": "assets/audio/c_b239be77cc.mp3"
+            "char": "柱",
+            "pinyin": "zhù",
+            "phrase": "柱子",
+            "prompt": "柱子的柱",
+            "audio": "assets/audio/c_4d94663961.mp3"
           },
           {
-            "char": "吗",
-            "pinyin": "ma",
-            "phrase": "好吗",
-            "prompt": "是吗、好吗的吗",
-            "audio": "assets/audio/c_dc438b7281.mp3",
-            "phraseNote": "句末疑问助词，读轻声"
+            "char": "底",
+            "pinyin": "dǐ",
+            "phrase": "到底",
+            "prompt": "到底的底",
+            "audio": "assets/audio/c_bef7f10aa7.mp3"
+          },
+          {
+            "char": "杆",
+            "pinyin": "gǎn",
+            "phrase": "秤杆",
+            "prompt": "秤杆的杆",
+            "audio": "assets/audio/c_f8dfc1f984.mp3"
+          },
+          {
+            "char": "秤",
+            "pinyin": "chèng",
+            "phrase": "秤杆",
+            "prompt": "秤杆的秤",
+            "audio": "assets/audio/c_8cfb313d43.mp3"
+          },
+          {
+            "char": "做",
+            "pinyin": "zuò",
+            "phrase": "做客",
+            "prompt": "做客的做",
+            "audio": "assets/audio/c_e45336a12e.mp3"
+          },
+          {
+            "char": "岁",
+            "pinyin": "suì",
+            "phrase": "岁月",
+            "prompt": "岁月的岁",
+            "audio": "assets/audio/c_063764574e.mp3"
+          },
+          {
+            "char": "站",
+            "pinyin": "zhàn",
+            "phrase": "小站",
+            "prompt": "小站的站",
+            "audio": "assets/audio/c_2e51da2b41.mp3"
+          },
+          {
+            "char": "船",
+            "pinyin": "chuán",
+            "phrase": "船身",
+            "prompt": "船身的船",
+            "audio": "assets/audio/c_0b759b8174.mp3"
+          },
+          {
+            "char": "然",
+            "pinyin": "rán",
+            "phrase": "果然",
+            "prompt": "果然的然",
+            "audio": "assets/audio/c_87aef45202.mp3"
+          }
+        ]
+      },
+      {
+        "id": "2a-k5-W",
+        "unit": "第3单元",
+        "title": "第5课：玲玲的画（会写字）",
+        "lessonTitle": "第5课：玲玲的画",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "画",
+            "pinyin": "huà",
+            "phrase": "图画",
+            "prompt": "图画的画",
+            "audio": "assets/audio/c_c91ea32c21.mp3"
+          },
+          {
+            "char": "幅",
+            "pinyin": "fú",
+            "phrase": "一幅",
+            "prompt": "一幅的幅",
+            "audio": "assets/audio/c_60675a5ee3.mp3"
+          },
+          {
+            "char": "评",
+            "pinyin": "píng",
+            "phrase": "评奖",
+            "prompt": "评奖的评",
+            "audio": "assets/audio/c_84d730abb7.mp3"
+          },
+          {
+            "char": "奖",
+            "pinyin": "jiǎng",
+            "phrase": "评奖",
+            "prompt": "评奖的奖",
+            "audio": "assets/audio/c_62e14ae1a2.mp3"
+          },
+          {
+            "char": "纸",
+            "pinyin": "zhǐ",
+            "phrase": "报纸",
+            "prompt": "报纸的纸",
+            "audio": "assets/audio/c_dcf1874402.mp3"
+          },
+          {
+            "char": "报",
+            "pinyin": "bào",
+            "phrase": "报纸",
+            "prompt": "报纸的报",
+            "audio": "assets/audio/c_15f8413efa.mp3"
+          },
+          {
+            "char": "另",
+            "pinyin": "lìng",
+            "phrase": "另外",
+            "prompt": "另外的另",
+            "audio": "assets/audio/c_b0b59958ae.mp3"
+          },
+          {
+            "char": "及",
+            "pinyin": "jí",
+            "phrase": "以及",
+            "prompt": "以及的及",
+            "audio": "assets/audio/c_be036ccd3c.mp3"
+          },
+          {
+            "char": "拿",
+            "pinyin": "ná",
+            "phrase": "拿出",
+            "prompt": "拿出的拿",
+            "audio": "assets/audio/c_95afa77858.mp3"
+          },
+          {
+            "char": "并",
+            "pinyin": "bìng",
+            "phrase": "并且",
+            "prompt": "并且的并",
+            "audio": "assets/audio/c_ea38e352c3.mp3"
+          }
+        ]
+      },
+      {
+        "id": "2a-k6-W",
+        "unit": "第3单元",
+        "title": "第6课：一封信（会写字）",
+        "lessonTitle": "第6课：一封信",
+        "category": "会写字",
+        "items": [
+          {
+            "char": "封",
+            "pinyin": "fēng",
+            "phrase": "封面",
+            "prompt": "封面的封",
+            "audio": "assets/audio/c_5c256f38be.mp3"
+          },
+          {
+            "char": "信",
+            "pinyin": "xìn",
+            "phrase": "自信",
+            "prompt": "自信的信",
+            "audio": "assets/audio/c_3d9b218b5c.mp3"
+          },
+          {
+            "char": "今",
+            "pinyin": "jīn",
+            "phrase": "今天",
+            "prompt": "今天的今",
+            "audio": "assets/audio/c_376ac8cc03.mp3"
+          },
+          {
+            "char": "支",
+            "pinyin": "zhī",
+            "phrase": "一支",
+            "prompt": "一支的支",
+            "audio": "assets/audio/c_d639d6ac50.mp3"
           },
           {
             "char": "圆",
             "pinyin": "yuán",
-            "phrase": "圆形",
-            "prompt": "圆形的圆",
-            "audio": "assets/audio/c_42670b22d1.mp3"
+            "phrase": "团圆",
+            "prompt": "团圆的圆",
+            "audio": "assets/audio/c_e80eee197f.mp3"
           },
           {
-            "char": "哥",
-            "pinyin": "gē",
-            "phrase": "大哥",
-            "prompt": "大哥的哥",
-            "audio": "assets/audio/c_3cf2a9a17c.mp3"
+            "char": "珠",
+            "pinyin": "zhū",
+            "phrase": "汗珠",
+            "prompt": "汗珠的珠",
+            "audio": "assets/audio/c_a5c861ffb2.mp3"
           },
           {
-            "char": "秋",
-            "pinyin": "qiū",
-            "phrase": "秋千",
-            "prompt": "秋千的秋",
-            "audio": "assets/audio/c_db001fcfd0.mp3"
+            "char": "笔",
+            "pinyin": "bǐ",
+            "phrase": "笔直",
+            "prompt": "笔直的笔",
+            "audio": "assets/audio/c_65fd475162.mp3"
           },
           {
-            "char": "挂",
-            "pinyin": "guà",
-            "phrase": "挂住",
-            "prompt": "挂住的挂",
-            "audio": "assets/audio/c_50bcd06b50.mp3"
+            "char": "灯",
+            "pinyin": "dēng",
+            "phrase": "台灯",
+            "prompt": "台灯的灯",
+            "audio": "assets/audio/c_a9d30d3f1c.mp3"
           },
           {
-            "char": "啊",
-            "pinyin": "a",
-            "phrase": "真好啊",
-            "prompt": "真好啊的啊",
-            "audio": "assets/audio/c_490bcb4ec6.mp3",
-            "phraseNote": "句末感叹语气词，读轻声"
+            "char": "电",
+            "pinyin": "diàn",
+            "phrase": "电影",
+            "prompt": "电影的电",
+            "audio": "assets/audio/c_8eca03d250.mp3"
+          },
+          {
+            "char": "影",
+            "pinyin": "yǐng",
+            "phrase": "电影",
+            "prompt": "电影的影",
+            "audio": "assets/audio/c_66c8728d06.mp3"
           }
         ]
       },
       {
-        "id": "2A-L11-W",
+        "id": "2a-k7-W",
         "unit": "第3单元",
-        "title": "第5课：去外婆家（会写字）",
-        "lessonTitle": "第5课：去外婆家",
+        "title": "第7课：妈妈睡了（会写字）",
+        "lessonTitle": "第7课：妈妈睡了",
         "category": "会写字",
         "items": [
           {
-            "char": "宝",
-            "pinyin": "bǎo",
-            "phrase": "宝贝",
-            "prompt": "宝贝的宝",
-            "audio": "assets/audio/c_0c0375046e.mp3"
+            "char": "哄",
+            "pinyin": "hǒng",
+            "phrase": "哄孩子",
+            "prompt": "哄孩子的哄",
+            "audio": "assets/audio/c_57f3bfd46a.mp3"
           },
           {
-            "char": "玩",
-            "pinyin": "wán",
-            "phrase": "玩耍",
-            "prompt": "玩耍的玩",
-            "audio": "assets/audio/c_ac7be3c760.mp3"
+            "char": "先",
+            "pinyin": "xiān",
+            "phrase": "先生",
+            "prompt": "先生的先",
+            "audio": "assets/audio/c_c295b1fab1.mp3"
           },
           {
-            "char": "活",
-            "pinyin": "huó",
-            "phrase": "干活",
-            "prompt": "干活的活",
-            "audio": "assets/audio/c_87e29f868d.mp3"
+            "char": "闭",
+            "pinyin": "bì",
+            "phrase": "闭眼",
+            "prompt": "闭眼的闭",
+            "audio": "assets/audio/c_ee4c508a8b.mp3"
           },
           {
-            "char": "些",
-            "pinyin": "xiē",
-            "phrase": "一些",
-            "prompt": "一些的些",
-            "audio": "assets/audio/c_06a77aa782.mp3"
+            "char": "脸",
+            "pinyin": "liǎn",
+            "phrase": "鬼脸",
+            "prompt": "鬼脸的脸",
+            "audio": "assets/audio/c_3b38946974.mp3"
           },
           {
-            "char": "总",
-            "pinyin": "zǒng",
-            "phrase": "总是",
-            "prompt": "总是的总",
-            "audio": "assets/audio/c_e82638f220.mp3"
+            "char": "沉",
+            "pinyin": "chén",
+            "phrase": "沉思",
+            "prompt": "沉思的沉",
+            "audio": "assets/audio/c_d6f2536e4a.mp3"
           },
           {
-            "char": "给",
-            "pinyin": "gěi",
-            "phrase": "送给",
-            "prompt": "送给的给",
-            "audio": "assets/audio/c_6e23973a02.mp3"
+            "char": "发",
+            "pinyin": "fā",
+            "phrase": "出发",
+            "prompt": "出发的发",
+            "audio": "assets/audio/c_d638b17020.mp3"
           },
           {
-            "char": "诉",
-            "pinyin": "sù",
-            "phrase": "诉说",
-            "prompt": "诉说的诉",
-            "audio": "assets/audio/c_ce07ba777e.mp3"
+            "char": "窗",
+            "pinyin": "chuāng",
+            "phrase": "窗外",
+            "prompt": "窗外的窗",
+            "audio": "assets/audio/c_8da2fbe163.mp3"
           },
           {
-            "char": "曲",
-            "pinyin": "qǔ",
-            "phrase": "摇篮曲",
-            "prompt": "摇篮曲的曲",
-            "audio": "assets/audio/c_7261d2ee90.mp3"
-          },
-          {
-            "char": "名",
-            "pinyin": "míng",
-            "phrase": "名字",
-            "prompt": "名字的名",
-            "audio": "assets/audio/c_d9e87ac5e4.mp3"
-          },
-          {
-            "char": "香",
-            "pinyin": "xiāng",
-            "phrase": "香气",
-            "prompt": "香气的香",
-            "audio": "assets/audio/c_96215f8f73.mp3"
+            "char": "沙",
+            "pinyin": "shā",
+            "phrase": "沙漠",
+            "prompt": "沙漠的沙",
+            "audio": "assets/audio/c_b3e06828bd.mp3"
           }
         ]
       },
       {
-        "id": "2A-L12-W",
-        "unit": "第3单元",
-        "title": "第6课：数星星的孩子（会写字）",
-        "lessonTitle": "第6课：数星星的孩子",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "数",
-            "pinyin": "shǔ",
-            "phrase": "数星星",
-            "prompt": "数星星的数",
-            "audio": "assets/audio/c_af7901c63e.mp3"
-          },
-          {
-            "char": "晚",
-            "pinyin": "wǎn",
-            "phrase": "晚上",
-            "prompt": "晚上的晚",
-            "audio": "assets/audio/c_7d68e89ca2.mp3"
-          },
-          {
-            "char": "奶",
-            "pinyin": "nǎi",
-            "phrase": "牛奶",
-            "prompt": "牛奶的奶",
-            "audio": "assets/audio/c_e76a2a5c78.mp3"
-          },
-          {
-            "char": "您",
-            "pinyin": "nín",
-            "phrase": "您好",
-            "prompt": "您好的您",
-            "audio": "assets/audio/c_ceecb5099d.mp3"
-          },
-          {
-            "char": "爷",
-            "pinyin": "yé",
-            "phrase": "爷爷",
-            "prompt": "爷爷的爷",
-            "audio": "assets/audio/c_a911536c77.mp3"
-          },
-          {
-            "char": "很",
-            "pinyin": "hěn",
-            "phrase": "很好",
-            "prompt": "很好的很",
-            "audio": "assets/audio/c_2463f2172a.mp3"
-          },
-          {
-            "char": "变",
-            "pinyin": "biàn",
-            "phrase": "变化",
-            "prompt": "变化的变",
-            "audio": "assets/audio/c_672268d680.mp3"
-          },
-          {
-            "char": "勺",
-            "pinyin": "sháo",
-            "phrase": "勺子",
-            "prompt": "勺子的勺",
-            "audio": "assets/audio/c_742aae597d.mp3"
-          },
-          {
-            "char": "张",
-            "pinyin": "zhāng",
-            "phrase": "张开",
-            "prompt": "张开的张",
-            "audio": "assets/audio/c_22a2d74b69.mp3"
-          },
-          {
-            "char": "汉",
-            "pinyin": "hàn",
-            "phrase": "汉字",
-            "prompt": "汉字的汉",
-            "audio": "assets/audio/c_4c449b95d4.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L13-W",
-        "unit": "第3单元",
-        "title": "语文园地3（会写字）",
-        "lessonTitle": "语文园地3",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "图",
-            "pinyin": "tú",
-            "phrase": "图画",
-            "prompt": "图画的图",
-            "audio": "assets/audio/c_7fa9c44569.mp3"
-          },
-          {
-            "char": "泥",
-            "pinyin": "ní",
-            "phrase": "泥人",
-            "prompt": "泥人的泥",
-            "audio": "assets/audio/c_60cd35b850.mp3"
-          },
-          {
-            "char": "铁",
-            "pinyin": "tiě",
-            "phrase": "铁环",
-            "prompt": "铁环的铁",
-            "audio": "assets/audio/c_11e3ef2c66.mp3"
-          },
-          {
-            "char": "环",
-            "pinyin": "huán",
-            "phrase": "铁环",
-            "prompt": "铁环的环",
-            "audio": "assets/audio/c_f87488db9a.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L14-W",
+        "id": "2a-k8-W",
         "unit": "第4单元",
-        "title": "第7课：古诗二首（会写字）",
-        "lessonTitle": "第7课：古诗二首",
+        "title": "第8课：古诗二首（会写字）",
+        "lessonTitle": "第8课：古诗二首",
         "category": "会写字",
         "items": [
           {
             "char": "依",
             "pinyin": "yī",
-            "phrase": "依靠",
-            "prompt": "依靠的依",
-            "audio": "assets/audio/c_89942108db.mp3"
+            "phrase": "依旧",
+            "prompt": "依旧的依",
+            "audio": "assets/audio/c_1779c28a25.mp3"
           },
           {
             "char": "尽",
@@ -3580,39 +3582,46 @@
             "audio": "assets/audio/c_3c9784a891.mp3"
           },
           {
-            "char": "穷",
-            "pinyin": "qióng",
-            "phrase": "穷尽",
-            "prompt": "穷尽的穷",
-            "audio": "assets/audio/c_86e7120374.mp3"
+            "char": "黄",
+            "pinyin": "huáng",
+            "phrase": "黄山",
+            "prompt": "黄山的黄",
+            "audio": "assets/audio/c_cee597770e.mp3"
           },
           {
             "char": "层",
             "pinyin": "céng",
-            "phrase": "云层",
-            "prompt": "云层的层",
-            "audio": "assets/audio/c_9f90d45913.mp3"
+            "phrase": "一层",
+            "prompt": "一层的层",
+            "audio": "assets/audio/c_07e751cb6c.mp3"
           },
           {
             "char": "照",
             "pinyin": "zhào",
-            "phrase": "照射",
-            "prompt": "照射的照",
-            "audio": "assets/audio/c_e5ef64d9bb.mp3"
+            "phrase": "按照",
+            "prompt": "按照的照",
+            "audio": "assets/audio/c_71506594df.mp3"
           },
           {
             "char": "炉",
             "pinyin": "lú",
-            "phrase": "香炉",
-            "prompt": "香炉的炉",
-            "audio": "assets/audio/c_57d6eb8ad1.mp3"
+            "phrase": "火炉",
+            "prompt": "火炉的炉",
+            "audio": "assets/audio/c_4dee53bd83.mp3"
           },
           {
             "char": "烟",
             "pinyin": "yān",
-            "phrase": "烟云",
-            "prompt": "烟云的烟",
-            "audio": "assets/audio/c_613052802e.mp3"
+            "phrase": "烟雾",
+            "prompt": "烟雾的烟",
+            "audio": "assets/audio/c_50d7ede83a.mp3"
+          },
+          {
+            "char": "挂",
+            "pinyin": "guà",
+            "phrase": "挂出",
+            "prompt": "挂出的挂",
+            "audio": "assets/audio/c_1a309b6ea6.mp3"
           },
           {
             "char": "川",
@@ -3620,43 +3629,36 @@
             "phrase": "山川",
             "prompt": "山川的川",
             "audio": "assets/audio/c_ae2002d4a0.mp3"
-          },
-          {
-            "char": "直",
-            "pinyin": "zhí",
-            "phrase": "笔直",
-            "prompt": "笔直的直",
-            "audio": "assets/audio/c_603655fa8e.mp3"
-          },
-          {
-            "char": "银",
-            "pinyin": "yín",
-            "phrase": "银河",
-            "prompt": "银河的银",
-            "audio": "assets/audio/c_8313e51424.mp3"
           }
         ]
       },
       {
-        "id": "2A-L15-W",
+        "id": "2a-k9-W",
         "unit": "第4单元",
-        "title": "第8课：黄山奇石（会写字）",
-        "lessonTitle": "第8课：黄山奇石",
+        "title": "第9课：黄山奇石（会写字）",
+        "lessonTitle": "第9课：黄山奇石",
         "category": "会写字",
         "items": [
           {
-            "char": "仙",
-            "pinyin": "xiān",
-            "phrase": "仙人",
-            "prompt": "仙人的仙",
-            "audio": "assets/audio/c_fbb3cd09e6.mp3"
+            "char": "南",
+            "pinyin": "nán",
+            "phrase": "南部",
+            "prompt": "南部的南",
+            "audio": "assets/audio/c_4a9ee45e32.mp3"
           },
           {
-            "char": "顶",
-            "pinyin": "dǐng",
-            "phrase": "山顶",
-            "prompt": "山顶的顶",
-            "audio": "assets/audio/c_fcce936761.mp3"
+            "char": "部",
+            "pinyin": "bù",
+            "phrase": "南部",
+            "prompt": "南部的部",
+            "audio": "assets/audio/c_b36619aadc.mp3"
+          },
+          {
+            "char": "些",
+            "pinyin": "xiē",
+            "phrase": "那些",
+            "prompt": "那些的些",
+            "audio": "assets/audio/c_a5805492f3.mp3"
           },
           {
             "char": "巨",
@@ -3668,16 +3670,37 @@
           {
             "char": "位",
             "pinyin": "wèi",
-            "phrase": "位置",
-            "prompt": "位置的位",
-            "audio": "assets/audio/c_b910c46081.mp3"
+            "phrase": "座位",
+            "prompt": "座位的位",
+            "audio": "assets/audio/c_b6520ceaed.mp3"
+          },
+          {
+            "char": "向",
+            "pinyin": "xiàng",
+            "phrase": "方向",
+            "prompt": "方向的向",
+            "audio": "assets/audio/c_fc6c94b962.mp3"
+          },
+          {
+            "char": "每",
+            "pinyin": "měi",
+            "phrase": "每当",
+            "prompt": "每当的每",
+            "audio": "assets/audio/c_16a698cc3f.mp3"
+          },
+          {
+            "char": "升",
+            "pinyin": "shēng",
+            "phrase": "上升",
+            "prompt": "上升的升",
+            "audio": "assets/audio/c_c526aade26.mp3"
           },
           {
             "char": "闪",
             "pinyin": "shǎn",
-            "phrase": "闪光",
-            "prompt": "闪光的闪",
-            "audio": "assets/audio/c_ca24010ef2.mp3"
+            "phrase": "闪电",
+            "prompt": "闪电的闪",
+            "audio": "assets/audio/c_125889b3bf.mp3"
           },
           {
             "char": "狗",
@@ -3685,101 +3708,101 @@
             "phrase": "小狗",
             "prompt": "小狗的狗",
             "audio": "assets/audio/c_ea49800458.mp3"
-          },
-          {
-            "char": "形",
-            "pinyin": "xíng",
-            "phrase": "形状",
-            "prompt": "形状的形",
-            "audio": "assets/audio/c_621a0417b9.mp3"
-          },
-          {
-            "char": "状",
-            "pinyin": "zhuàng",
-            "phrase": "形状",
-            "prompt": "形状的状",
-            "audio": "assets/audio/c_85d050f557.mp3"
           }
         ]
       },
       {
-        "id": "2A-L16-W",
+        "id": "2a-k10-W",
         "unit": "第4单元",
-        "title": "第9课：日月潭（会写字）",
-        "lessonTitle": "第9课：日月潭",
+        "title": "第10课：日月潭（会写字）",
+        "lessonTitle": "第10课：日月潭",
         "category": "会写字",
         "items": [
           {
-            "char": "湖",
-            "pinyin": "hú",
-            "phrase": "湖水",
-            "prompt": "湖水的湖",
-            "audio": "assets/audio/c_f658dd1648.mp3"
+            "char": "湾",
+            "pinyin": "wān",
+            "phrase": "台湾",
+            "prompt": "台湾的湾",
+            "audio": "assets/audio/c_c6a1ef951e.mp3"
           },
           {
-            "char": "区",
-            "pinyin": "qū",
-            "phrase": "山区",
-            "prompt": "山区的区",
-            "audio": "assets/audio/c_634b55b07f.mp3"
+            "char": "名",
+            "pinyin": "míng",
+            "phrase": "名贵",
+            "prompt": "名贵的名",
+            "audio": "assets/audio/c_79fc8e4c80.mp3"
           },
           {
             "char": "胜",
             "pinyin": "shèng",
-            "phrase": "名胜",
-            "prompt": "名胜的胜",
-            "audio": "assets/audio/c_20ac39f059.mp3"
+            "phrase": "胜利",
+            "prompt": "胜利的胜",
+            "audio": "assets/audio/c_ab3e7b3f3d.mp3"
           },
           {
-            "char": "岛",
-            "pinyin": "dǎo",
-            "phrase": "小岛",
-            "prompt": "小岛的岛",
-            "audio": "assets/audio/c_927e0b29d5.mp3"
+            "char": "迹",
+            "pinyin": "jì",
+            "phrase": "足迹",
+            "prompt": "足迹的迹",
+            "audio": "assets/audio/c_4b40d614b4.mp3"
           },
           {
-            "char": "弯",
-            "pinyin": "wān",
-            "phrase": "弯曲",
-            "prompt": "弯曲的弯",
-            "audio": "assets/audio/c_500ce38647.mp3"
+            "char": "央",
+            "pinyin": "yāng",
+            "phrase": "中央",
+            "prompt": "中央的央",
+            "audio": "assets/audio/c_9c88a233a3.mp3"
+          },
+          {
+            "char": "丽",
+            "pinyin": "lì",
+            "phrase": "美丽",
+            "prompt": "美丽的丽",
+            "audio": "assets/audio/c_4b2adb23bc.mp3"
+          },
+          {
+            "char": "展",
+            "pinyin": "zhǎn",
+            "phrase": "展现",
+            "prompt": "展现的展",
+            "audio": "assets/audio/c_9e13d327e8.mp3"
           },
           {
             "char": "现",
             "pinyin": "xiàn",
-            "phrase": "现在",
-            "prompt": "现在的现",
-            "audio": "assets/audio/c_06c64d2c76.mp3"
-          },
-          {
-            "char": "就",
-            "pinyin": "jiù",
-            "phrase": "就是",
-            "prompt": "就是的就",
-            "audio": "assets/audio/c_1703a7c60e.mp3"
-          },
-          {
-            "char": "外",
-            "pinyin": "wài",
-            "phrase": "中外",
-            "prompt": "中外的外",
-            "audio": "assets/audio/c_7c5609efd0.mp3"
+            "phrase": "展现",
+            "prompt": "展现的现",
+            "audio": "assets/audio/c_6a7c20a7d9.mp3"
           }
         ]
       },
       {
-        "id": "2A-L17-W",
+        "id": "2a-k11-W",
         "unit": "第4单元",
-        "title": "第10课：葡萄沟（会写字）",
-        "lessonTitle": "第10课：葡萄沟",
+        "title": "第11课：葡萄沟（会写字）",
+        "lessonTitle": "第11课：葡萄沟",
         "category": "会写字",
         "items": [
+          {
+            "char": "产",
+            "pinyin": "chǎn",
+            "phrase": "出产",
+            "prompt": "出产的产",
+            "audio": "assets/audio/c_1a80651fc5.mp3"
+          },
           {
             "char": "份",
             "pinyin": "fèn",
             "phrase": "月份",
             "prompt": "月份的份",
             "audio": "assets/audio/c_de90999e52.mp3"
+          },
+          {
+            "char": "坡",
+            "pinyin": "pō",
+            "phrase": "山坡",
+            "prompt": "山坡的坡",
+            "audio": "assets/audio/c_e1d906bc6b.mp3"
           },
           {
             "char": "枝",
@@ -3789,11 +3812,32 @@
             "audio": "assets/audio/c_e79de4a73b.mp3"
           },
           {
+            "char": "起",
+            "pinyin": "qǐ",
+            "phrase": "起来",
+            "prompt": "起来的起",
+            "audio": "assets/audio/c_1297d77156.mp3"
+          },
+          {
             "char": "客",
             "pinyin": "kè",
             "phrase": "好客",
             "prompt": "好客的客",
             "audio": "assets/audio/c_28743f43a3.mp3"
+          },
+          {
+            "char": "老",
+            "pinyin": "lǎo",
+            "phrase": "老乡",
+            "prompt": "老乡的老",
+            "audio": "assets/audio/c_65a08e35dd.mp3"
+          },
+          {
+            "char": "收",
+            "pinyin": "shōu",
+            "phrase": "丰收",
+            "prompt": "丰收的收",
+            "audio": "assets/audio/c_6bef85e579.mp3"
           },
           {
             "char": "城",
@@ -3808,74 +3852,36 @@
             "phrase": "城市",
             "prompt": "城市的市",
             "audio": "assets/audio/c_03fb2d1ba1.mp3"
-          },
-          {
-            "char": "孔",
-            "pinyin": "kǒng",
-            "phrase": "小孔",
-            "prompt": "小孔的孔",
-            "audio": "assets/audio/c_1baf80b2c1.mp3"
-          },
-          {
-            "char": "钉",
-            "pinyin": "dìng",
-            "phrase": "钉住",
-            "prompt": "钉住的钉",
-            "audio": "assets/audio/c_0e1926b69e.mp3"
-          },
-          {
-            "char": "味",
-            "pinyin": "wèi",
-            "phrase": "味道",
-            "prompt": "味道的味",
-            "audio": "assets/audio/c_2c32b5a411.mp3"
           }
         ]
       },
       {
-        "id": "2A-L18-W",
-        "unit": "第4单元",
-        "title": "语文园地4（会写字）",
-        "lessonTitle": "语文园地4",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "号",
-            "pinyin": "hào",
-            "phrase": "铜号",
-            "prompt": "铜号的号",
-            "audio": "assets/audio/c_fc32bf7909.mp3"
-          },
-          {
-            "char": "丰",
-            "pinyin": "fēng",
-            "phrase": "丰收",
-            "prompt": "丰收的丰",
-            "audio": "assets/audio/c_49389e5147.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L19-W",
+        "id": "2a-k12-W",
         "unit": "第5单元",
-        "title": "第11课：坐井观天（会写字）",
-        "lessonTitle": "第11课：坐井观天",
+        "title": "第12课：坐井观天（会写字）",
+        "lessonTitle": "第12课：坐井观天",
         "category": "会写字",
         "items": [
+          {
+            "char": "井",
+            "pinyin": "jǐng",
+            "phrase": "井沿",
+            "prompt": "井沿的井",
+            "audio": "assets/audio/c_494178f4d7.mp3"
+          },
           {
             "char": "观",
             "pinyin": "guān",
-            "phrase": "坐井观天",
-            "prompt": "坐井观天的观",
-            "audio": "assets/audio/c_300b385c26.mp3"
+            "phrase": "观察",
+            "prompt": "观察的观",
+            "audio": "assets/audio/c_51b5e01e6a.mp3"
           },
           {
-            "char": "呀",
-            "pinyin": "ya",
-            "phrase": "快呀",
-            "prompt": "快呀的呀",
-            "audio": "assets/audio/c_c8d9a3ca9d.mp3",
-            "phraseNote": "句末感叹语气词，读轻声"
+            "char": "沿",
+            "pinyin": "yán",
+            "phrase": "井沿",
+            "prompt": "井沿的沿",
+            "audio": "assets/audio/c_ea423390aa.mp3"
           },
           {
             "char": "答",
@@ -3885,6 +3891,20 @@
             "audio": "assets/audio/c_aa92857edd.mp3"
           },
           {
+            "char": "渴",
+            "pinyin": "kě",
+            "phrase": "口渴",
+            "prompt": "口渴的渴",
+            "audio": "assets/audio/c_e597771213.mp3"
+          },
+          {
+            "char": "喝",
+            "pinyin": "hē",
+            "phrase": "喝水",
+            "prompt": "喝水的喝",
+            "audio": "assets/audio/c_52be795b0a.mp3"
+          },
+          {
             "char": "话",
             "pinyin": "huà",
             "phrase": "大话",
@@ -3892,35 +3912,35 @@
             "audio": "assets/audio/c_21cbc5b66c.mp3"
           },
           {
-            "char": "抬",
-            "pinyin": "tái",
-            "phrase": "抬头",
-            "prompt": "抬头的抬",
-            "audio": "assets/audio/c_97968e4035.mp3"
-          },
-          {
-            "char": "能",
-            "pinyin": "néng",
-            "phrase": "能够",
-            "prompt": "能够的能",
-            "audio": "assets/audio/c_1ff49d5ab4.mp3"
-          },
-          {
-            "char": "信",
-            "pinyin": "xìn",
-            "phrase": "相信",
-            "prompt": "相信的信",
-            "audio": "assets/audio/c_7944ecc55a.mp3"
+            "char": "际",
+            "pinyin": "jì",
+            "phrase": "交际",
+            "prompt": "交际的际",
+            "audio": "assets/audio/c_0bc8b22579.mp3"
           }
         ]
       },
       {
-        "id": "2A-L20-W",
+        "id": "2a-k13-W",
         "unit": "第5单元",
-        "title": "第12课：寒号鸟（会写字）",
-        "lessonTitle": "第12课：寒号鸟",
+        "title": "第13课：寒号鸟（会写字）",
+        "lessonTitle": "第13课：寒号鸟",
         "category": "会写字",
         "items": [
+          {
+            "char": "脚",
+            "pinyin": "jiǎo",
+            "phrase": "山脚",
+            "prompt": "山脚的脚",
+            "audio": "assets/audio/c_0be89294fe.mp3"
+          },
+          {
+            "char": "面",
+            "pinyin": "miàn",
+            "phrase": "前面",
+            "prompt": "前面的面",
+            "audio": "assets/audio/c_f8853f47f5.mp3"
+          },
           {
             "char": "阵",
             "pinyin": "zhèn",
@@ -3929,18 +3949,25 @@
             "audio": "assets/audio/c_09abea01cf.mp3"
           },
           {
-            "char": "做",
-            "pinyin": "zuò",
-            "phrase": "做事",
-            "prompt": "做事的做",
-            "audio": "assets/audio/c_14d7176d44.mp3"
+            "char": "朗",
+            "pinyin": "lǎng",
+            "phrase": "晴朗",
+            "prompt": "晴朗的朗",
+            "audio": "assets/audio/c_94493ac4f6.mp3"
           },
           {
-            "char": "冻",
-            "pinyin": "dòng",
-            "phrase": "冰冻",
-            "prompt": "冰冻的冻",
-            "audio": "assets/audio/c_4f78a6a575.mp3"
+            "char": "枯",
+            "pinyin": "kū",
+            "phrase": "枯草",
+            "prompt": "枯草的枯",
+            "audio": "assets/audio/c_f56cbf27d2.mp3"
+          },
+          {
+            "char": "却",
+            "pinyin": "què",
+            "phrase": "忘却",
+            "prompt": "忘却的却",
+            "audio": "assets/audio/c_a718e6c87c.mp3"
           },
           {
             "char": "第",
@@ -3950,77 +3977,69 @@
             "audio": "assets/audio/c_28c452f466.mp3"
           },
           {
-            "char": "像",
-            "pinyin": "xiàng",
-            "phrase": "好像",
-            "prompt": "好像的像",
-            "audio": "assets/audio/c_0ae5927273.mp3"
+            "char": "将",
+            "pinyin": "jiāng",
+            "phrase": "将来",
+            "prompt": "将来的将",
+            "audio": "assets/audio/c_e9437f8d54.mp3"
           },
           {
-            "char": "冷",
-            "pinyin": "lěng",
-            "phrase": "寒冷",
-            "prompt": "寒冷的冷",
-            "audio": "assets/audio/c_df29a03eca.mp3"
+            "char": "难",
+            "pinyin": "nán",
+            "phrase": "难过",
+            "prompt": "难过的难",
+            "audio": "assets/audio/c_046d5eadc4.mp3"
           },
           {
-            "char": "冰",
-            "pinyin": "bīng",
-            "phrase": "冰雪",
-            "prompt": "冰雪的冰",
-            "audio": "assets/audio/c_9623943bea.mp3"
-          },
-          {
-            "char": "亮",
-            "pinyin": "liàng",
-            "phrase": "天亮",
-            "prompt": "天亮的亮",
-            "audio": "assets/audio/c_71172b7610.mp3"
+            "char": "纷",
+            "pinyin": "fēn",
+            "phrase": "纷纷",
+            "prompt": "纷纷的纷",
+            "audio": "assets/audio/c_b453eacce4.mp3"
           }
         ]
       },
       {
-        "id": "2A-L21-W",
+        "id": "2a-k14-W",
         "unit": "第5单元",
-        "title": "第13课：我要的是葫芦（会写字）",
-        "lessonTitle": "第13课：我要的是葫芦",
+        "title": "第14课：我要的是葫芦（会写字）",
+        "lessonTitle": "第14课：我要的是葫芦",
         "category": "会写字",
         "items": [
           {
-            "char": "种",
-            "pinyin": "zhòng",
-            "phrase": "种树",
-            "prompt": "种树的种",
-            "audio": "assets/audio/c_f0a4d7d978.mp3"
-          },
-          {
             "char": "棵",
             "pinyin": "kē",
-            "phrase": "一棵树",
-            "prompt": "一棵树的棵",
-            "audio": "assets/audio/c_f906ebc77b.mp3",
-            "phraseNote": "植物量词"
+            "phrase": "一棵",
+            "prompt": "一棵的棵",
+            "audio": "assets/audio/c_19a2a7ce05.mp3"
           },
           {
-            "char": "以",
-            "pinyin": "yǐ",
-            "phrase": "以后",
-            "prompt": "以后的以",
-            "audio": "assets/audio/c_644d36288c.mp3"
-          },
-          {
-            "char": "次",
-            "pinyin": "cì",
-            "phrase": "次数",
-            "prompt": "次数的次",
-            "audio": "assets/audio/c_d807053b1b.mp3"
+            "char": "谢",
+            "pinyin": "xiè",
+            "phrase": "谢谢",
+            "prompt": "谢谢的谢",
+            "audio": "assets/audio/c_ff09d31bab.mp3"
           },
           {
             "char": "想",
             "pinyin": "xiǎng",
-            "phrase": "想法",
-            "prompt": "想法的想",
-            "audio": "assets/audio/c_572f10bd49.mp3"
+            "phrase": "幻想",
+            "prompt": "幻想的想",
+            "audio": "assets/audio/c_383b72dfc8.mp3"
+          },
+          {
+            "char": "盯",
+            "pinyin": "dīng",
+            "phrase": "盯住",
+            "prompt": "盯住的盯",
+            "audio": "assets/audio/c_774e663a05.mp3"
+          },
+          {
+            "char": "言",
+            "pinyin": "yán",
+            "phrase": "语言",
+            "prompt": "语言的言",
+            "audio": "assets/audio/c_f931922f46.mp3"
           },
           {
             "char": "邻",
@@ -4030,26 +4049,11 @@
             "audio": "assets/audio/c_2ddb4d499f.mp3"
           },
           {
-            "char": "居",
-            "pinyin": "jū",
-            "phrase": "邻居",
-            "prompt": "邻居的居",
-            "audio": "assets/audio/c_c0a6f78192.mp3"
-          },
-          {
-            "char": "吧",
-            "pinyin": "ba",
-            "phrase": "走吧",
-            "prompt": "走吧、好吧的吧",
-            "audio": "assets/audio/c_12d2371370.mp3",
-            "phraseNote": "句末商量语气词，读轻声"
-          },
-          {
-            "char": "奇",
-            "pinyin": "qí",
-            "phrase": "奇怪",
-            "prompt": "奇怪的奇",
-            "audio": "assets/audio/c_fb415b7ffa.mp3"
+            "char": "治",
+            "pinyin": "zhì",
+            "phrase": "治疗",
+            "prompt": "治疗的治",
+            "audio": "assets/audio/c_9e61ce490a.mp3"
           },
           {
             "char": "怪",
@@ -4061,62 +4065,46 @@
         ]
       },
       {
-        "id": "2A-L22-W",
-        "unit": "第5单元",
-        "title": "语文园地5（会写字）",
-        "lessonTitle": "语文园地5",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "货",
-            "pinyin": "huò",
-            "phrase": "货船",
-            "prompt": "货船的货",
-            "audio": "assets/audio/c_77e1771fd0.mp3"
-          },
-          {
-            "char": "科",
-            "pinyin": "kē",
-            "phrase": "科学",
-            "prompt": "科学的科",
-            "audio": "assets/audio/c_67c70210d3.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L23-W",
+        "id": "2a-k15-W",
         "unit": "第6单元",
-        "title": "第14课：八角楼上（会写字）",
-        "lessonTitle": "第14课：八角楼上",
+        "title": "第15课：八角楼上（会写字）",
+        "lessonTitle": "第15课：八角楼上",
         "category": "会写字",
         "items": [
           {
             "char": "楼",
             "pinyin": "lóu",
-            "phrase": "楼上",
-            "prompt": "楼上的楼",
-            "audio": "assets/audio/c_f05e63e25d.mp3"
+            "phrase": "楼梯",
+            "prompt": "楼梯的楼",
+            "audio": "assets/audio/c_81bf6696b8.mp3"
           },
           {
-            "char": "代",
-            "pinyin": "dài",
-            "phrase": "年代",
-            "prompt": "年代的代",
-            "audio": "assets/audio/c_a1c99150d8.mp3"
+            "char": "年",
+            "pinyin": "nián",
+            "phrase": "年轻",
+            "prompt": "年轻的年",
+            "audio": "assets/audio/c_651c169231.mp3"
           },
           {
-            "char": "穿",
-            "pinyin": "chuān",
-            "phrase": "穿衣",
-            "prompt": "穿衣的穿",
-            "audio": "assets/audio/c_3080ce16e5.mp3"
+            "char": "夜",
+            "pinyin": "yè",
+            "phrase": "深夜",
+            "prompt": "深夜的夜",
+            "audio": "assets/audio/c_94975dccb9.mp3"
           },
           {
-            "char": "视",
-            "pinyin": "shì",
-            "phrase": "注视",
-            "prompt": "注视的视",
-            "audio": "assets/audio/c_1c35a4a4c1.mp3"
+            "char": "披",
+            "pinyin": "pī",
+            "phrase": "披上",
+            "prompt": "披上的披",
+            "audio": "assets/audio/c_0d959836aa.mp3"
+          },
+          {
+            "char": "轻",
+            "pinyin": "qīng",
+            "phrase": "年轻",
+            "prompt": "年轻的轻",
+            "audio": "assets/audio/c_71b08f8a79.mp3"
           },
           {
             "char": "利",
@@ -4124,29 +4112,29 @@
             "phrase": "胜利",
             "prompt": "胜利的利",
             "audio": "assets/audio/c_1bd7703338.mp3"
-          },
-          {
-            "char": "路",
-            "pinyin": "lù",
-            "phrase": "道路",
-            "prompt": "道路的路",
-            "audio": "assets/audio/c_139d809516.mp3"
           }
         ]
       },
       {
-        "id": "2A-L24-W",
+        "id": "2a-k16-W",
         "unit": "第6单元",
-        "title": "第15课：朱德的扁担（会写字）",
-        "lessonTitle": "第15课：朱德的扁担",
+        "title": "第16课：朱德的扁担（会写字）",
+        "lessonTitle": "第16课：朱德的扁担",
         "category": "会写字",
         "items": [
           {
-            "char": "同",
-            "pinyin": "tóng",
-            "phrase": "同志",
-            "prompt": "同志的同",
-            "audio": "assets/audio/c_68d67f5639.mp3"
+            "char": "扁",
+            "pinyin": "biǎn",
+            "phrase": "扁担",
+            "prompt": "扁担的扁",
+            "audio": "assets/audio/c_e255dda882.mp3"
+          },
+          {
+            "char": "担",
+            "pinyin": "dàn",
+            "phrase": "扁担",
+            "prompt": "扁担的担",
+            "audio": "assets/audio/c_0fb531d33a.mp3"
           },
           {
             "char": "志",
@@ -4156,39 +4144,25 @@
             "audio": "assets/audio/c_b5f230e39d.mp3"
           },
           {
+            "char": "伍",
+            "pinyin": "wǔ",
+            "phrase": "队伍",
+            "prompt": "队伍的伍",
+            "audio": "assets/audio/c_3d8a373224.mp3"
+          },
+          {
+            "char": "师",
+            "pinyin": "shī",
+            "phrase": "会师",
+            "prompt": "会师的师",
+            "audio": "assets/audio/c_0227d2db68.mp3"
+          },
+          {
             "char": "军",
             "pinyin": "jūn",
-            "phrase": "红军",
-            "prompt": "红军的军",
-            "audio": "assets/audio/c_755e5fefa8.mp3"
-          },
-          {
-            "char": "敌",
-            "pinyin": "dí",
-            "phrase": "敌人",
-            "prompt": "敌人的敌",
-            "audio": "assets/audio/c_86fb7a3915.mp3"
-          },
-          {
-            "char": "常",
-            "pinyin": "cháng",
-            "phrase": "非常",
-            "prompt": "非常的常",
-            "audio": "assets/audio/c_4af1c4c48c.mp3"
-          },
-          {
-            "char": "非",
-            "pinyin": "fēi",
-            "phrase": "非常",
-            "prompt": "非常的非",
-            "audio": "assets/audio/c_811f5ff14f.mp3"
-          },
-          {
-            "char": "每",
-            "pinyin": "měi",
-            "phrase": "每次",
-            "prompt": "每次的每",
-            "audio": "assets/audio/c_d8588d2e2a.mp3"
+            "phrase": "军衣",
+            "prompt": "军衣的军",
+            "audio": "assets/audio/c_66cb7fe9a3.mp3"
           },
           {
             "char": "战",
@@ -4203,30 +4177,16 @@
             "phrase": "战士",
             "prompt": "战士的士",
             "audio": "assets/audio/c_e8eae0d677.mp3"
-          },
-          {
-            "char": "戴",
-            "pinyin": "dài",
-            "phrase": "戴帽子",
-            "prompt": "戴帽子的戴",
-            "audio": "assets/audio/c_6684749d3b.mp3"
           }
         ]
       },
       {
-        "id": "2A-L25-W",
+        "id": "2a-k17-W",
         "unit": "第6单元",
-        "title": "第16课：难忘的泼水节（会写字）",
-        "lessonTitle": "第16课：难忘的泼水节",
+        "title": "第17课：难忘的泼水节（会写字）",
+        "lessonTitle": "第17课：难忘的泼水节",
         "category": "会写字",
         "items": [
-          {
-            "char": "难",
-            "pinyin": "nán",
-            "phrase": "难忘",
-            "prompt": "难忘的难",
-            "audio": "assets/audio/c_dff692761a.mp3"
-          },
           {
             "char": "忘",
             "pinyin": "wàng",
@@ -4235,39 +4195,46 @@
             "audio": "assets/audio/c_e50eb8de86.mp3"
           },
           {
-            "char": "民",
-            "pinyin": "mín",
-            "phrase": "人民",
-            "prompt": "人民的民",
-            "audio": "assets/audio/c_69011a3cb8.mp3"
+            "char": "泼",
+            "pinyin": "pō",
+            "phrase": "活泼",
+            "prompt": "活泼的泼",
+            "audio": "assets/audio/c_7e6449e61d.mp3"
           },
           {
-            "char": "因",
-            "pinyin": "yīn",
-            "phrase": "因为",
-            "prompt": "因为的因",
-            "audio": "assets/audio/c_250995bebc.mp3"
+            "char": "度",
+            "pinyin": "dù",
+            "phrase": "角度",
+            "prompt": "角度的度",
+            "audio": "assets/audio/c_e8253c5969.mp3"
           },
           {
-            "char": "理",
-            "pinyin": "lǐ",
-            "phrase": "总理",
-            "prompt": "总理的理",
-            "audio": "assets/audio/c_41bca6a09e.mp3"
+            "char": "龙",
+            "pinyin": "lóng",
+            "phrase": "龙船",
+            "prompt": "龙船的龙",
+            "audio": "assets/audio/c_0f6e6fb676.mp3"
           },
           {
-            "char": "串",
-            "pinyin": "chuàn",
-            "phrase": "串门",
-            "prompt": "串门的串",
-            "audio": "assets/audio/c_50f31b1795.mp3"
+            "char": "炮",
+            "pinyin": "pào",
+            "phrase": "花炮",
+            "prompt": "花炮的炮",
+            "audio": "assets/audio/c_b9efee4c46.mp3"
           },
           {
-            "char": "裤",
-            "pinyin": "kù",
-            "phrase": "长裤",
-            "prompt": "长裤的裤",
-            "audio": "assets/audio/c_bf3b1e5c77.mp3"
+            "char": "穿",
+            "pinyin": "chuān",
+            "phrase": "穿戴",
+            "prompt": "穿戴的穿",
+            "audio": "assets/audio/c_083b61f217.mp3"
+          },
+          {
+            "char": "始",
+            "pinyin": "shǐ",
+            "phrase": "开始",
+            "prompt": "开始的始",
+            "audio": "assets/audio/c_bd6ce01452.mp3"
           },
           {
             "char": "令",
@@ -4279,18 +4246,32 @@
         ]
       },
       {
-        "id": "2A-L26-W",
+        "id": "2a-k18-W",
         "unit": "第6单元",
-        "title": "第17课：刘胡兰（会写字）",
-        "lessonTitle": "第17课：刘胡兰",
+        "title": "第18课：刘胡兰（会写字）",
+        "lessonTitle": "第18课：刘胡兰",
         "category": "会写字",
         "items": [
           {
+            "char": "刘",
+            "pinyin": "liú",
+            "phrase": "刘备",
+            "prompt": "刘备的刘",
+            "audio": "assets/audio/c_4881dcdc34.mp3"
+          },
+          {
+            "char": "民",
+            "pinyin": "mín",
+            "phrase": "民兵",
+            "prompt": "民兵的民",
+            "audio": "assets/audio/c_4e8109be03.mp3"
+          },
+          {
             "char": "反",
             "pinyin": "fǎn",
-            "phrase": "反对",
-            "prompt": "反对的反",
-            "audio": "assets/audio/c_525b489407.mp3"
+            "phrase": "反面",
+            "prompt": "反面的反",
+            "audio": "assets/audio/c_c93d21d941.mp3"
           },
           {
             "char": "村",
@@ -4300,158 +4281,114 @@
             "audio": "assets/audio/c_26a17e4fb8.mp3"
           },
           {
-            "char": "由",
-            "pinyin": "yóu",
-            "phrase": "由于",
-            "prompt": "由于的由",
-            "audio": "assets/audio/c_9f514e3e6a.mp3"
-          },
-          {
-            "char": "于",
-            "pinyin": "yú",
-            "phrase": "由于",
-            "prompt": "由于的于",
-            "audio": "assets/audio/c_e59e1db8d4.mp3"
-          },
-          {
-            "char": "员",
-            "pinyin": "yuán",
-            "phrase": "共产党员",
-            "prompt": "共产党员的员",
-            "audio": "assets/audio/c_c579f59b54.mp3"
-          },
-          {
             "char": "被",
             "pinyin": "bèi",
-            "phrase": "被捕",
-            "prompt": "被捕的被",
-            "audio": "assets/audio/c_9b4287fca6.mp3"
+            "phrase": "被子",
+            "prompt": "被子的被",
+            "audio": "assets/audio/c_05cac8f7dd.mp3"
           },
           {
-            "char": "声",
-            "pinyin": "shēng",
-            "phrase": "声音",
-            "prompt": "声音的声",
-            "audio": "assets/audio/c_609a1fb885.mp3"
+            "char": "关",
+            "pinyin": "guān",
+            "phrase": "有关",
+            "prompt": "有关的关",
+            "audio": "assets/audio/c_0800eab1fb.mp3"
           },
           {
-            "char": "岁",
-            "pinyin": "suì",
-            "phrase": "岁数",
-            "prompt": "岁数的岁",
-            "audio": "assets/audio/c_c539842e5d.mp3"
+            "char": "道",
+            "pinyin": "dào",
+            "phrase": "知道",
+            "prompt": "知道的道",
+            "audio": "assets/audio/c_7ebe808827.mp3"
           },
           {
-            "char": "消",
-            "pinyin": "xiāo",
-            "phrase": "消息",
-            "prompt": "消息的消",
-            "audio": "assets/audio/c_13734ffbde.mp3"
-          },
-          {
-            "char": "息",
-            "pinyin": "xī",
-            "phrase": "消息",
-            "prompt": "消息的息",
-            "audio": "assets/audio/c_dab27d00d7.mp3"
+            "char": "兵",
+            "pinyin": "bīng",
+            "phrase": "民兵",
+            "prompt": "民兵的兵",
+            "audio": "assets/audio/c_bfa2e280a2.mp3"
           }
         ]
       },
       {
-        "id": "2A-L27-W",
-        "unit": "第6单元",
-        "title": "语文园地6（会写字）",
-        "lessonTitle": "语文园地6",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "抄",
-            "pinyin": "chāo",
-            "phrase": "抄写",
-            "prompt": "抄写的抄",
-            "audio": "assets/audio/c_155416869d.mp3"
-          },
-          {
-            "char": "炒",
-            "pinyin": "chǎo",
-            "phrase": "炒菜",
-            "prompt": "炒菜的炒",
-            "audio": "assets/audio/c_2738ade001.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L28-W",
+        "id": "2a-k19-W",
         "unit": "第7单元",
-        "title": "第18课：古诗二首（会写字）",
-        "lessonTitle": "第18课：古诗二首",
+        "title": "第19课：古诗二首（会写字）",
+        "lessonTitle": "第19课：古诗二首",
         "category": "会写字",
         "items": [
           {
-            "char": "绝",
-            "pinyin": "jué",
-            "phrase": "绝句",
-            "prompt": "绝句的绝",
-            "audio": "assets/audio/c_3b5ca0c8b4.mp3"
+            "char": "危",
+            "pinyin": "wēi",
+            "phrase": "危险",
+            "prompt": "危险的危",
+            "audio": "assets/audio/c_9dee4ddb97.mp3"
           },
           {
-            "char": "灭",
-            "pinyin": "miè",
-            "phrase": "灭火",
-            "prompt": "灭火的灭",
-            "audio": "assets/audio/c_f789419b29.mp3"
+            "char": "敢",
+            "pinyin": "gǎn",
+            "phrase": "勇敢",
+            "prompt": "勇敢的敢",
+            "audio": "assets/audio/c_d755fcd075.mp3"
           },
           {
-            "char": "舟",
-            "pinyin": "zhōu",
-            "phrase": "孤舟",
-            "prompt": "孤舟的舟",
-            "audio": "assets/audio/c_30b0d26b4a.mp3"
-          },
-          {
-            "char": "独",
-            "pinyin": "dú",
-            "phrase": "独自",
-            "prompt": "独自的独",
-            "audio": "assets/audio/c_70789c7f0b.mp3"
+            "char": "惊",
+            "pinyin": "jīng",
+            "phrase": "惊奇",
+            "prompt": "惊奇的惊",
+            "audio": "assets/audio/c_0c6e055927.mp3"
           },
           {
             "char": "阴",
             "pinyin": "yīn",
-            "phrase": "阴天",
-            "prompt": "阴天的阴",
-            "audio": "assets/audio/c_49e9231302.mp3"
+            "phrase": "阴暗",
+            "prompt": "阴暗的阴",
+            "audio": "assets/audio/c_ff8d1d6e0d.mp3"
           },
           {
             "char": "似",
             "pinyin": "sì",
-            "phrase": "相似",
-            "prompt": "相似的似",
-            "audio": "assets/audio/c_eb76f9f1af.mp3"
+            "phrase": "似乎",
+            "prompt": "似乎的似",
+            "audio": "assets/audio/c_bc4b752485.mp3"
           },
           {
             "char": "野",
             "pinyin": "yě",
-            "phrase": "田野",
-            "prompt": "田野的野",
-            "audio": "assets/audio/c_3b995479c0.mp3"
+            "phrase": "野猪",
+            "prompt": "野猪的野",
+            "audio": "assets/audio/c_1f82363bc2.mp3"
           },
           {
-            "char": "低",
-            "pinyin": "dī",
-            "phrase": "低头",
-            "prompt": "低头的低",
-            "audio": "assets/audio/c_c1ef5c70e8.mp3"
+            "char": "苍",
+            "pinyin": "cāng",
+            "phrase": "苍耳",
+            "prompt": "苍耳的苍",
+            "audio": "assets/audio/c_d393afd04e.mp3"
+          },
+          {
+            "char": "茫",
+            "pinyin": "máng",
+            "phrase": "茫茫",
+            "prompt": "茫茫的茫",
+            "audio": "assets/audio/c_16ae2e4c40.mp3"
           }
         ]
       },
       {
-        "id": "2A-L29-W",
+        "id": "2a-k20-W",
         "unit": "第7单元",
-        "title": "第19课：雾在哪里（会写字）",
-        "lessonTitle": "第19课：雾在哪里",
+        "title": "第20课：雾在哪里（会写字）",
+        "lessonTitle": "第20课：雾在哪里",
         "category": "会写字",
         "items": [
+          {
+            "char": "于",
+            "pinyin": "yú",
+            "phrase": "于是",
+            "prompt": "于是的于",
+            "audio": "assets/audio/c_5fdf921adb.mp3"
+          },
           {
             "char": "论",
             "pinyin": "lùn",
@@ -4460,18 +4397,18 @@
             "audio": "assets/audio/c_3b4f4bb127.mp3"
           },
           {
-            "char": "船",
-            "pinyin": "chuán",
-            "phrase": "船只",
-            "prompt": "船只的船",
-            "audio": "assets/audio/c_cd62d6225f.mp3"
+            "char": "岸",
+            "pinyin": "àn",
+            "phrase": "岸边",
+            "prompt": "岸边的岸",
+            "audio": "assets/audio/c_ecc6c75929.mp3"
           },
           {
-            "char": "猫",
-            "pinyin": "māo",
-            "phrase": "熊猫",
-            "prompt": "熊猫的猫",
-            "audio": "assets/audio/c_aa7e212cec.mp3"
+            "char": "屋",
+            "pinyin": "wū",
+            "phrase": "房屋",
+            "prompt": "房屋的屋",
+            "audio": "assets/audio/c_ea43244793.mp3"
           },
           {
             "char": "切",
@@ -4481,11 +4418,11 @@
             "audio": "assets/audio/c_150b151a30.mp3"
           },
           {
-            "char": "该",
-            "pinyin": "gāi",
-            "phrase": "应该",
-            "prompt": "应该的该",
-            "audio": "assets/audio/c_87edfb0267.mp3"
+            "char": "久",
+            "pinyin": "jiǔ",
+            "phrase": "不久",
+            "prompt": "不久的久",
+            "audio": "assets/audio/c_c237979df5.mp3"
           },
           {
             "char": "散",
@@ -4500,78 +4437,64 @@
             "phrase": "散步",
             "prompt": "散步的步",
             "audio": "assets/audio/c_202ee86090.mp3"
-          },
-          {
-            "char": "失",
-            "pinyin": "shī",
-            "phrase": "消失",
-            "prompt": "消失的失",
-            "audio": "assets/audio/c_a439949f13.mp3"
           }
         ]
       },
       {
-        "id": "2A-L30-W",
+        "id": "2a-k21-W",
         "unit": "第7单元",
-        "title": "第20课：雪孩子（会写字）",
-        "lessonTitle": "第20课：雪孩子",
+        "title": "第21课：雪孩子（会写字）",
+        "lessonTitle": "第21课：雪孩子",
         "category": "会写字",
         "items": [
           {
-            "char": "要",
-            "pinyin": "yào",
-            "phrase": "要紧",
-            "prompt": "要紧的要",
-            "audio": "assets/audio/c_1b60308e55.mp3"
-          },
-          {
-            "char": "伙",
-            "pinyin": "huǒ",
-            "phrase": "伙伴",
-            "prompt": "伙伴的伙",
-            "audio": "assets/audio/c_a4f0180bc0.mp3"
-          },
-          {
-            "char": "伴",
-            "pinyin": "bàn",
-            "phrase": "伙伴",
-            "prompt": "伙伴的伴",
-            "audio": "assets/audio/c_51c94c3f0b.mp3"
-          },
-          {
-            "char": "歌",
-            "pinyin": "gē",
+            "char": "唱",
+            "pinyin": "chàng",
             "phrase": "唱歌",
-            "prompt": "唱歌的歌",
-            "audio": "assets/audio/c_0f49d70109.mp3"
+            "prompt": "唱歌的唱",
+            "audio": "assets/audio/c_cac6ee9f9a.mp3"
           },
           {
-            "char": "得",
-            "pinyin": "de",
-            "phrase": "觉得",
-            "prompt": "觉得的得",
-            "audio": "assets/audio/c_d8748d87d5.mp3"
+            "char": "赶",
+            "pinyin": "gǎn",
+            "phrase": "赶快",
+            "prompt": "赶快的赶",
+            "audio": "assets/audio/c_a5fc75c907.mp3"
           },
           {
-            "char": "闭",
-            "pinyin": "bì",
-            "phrase": "闭上",
-            "prompt": "闭上的闭",
-            "audio": "assets/audio/c_0abc4cd716.mp3"
+            "char": "旺",
+            "pinyin": "wàng",
+            "phrase": "兴旺",
+            "prompt": "兴旺的旺",
+            "audio": "assets/audio/c_ce2c22b400.mp3"
           },
           {
-            "char": "忙",
-            "pinyin": "máng",
-            "phrase": "连忙",
-            "prompt": "连忙的忙",
-            "audio": "assets/audio/c_83cb5b6d2b.mp3"
+            "char": "旁",
+            "pinyin": "páng",
+            "phrase": "旁边",
+            "prompt": "旁边的旁",
+            "audio": "assets/audio/c_fd6e43bdf9.mp3"
+          },
+          {
+            "char": "浑",
+            "pinyin": "hún",
+            "phrase": "浑身",
+            "prompt": "浑身的浑",
+            "audio": "assets/audio/c_9d5e0a7ca4.mp3"
+          },
+          {
+            "char": "候",
+            "pinyin": "hòu",
+            "phrase": "时候",
+            "prompt": "时候的候",
+            "audio": "assets/audio/c_b6ec267e7d.mp3"
           },
           {
             "char": "谁",
             "pinyin": "shuí",
-            "phrase": "谁知",
-            "prompt": "谁知的谁",
-            "audio": "assets/audio/c_9f22420257.mp3"
+            "phrase": "谁家",
+            "prompt": "谁家的谁",
+            "audio": "assets/audio/c_54a772cd9e.mp3"
           },
           {
             "char": "汽",
@@ -4583,127 +4506,104 @@
         ]
       },
       {
-        "id": "2A-L31-W",
-        "unit": "第7单元",
-        "title": "语文园地7（会写字）",
-        "lessonTitle": "语文园地7",
+        "id": "2a-k22-W",
+        "unit": "第8单元",
+        "title": "第22课：狐假虎威（会写字）",
+        "lessonTitle": "第22课：狐假虎威",
         "category": "会写字",
         "items": [
           {
-            "char": "饥",
-            "pinyin": "jī",
-            "phrase": "饥饿",
-            "prompt": "饥饿的饥",
-            "audio": "assets/audio/c_822b8dd6f4.mp3"
+            "char": "食",
+            "pinyin": "shí",
+            "phrase": "食物",
+            "prompt": "食物的食",
+            "audio": "assets/audio/c_3c15473df1.mp3"
           },
           {
-            "char": "饿",
-            "pinyin": "è",
-            "phrase": "饥饿",
-            "prompt": "饥饿的饿",
-            "audio": "assets/audio/c_ab74aa2690.mp3"
+            "char": "物",
+            "pinyin": "wù",
+            "phrase": "食物",
+            "prompt": "食物的物",
+            "audio": "assets/audio/c_761570fcc9.mp3"
           },
           {
-            "char": "宁",
-            "pinyin": "níng",
-            "phrase": "安宁",
-            "prompt": "安宁的宁",
-            "audio": "assets/audio/c_7a587d05e6.mp3"
+            "char": "爷",
+            "pinyin": "yé",
+            "phrase": "爷爷",
+            "prompt": "爷爷的爷",
+            "audio": "assets/audio/c_a911536c77.mp3"
           },
           {
-            "char": "库",
-            "pinyin": "kù",
-            "phrase": "车库",
-            "prompt": "车库的库",
-            "audio": "assets/audio/c_e11cdc3106.mp3"
+            "char": "就",
+            "pinyin": "jiù",
+            "phrase": "就是",
+            "prompt": "就是的就",
+            "audio": "assets/audio/c_1703a7c60e.mp3"
+          },
+          {
+            "char": "爪",
+            "pinyin": "zhuǎ",
+            "phrase": "爪子",
+            "prompt": "爪子的爪",
+            "audio": "assets/audio/c_d5d75886e6.mp3"
+          },
+          {
+            "char": "神",
+            "pinyin": "shén",
+            "phrase": "神州",
+            "prompt": "神州的神",
+            "audio": "assets/audio/c_33d83b3969.mp3"
+          },
+          {
+            "char": "活",
+            "pinyin": "huó",
+            "phrase": "快活",
+            "prompt": "快活的活",
+            "audio": "assets/audio/c_e283574ac0.mp3"
+          },
+          {
+            "char": "猪",
+            "pinyin": "zhū",
+            "phrase": "野猪",
+            "prompt": "野猪的猪",
+            "audio": "assets/audio/c_844d79d6d5.mp3"
           }
         ]
       },
       {
-        "id": "2A-L32-W",
+        "id": "2a-k23-W",
         "unit": "第8单元",
-        "title": "第21课：称赞（会写字）",
-        "lessonTitle": "第21课：称赞",
+        "title": "第23课：纸船和风筝（会写字）",
+        "lessonTitle": "第23课：纸船和风筝",
         "category": "会写字",
         "items": [
           {
-            "char": "拿",
-            "pinyin": "ná",
-            "phrase": "拿起",
-            "prompt": "拿起的拿",
-            "audio": "assets/audio/c_bdef6936d1.mp3"
+            "char": "折",
+            "pinyin": "zhé",
+            "phrase": "折纸",
+            "prompt": "折纸的折",
+            "audio": "assets/audio/c_99f6089d1d.mp3"
           },
           {
-            "char": "仔",
-            "pinyin": "zǐ",
-            "phrase": "仔细",
-            "prompt": "仔细的仔",
-            "audio": "assets/audio/c_777784a4d3.mp3"
+            "char": "张",
+            "pinyin": "zhāng",
+            "phrase": "一张",
+            "prompt": "一张的张",
+            "audio": "assets/audio/c_f0843c43bf.mp3"
           },
           {
-            "char": "极",
-            "pinyin": "jí",
-            "phrase": "极好",
-            "prompt": "极好的极",
-            "audio": "assets/audio/c_fd34f28906.mp3"
+            "char": "祝",
+            "pinyin": "zhù",
+            "phrase": "祝福",
+            "prompt": "祝福的祝",
+            "audio": "assets/audio/c_623b6993da.mp3"
           },
           {
-            "char": "送",
-            "pinyin": "sòng",
-            "phrase": "送给",
-            "prompt": "送给的送",
-            "audio": "assets/audio/c_801a0e843b.mp3"
-          },
-          {
-            "char": "椅",
-            "pinyin": "yǐ",
-            "phrase": "椅子",
-            "prompt": "椅子的椅",
-            "audio": "assets/audio/c_719f0cb6e5.mp3"
-          },
-          {
-            "char": "怎",
-            "pinyin": "zěn",
-            "phrase": "怎么",
-            "prompt": "怎么的怎",
-            "audio": "assets/audio/c_f846627ad0.mp3"
-          },
-          {
-            "char": "拉",
-            "pinyin": "lā",
-            "phrase": "拉手",
-            "prompt": "拉手的拉",
-            "audio": "assets/audio/c_af18f3de73.mp3"
-          },
-          {
-            "char": "收",
-            "pinyin": "shōu",
-            "phrase": "收获",
-            "prompt": "收获的收",
-            "audio": "assets/audio/c_b89cacd52e.mp3"
-          },
-          {
-            "char": "接",
-            "pinyin": "jiē",
-            "phrase": "接住",
-            "prompt": "接住的接",
-            "audio": "assets/audio/c_de4cbdfcf0.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L33-W",
-        "unit": "第8单元",
-        "title": "第22课：纸船和风筝（会写字）",
-        "lessonTitle": "第22课：纸船和风筝",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "纸",
-            "pinyin": "zhǐ",
-            "phrase": "纸船",
-            "prompt": "纸船的纸",
-            "audio": "assets/audio/c_377e8a178f.mp3"
+            "char": "扎",
+            "pinyin": "zā",
+            "phrase": "扎风筝",
+            "prompt": "扎风筝的扎",
+            "audio": "assets/audio/c_b20b8478ca.mp3"
           },
           {
             "char": "抓",
@@ -4713,18 +4613,11 @@
             "audio": "assets/audio/c_3e427987c4.mp3"
           },
           {
-            "char": "线",
-            "pinyin": "xiàn",
-            "phrase": "长线",
-            "prompt": "长线的线",
-            "audio": "assets/audio/c_bf78b3a9c2.mp3"
-          },
-          {
             "char": "吵",
             "pinyin": "chǎo",
-            "phrase": "争吵",
-            "prompt": "争吵的吵",
-            "audio": "assets/audio/c_db76551c13.mp3"
+            "phrase": "吵架",
+            "prompt": "吵架的吵",
+            "audio": "assets/audio/c_4712678189.mp3"
           },
           {
             "char": "但",
@@ -4732,20 +4625,6 @@
             "phrase": "但是",
             "prompt": "但是的但",
             "audio": "assets/audio/c_089b4935b5.mp3"
-          },
-          {
-            "char": "受",
-            "pinyin": "shòu",
-            "phrase": "接受",
-            "prompt": "接受的受",
-            "audio": "assets/audio/c_6715338b5d.mp3"
-          },
-          {
-            "char": "句",
-            "pinyin": "jù",
-            "phrase": "句子",
-            "prompt": "句子的句",
-            "audio": "assets/audio/c_b2d927f632.mp3"
           },
           {
             "char": "哭",
@@ -4757,76 +4636,74 @@
         ]
       },
       {
-        "id": "2A-L34-W",
+        "id": "2a-k24-W",
         "unit": "第8单元",
-        "title": "第23课：快乐的小河（会写字）",
-        "lessonTitle": "第23课：快乐的小河",
+        "title": "第24课：风娃娃（会写字）",
+        "lessonTitle": "第24课：风娃娃",
         "category": "会写字",
         "items": [
           {
-            "char": "游",
-            "pinyin": "yóu",
-            "phrase": "游戏",
-            "prompt": "游戏的游",
-            "audio": "assets/audio/c_73b7fc0a0b.mp3"
+            "char": "车",
+            "pinyin": "chē",
+            "phrase": "风车",
+            "prompt": "风车的车",
+            "audio": "assets/audio/c_c4389be5ee.mp3"
           },
           {
-            "char": "戏",
-            "pinyin": "xì",
-            "phrase": "游戏",
-            "prompt": "游戏的戏",
-            "audio": "assets/audio/c_ba64d464eb.mp3"
+            "char": "得",
+            "pinyin": "de",
+            "phrase": "觉得",
+            "prompt": "觉得的得",
+            "audio": "assets/audio/c_d8748d87d5.mp3"
           },
           {
-            "char": "爱",
-            "pinyin": "ài",
-            "phrase": "可爱",
-            "prompt": "可爱的爱",
-            "audio": "assets/audio/c_3bb88c1879.mp3"
+            "char": "秧",
+            "pinyin": "yāng",
+            "phrase": "秧苗",
+            "prompt": "秧苗的秧",
+            "audio": "assets/audio/c_7a55588d76.mp3"
           },
           {
-            "char": "呢",
-            "pinyin": "ne",
-            "phrase": "着呢",
-            "prompt": "着呢的呢",
-            "audio": "assets/audio/c_6605621b74.mp3"
+            "char": "苗",
+            "pinyin": "miáo",
+            "phrase": "秧苗",
+            "prompt": "秧苗的苗",
+            "audio": "assets/audio/c_717ae7d8ba.mp3"
           },
           {
-            "char": "跳",
-            "pinyin": "tiào",
-            "phrase": "跳水",
-            "prompt": "跳水的跳",
-            "audio": "assets/audio/c_151f298b18.mp3"
+            "char": "汗",
+            "pinyin": "hàn",
+            "phrase": "汗珠",
+            "prompt": "汗珠的汗",
+            "audio": "assets/audio/c_96b3fbdb6b.mp3"
           },
           {
-            "char": "咱",
-            "pinyin": "zán",
-            "phrase": "咱们",
-            "prompt": "咱们的咱",
-            "audio": "assets/audio/c_3c9b5032fc.mp3"
-          }
-        ]
-      },
-      {
-        "id": "2A-L35-W",
-        "unit": "第8单元",
-        "title": "语文园地8（会写字）",
-        "lessonTitle": "语文园地8",
-        "category": "会写字",
-        "items": [
-          {
-            "char": "狼",
-            "pinyin": "láng",
-            "phrase": "大灰狼",
-            "prompt": "大灰狼的狼",
-            "audio": "assets/audio/c_e495e899c3.mp3"
+            "char": "急",
+            "pinyin": "jí",
+            "phrase": "急忙",
+            "prompt": "急忙的急",
+            "audio": "assets/audio/c_7c40fb4e4c.mp3"
           },
           {
-            "char": "蛇",
-            "pinyin": "shé",
-            "phrase": "青蛇",
-            "prompt": "青蛇的蛇",
-            "audio": "assets/audio/c_7a76e9f999.mp3"
+            "char": "场",
+            "pinyin": "chǎng",
+            "phrase": "广场",
+            "prompt": "广场的场",
+            "audio": "assets/audio/c_1be9b6e9f1.mp3"
+          },
+          {
+            "char": "伤",
+            "pinyin": "shāng",
+            "phrase": "伤心",
+            "prompt": "伤心的伤",
+            "audio": "assets/audio/c_94b0bf6b55.mp3"
+          },
+          {
+            "char": "路",
+            "pinyin": "lù",
+            "phrase": "路边",
+            "prompt": "路边的路",
+            "audio": "assets/audio/c_7675954367.mp3"
           }
         ]
       }

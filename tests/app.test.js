@@ -382,11 +382,31 @@ test('Dictation privacy & preview guards are wired in app.js and index.html', ()
   assert.match(appSrc, /mistakeExpanded = false/);
   assert.match(appSrc, /tags\.innerHTML = ''/);
   assert.match(html, /id="dic-mistake-collapsed"/);
-  // License & source disclosures visible in UI
-  assert.match(html, /CC BY-NC-SA 4\.0/);
-  assert.match(html, /primary-chinese-kb/);
+  // License & source disclosures visible in UI (plain text, zero outbound http links)
+  assert.ok(!/<a\s[^>]*href=["']https?:/i.test(html), 'index.html must not contain external outbound links for mini-tool readiness');
   assert.match(html, /MIT License/);
+  assert.match(html, /panda-strokes/);
   assert.match(html, /ParentStationKai/);
+  assert.ok(!/CC BY-NC-SA/i.test(html), 'index.html must not mention CC BY-NC-SA');
+  assert.ok(!/miloding|primary-chinese-kb/i.test(html), 'index.html must not reference removed NC dataset');
+});
+
+test('Compliance: zero CC BY-NC-SA / miloding references remain in runtime files or LICENSE', () => {
+  const checkFiles = [
+    path.join(ROOT, 'index.html'),
+    path.join(ROOT, 'LICENSE'),
+    path.join(ROOT, 'THIRD_PARTY_NOTICES.md'),
+    path.join(ROOT, 'assets/audio/LICENSE.txt'),
+    path.join(ROOT, 'src/data/textbook-data.js'),
+    path.join(ROOT, 'src/app.js'),
+    path.join(ROOT, 'data/curriculum_g1s_g1x_g2s.csv'),
+  ];
+  for (const fp of checkFiles) {
+    const text = fs.readFileSync(fp, 'utf8');
+    assert.ok(!/miloding|primary-chinese-kb/i.test(text), `Found NC dataset ref in ${fp}`);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/LICENSE-DATA.txt')), 'Old CC BY-NC-SA license file must be removed');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/NOTICE-miloding.md')), 'Old miloding notice file must be removed');
 });
 
 test('PdfExporter: aligned subset font embeds cleanly and rejects unsupported rare chars', async () => {
