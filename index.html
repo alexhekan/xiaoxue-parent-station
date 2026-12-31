@@ -108,6 +108,16 @@
         <div id="zt-coverage-bar" class="coverage-bar"></div>
       </div>
 
+      <!-- 听写未结束时的防泄题遮挡层 -->
+      <div id="zt-dic-shield" class="card hidden no-print" style="text-align:center;padding:36px 20px;border-color:#fde68a;background:#fffbeb;">
+        <strong style="font-size:16px;color:#92400e;">听写尚未结束，已临时遮挡字帖内容以防泄题</strong>
+        <p class="text-xs" style="color:#78350f;margin:8px 0 16px;">为避免孩子在字帖页看到答案，听写进行中或暂停时会暂时隐藏字帖预览。</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" class="btn btn-emerald" onclick="switchTab('dictation')">返回继续听写</button>
+          <button type="button" class="btn btn-dark" onclick="finishDictationAndShowZitie()">结束听写并查看字帖</button>
+        </div>
+      </div>
+
       <!-- A4 纸张分页预览容器 -->
       <div id="zt-pages-container" class="a4-pages-wrap"></div>
     </section>
@@ -280,7 +290,7 @@
         </div>
 
         <div class="dic-controls">
-          <button type="button" class="btn btn-secondary" onclick="dicPreviewAudio()">
+          <button type="button" id="dic-preview-btn" class="btn btn-secondary" onclick="dicPreviewAudio()">
             <i data-icon="volume-2" class="icon-sm"></i>
             <span>试听发音</span>
           </button>
@@ -313,11 +323,20 @@
           <div id="dic-answer-list" class="dic-answer-list"></div>
         </div>
 
-        <!-- 错词本（听写进行中/暂停时自动隐藏，防止泄露答案） -->
+        <!-- 错词本（idle 默认收起；听写进行中/暂停时彻底清空并隐藏，防止泄题） -->
+        <div id="dic-mistake-collapsed" class="hidden" style="background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:10px 14px;">
+          <div class="flex-between">
+            <span class="text-xs" style="color:#9f1239;font-weight:600;">本机已存错词（已收起，请勿让孩子看屏幕）</span>
+            <button type="button" id="dic-mistake-expand-btn" class="btn btn-rose-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMistakeExpand(true)">
+              展开本机错词本
+            </button>
+          </div>
+        </div>
         <div id="dic-mistake-box" class="dic-mistake-box hidden">
           <div class="flex-between">
             <strong class="text-xs" style="color:#9f1239;">本机错词本（<span id="dic-mistake-count">0</span>）</strong>
             <div class="btn-row">
+              <button type="button" class="btn btn-secondary" id="dic-mistake-collapse-btn" style="padding:5px 10px;font-size:12px;" onclick="toggleMistakeExpand(false)">收起</button>
               <button type="button" class="btn btn-primary" style="padding:5px 10px;font-size:12px;" onclick="exportMistakeToZitie()">
                 一键生成错字专属字帖 →
               </button>
@@ -327,11 +346,12 @@
               </button>
             </div>
           </div>
+          <div class="text-xs" style="color:#b45309;margin-top:6px;">提示：查看错词本时请勿让孩子看屏幕，避免泄露即将听写的答案。</div>
           <div id="dic-mistake-storage-note" class="text-xs text-muted mt-3 hidden">当前浏览器禁用本地存储，错词仅在本次页面有效。</div>
           <div id="dic-mistake-tags" class="dic-mistake-tags"></div>
         </div>
         <div id="dic-mistake-hidden-note" class="notice notice-warn hidden">
-          听写进行中，已临时隐藏本机错词本，避免泄露当前答案；结束听写后自动恢复显示。
+          听写进行中，已临时隐藏并清空错词本显示，避免泄露当前答案；结束听写后自动恢复。
         </div>
       </div>
     </section>
@@ -432,6 +452,15 @@
 
   </main>
 
+  <footer class="app-footer no-print">
+    <div>
+      <b>许可与来源说明：</b>本工具代码采用 <b>MIT License</b>；当前内置教材字库及组词音频整理自「吉娜教育 / Milo Ding：小学语文识字与写字知识库」（<a href="https://github.com/miloding/primary-chinese-kb" target="_blank" rel="noopener">primary-chinese-kb</a>，<code>V1.4_20261204</code>），适用 <b>CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享）</b>。
+    </div>
+    <div>
+      楷体字体：<code>ParentStationKai</code>（基于 LXGW WenKai GB Lite / Klee 子集化并重命名，<b>SIL OFL 1.1</b>）· 图标：Lucide Icons（<b>ISC</b>）· PDF 引擎：<code>pdf-lib</code> + <code>fontkit</code>（<b>MIT</b>）· 音频：<code>sherpa-onnx</code>（<b>Apache 2.0</b>）+ <code>vits-melo-tts-zh_en</code>（<b>MIT</b>）。详见 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。
+    </div>
+  </footer>
+
   <!-- 帮助说明弹窗 -->
   <div id="helpModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
     <div class="modal-panel">
@@ -445,10 +474,11 @@
         </button>
       </div>
       <div class="stack-sm text-xs" style="color:#334155;line-height:1.65;">
-        <p style="margin:0;"><b>1. 如何本地运行：</b>由于浏览器安全策略禁止在 <code>file://</code>（直接双击 index.html）下读取本地字体文件用于生成 PDF，请使用本地静态服务启动：<br><code>npm start</code> 或 <code>python -m http.server 3000</code>，然后访问 <code>http://localhost:3000</code>。</p>
-        <p style="margin:0;"><b>2. 零外部依赖与隐私：</b>页面样式、图标、楷体字体（霞鹜文楷 GB Lite，SIL OFL 1.1）、PDF 引擎及内置听写音频全部本地托管。不收集儿童或家长的任何个人信息，错词本仅保存在当前浏览器 <code>localStorage</code>。</p>
-        <p style="margin:0;"><b>3. 手机与微信打印/下载 PDF：</b>微信内置浏览器可能限制直接下载 PDF。若导出失败，请点击右上角「...」→「在浏览器打开」后重新导出，或使用系统浏览器「打印 → 另存为 PDF」。</p>
-        <p style="margin:0;"><b>4. 字库覆盖说明：</b>目前已完成核对的册次会在下拉菜单明确标注，其余册次标注「筹备中」。详见仓库 <code>docs/DATA_SOURCES.md</code>。</p>
+        <p style="margin:0;"><b>1. 如何本地运行：</b>由于浏览器安全策略禁止在 <code>file://</code>（直接双击 index.html）下读取本地字体文件用于生成 PDF，请使用本地静态服务启动。<b>离线环境推荐</b>：<code>python -m http.server 3000</code>；如已缓存依赖或有网络也可使用 <code>npm start</code>（依赖 <code>npx serve</code>）。启动后访问 <code>http://localhost:3000</code>。</p>
+        <p style="margin:0;"><b>2. 代码与数据许可证：</b>代码采用 <b>MIT License</b>；当前内置教材字库与听写组词源自「吉娜教育 / Milo Ding：小学语文识字与写字知识库」（<code>primary-chinese-kb</code>，<code>V1.4_20261204</code>），遵循 <b>CC BY-NC-SA 4.0</b>（仅限非商业公益使用，商业变现前须按 <code>docs/DATA_REBUILD_PLAN.md</code> 独立重建字库与音频）。</p>
+        <p style="margin:0;"><b>3. 零外部依赖与隐私：</b>样式、图标（Lucide，ISC）、子集楷体字体（<code>ParentStationKai</code>，SIL OFL 1.1）、PDF 引擎及内置听写音频全部本地托管，不收集儿童或家长的任何个人信息。</p>
+        <p style="margin:0;"><b>4. 手机与微信打印/下载 PDF：</b>微信内置浏览器可能限制直接下载 PDF。若导出失败，请点击右上角「...」→「在浏览器打开」后重新导出，或使用系统浏览器「打印 → 另存为 PDF」。</p>
+        <p style="margin:0;"><b>5. 字库覆盖说明：</b>目前已完成核对 3 / 12 册（一上、一下、二上），其余册次标注「筹备中」。</p>
       </div>
       <div class="mt-4" style="text-align:right;">
         <button type="button" class="btn btn-primary" onclick="toggleModal('helpModal')">我知道了</button>
@@ -460,6 +490,7 @@
   <script src="assets/vendor/pdf-lib.min.js"></script>
   <script src="assets/vendor/fontkit.umd.min.js"></script>
   <script src="assets/js/icons.js"></script>
+  <script src="src/data/font-charset.js"></script>
   <script src="src/data/textbook-data.js"></script>
   <script src="src/math-engine.js"></script>
   <script src="src/zitie-engine.js"></script>

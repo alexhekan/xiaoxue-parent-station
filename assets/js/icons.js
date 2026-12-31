@@ -1,6 +1,9 @@
 /**
- * Local inline SVG icons (Lucide-compatible icon paths, MIT License)
- * Replaces unpkg.com/lucide@latest so the app works completely offline and in mainland China.
+ * Local inline SVG icons (Lucide Icons)
+ * License: ISC License — Copyright (c) 2026 Lucide Icons and Contributors
+ * Portions derived from Feather Icons (MIT License — Copyright (c) 2013-2023 Cole Bemis).
+ * Full license notice: see THIRD_PARTY_NOTICES.md.
+ * Replaces unpkg.com/lucide@latest so the app works completely offline.
  */
 (function (root) {
   var ICON_PATHS = {

@@ -900,8 +900,8 @@
           {
             "char": "只",
             "pinyin": "zhī",
-            "phrase": "只身",
-            "prompt": "只身的只",
+            "phrase": "一只鸟",
+            "prompt": "一只鸟的只",
             "audio": "assets/audio/c_e9d333f2d2.mp3"
           },
           {

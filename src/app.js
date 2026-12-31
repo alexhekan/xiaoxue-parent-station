@@ -9,6 +9,9 @@
   var currentAudioEl = null;
   var mistakeStore = DictationEngine.createMistakeStore();
   var dictation = null;
+  var mistakeExpanded = false;
+  var previewToken = 0;
+  var activeTabId = 'zitie';
 
   function $(id) {
     return document.getElementById(id);
@@ -37,6 +40,17 @@
   // 1. Tab 切换
   // ----------------------------------------------------
   function switchTab(tabId) {
+    // 离开听写页时，若正在播放则自动暂停并取消当前音频/试听
+    if (activeTabId === 'dictation' && tabId !== 'dictation' && dictation) {
+      var curSnap = dictation.getSnapshot();
+      if (curSnap.status === 'playing') {
+        dictation.pause();
+      } else {
+        stopAllAudio();
+      }
+    }
+    activeTabId = tabId;
+
     var contents = document.querySelectorAll('.tab-content');
     for (var i = 0; i < contents.length; i++) {
       contents[i].classList.add('hidden');
@@ -59,6 +73,12 @@
     }
   }
   window.switchTab = switchTab;
+
+  function finishDictationAndShowZitie() {
+    if (dictation) dictation.finish();
+    renderZitie();
+  }
+  window.finishDictationAndShowZitie = finishDictationAndShowZitie;
 
   // ----------------------------------------------------
   // 2. 共享教材下拉菜单（字帖与听写共用 TEXTBOOK_VOLUMES）
@@ -159,10 +179,24 @@
   window.onGradeChange = onGradeChange;
 
   function renderZitie() {
+    var shield = $('zt-dic-shield');
+    var pagesContainer = $('zt-pages-container');
+    var dicSnap = dictation ? dictation.getSnapshot() : null;
+    // 听写进行中或暂停时，遮挡并清空字帖内容以防止泄露答案
+    if (dicSnap && (dicSnap.status === 'playing' || dicSnap.status === 'paused')) {
+      if (shield) shield.classList.remove('hidden');
+      pagesContainer.innerHTML = '';
+      pagesContainer.classList.add('hidden');
+      currentZitieContext = { title: '', subtitle: '', items: [] };
+      renderCoverageBar();
+      return;
+    }
+    if (shield) shield.classList.add('hidden');
+    pagesContainer.classList.remove('hidden');
+
     var grade = $('zt-grade').value;
     var gridType = $('zt-grid-type').value;
     var mode = $('zt-mode').value;
-    var pagesContainer = $('zt-pages-container');
 
     var items = [];
     var title = '小学语文同步生字练字帖';
@@ -271,7 +305,7 @@
 
       var footer = document.createElement('div');
       footer.className = 'sheet-footer';
-      footer.innerHTML = '<span>规范楷体：霞鹜文楷 GB Lite（SIL OFL 1.1）· 保持正确坐姿与握笔姿势</span>'
+      footer.innerHTML = '<span>规范楷体：ParentStationKai（SIL OFL 1.1）· 保持正确坐姿与握笔姿势</span>'
         + '<span>第 ' + (pIdx + 1) + ' / ' + pages.length + ' 页</span>';
       sheet.appendChild(footer);
 
@@ -445,6 +479,7 @@
   var activePlayCancel = null;
 
   function stopAllAudio() {
+    previewToken += 1;
     if (activePlayCancel) {
       try { activePlayCancel(); } catch (_e) {}
       activePlayCancel = null;
@@ -689,6 +724,13 @@
       setPlayIcon('play');
     }
 
+    // 听写进行中禁用「试听发音」，防止打断播放后状态卡在“正在朗读”
+    var previewBtn = $('dic-preview-btn');
+    if (previewBtn) {
+      previewBtn.disabled = (snap.status === 'playing');
+      previewBtn.title = snap.status === 'playing' ? '请先暂停听写再试听' : '试听当前课程首词发音';
+    }
+
     // Audio error banner
     var errBox = $('dic-audio-error');
     if (d.audioError) {
@@ -749,29 +791,58 @@
 
   function renderMistakeBox(snap) {
     var box = $('dic-mistake-box');
+    var collapsed = $('dic-mistake-collapsed');
     var hiddenNote = $('dic-mistake-hidden-note');
+    var tags = $('dic-mistake-tags');
+    var countEl = $('dic-mistake-count');
+    var expandBtn = $('dic-mistake-expand-btn');
+    var collapseBtn = $('dic-mistake-collapse-btn');
     var list = mistakeStore.getAll();
     var isActive = snap.status === 'playing' || snap.status === 'paused';
 
-    // Hide existing mistakes during active dictation so they cannot leak answers
+    // Always clear mistake tags DOM when hidden or collapsed to prevent DOM / screen-reader leakage
+    function clearMistakeDom() {
+      tags.innerHTML = '';
+      countEl.textContent = '0';
+      box.setAttribute('aria-hidden', 'true');
+    }
+
     if (isActive && list.length > 0) {
+      clearMistakeDom();
       box.classList.add('hidden');
+      if (collapsed) collapsed.classList.add('hidden');
       hiddenNote.classList.remove('hidden');
       return;
     }
 
     hiddenNote.classList.add('hidden');
     if (list.length === 0) {
+      clearMistakeDom();
       box.classList.add('hidden');
+      if (collapsed) collapsed.classList.add('hidden');
       return;
     }
 
+    // idle 状态下默认收起错词本，由家长主动点击展开；finished 状态自动展开供核对
+    var shouldShow = (snap.status === 'finished') || mistakeExpanded;
+    if (!shouldShow) {
+      clearMistakeDom();
+      box.classList.add('hidden');
+      if (collapsed) {
+        collapsed.classList.remove('hidden');
+        if (expandBtn) expandBtn.textContent = '展开本机错词本（' + list.length + ' 个）';
+      }
+      return;
+    }
+
+    if (collapsed) collapsed.classList.add('hidden');
+    box.removeAttribute('aria-hidden');
     box.classList.remove('hidden');
-    $('dic-mistake-count').textContent = String(list.length);
+    if (collapseBtn) collapseBtn.classList.toggle('hidden', snap.status === 'finished');
+    countEl.textContent = String(list.length);
     var storageNote = $('dic-mistake-storage-note');
     storageNote.classList.toggle('hidden', mistakeStore.isPersistent());
 
-    var tags = $('dic-mistake-tags');
     tags.innerHTML = '';
     list.forEach(function (w) {
       var tag = document.createElement('span');
@@ -792,6 +863,12 @@
     });
   }
 
+  function toggleMistakeExpand(expand) {
+    mistakeExpanded = Boolean(expand);
+    renderMistakeBox(dictation.getSnapshot());
+  }
+  window.toggleMistakeExpand = toggleMistakeExpand;
+
   function onDicGradeChange() {
     var g = $('dic-grade').value;
     var customBox = $('dic-custom-box');
@@ -811,6 +888,7 @@
   window.onDicConfigChange = onDicConfigChange;
 
   function loadDicWords() {
+    mistakeExpanded = false; // 切课回到 idle 后默认重新收起错词本
     var g = $('dic-grade').value;
     var items = [];
     if (g === 'custom') {
@@ -856,22 +934,27 @@
   window.onToggleParentManualMode = onToggleParentManualMode;
 
   async function dicPreviewAudio() {
-    // Explicit user gesture preview: plays a fixed neutral word or first item's audio check
+    // 若听写正在进行，先显式暂停并同步状态，绝不能只 cancel 音频而把界面卡在“正在朗读”
+    if (dictation && dictation.getSnapshot().status === 'playing') {
+      dictation.pause();
+    }
     stopAllAudio();
+    var myToken = ++previewToken;
     var items = dictation.getItems();
     var sample = items.length > 0 ? items[0] : null;
     var errBox = $('dic-audio-error');
-    var active = true;
+    var isCurrent = function () { return myToken === previewToken; };
     try {
       if (sample && sample.audio) {
-        await playLocalAudioOnce(sample.audio, function () { return active; });
+        await playLocalAudioOnce(sample.audio, isCurrent);
       } else {
-        await playSpeechOnce('春天', function () { return active; });
+        await playSpeechOnce('春天', isCurrent);
       }
+      if (!isCurrent()) return;
       errBox.classList.add('hidden');
       errBox.textContent = '';
     } catch (err) {
-      if (err && err.message === 'CANCELLED') return;
+      if (!isCurrent() || (err && err.message === 'CANCELLED')) return;
       errBox.textContent = '试听失败：' + (err.message || '音频不可用') + '。请检查设备音量或使用「家长手动报读模式」。';
       errBox.classList.remove('hidden');
     }

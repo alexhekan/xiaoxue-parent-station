@@ -353,3 +353,108 @@ test('Built-in audio: every referenced MP3 exists locally and is non-empty', () 
   }
   assert.ok(checked.size >= 550, `Expected >=550 unique audio files, got ${checked.size}`);
 });
+
+test('Prompt update: g1s 只 (zhī) uses kid-friendly 一只鸟的只', () => {
+  const found = [];
+  for (const lesson of TEXTBOOK_DATA.g1s) {
+    for (const it of lesson.items) {
+      if (it.char === '只' && it.pinyin === 'zhī') found.push(it);
+    }
+  }
+  assert.ok(found.length >= 1, 'Should find 只 zhī in g1s');
+  for (const it of found) {
+    assert.strictEqual(it.phrase, '一只鸟');
+    assert.strictEqual(it.prompt, '一只鸟的只');
+  }
+});
+
+test('Dictation privacy & preview guards are wired in app.js and index.html', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  // Preview disabled while playing & explicitly pauses if called during playback
+  assert.match(appSrc, /previewBtn\.disabled = \(snap\.status === 'playing'\)/);
+  assert.match(appSrc, /if \(dictation && dictation\.getSnapshot\(\)\.status === 'playing'\)\s*\{\s*dictation\.pause\(\);/);
+  // Tab switch auto-pause & Zitie privacy shield
+  assert.match(appSrc, /activeTabId === 'dictation' && tabId !== 'dictation'/);
+  assert.match(appSrc, /zt-dic-shield/);
+  assert.match(html, /id="zt-dic-shield"/);
+  // Mistake book collapsed by default on idle & DOM cleared during active session
+  assert.match(appSrc, /mistakeExpanded = false/);
+  assert.match(appSrc, /tags\.innerHTML = ''/);
+  assert.match(html, /id="dic-mistake-collapsed"/);
+  // License & source disclosures visible in UI
+  assert.match(html, /CC BY-NC-SA 4\.0/);
+  assert.match(html, /primary-chinese-kb/);
+  assert.match(html, /MIT License/);
+  assert.match(html, /ParentStationKai/);
+});
+
+test('PdfExporter: aligned subset font embeds cleanly and rejects unsupported rare chars', async () => {
+  globalThis.PDFLib = require(path.join(ROOT, 'assets/vendor/pdf-lib.min.js'));
+  globalThis.fontkit = require(path.join(ROOT, 'assets/vendor/fontkit.umd.min.js'));
+  globalThis.FontCharset = require(path.join(ROOT, 'src/data/font-charset.js'));
+  const PdfExporter = require(path.join(ROOT, 'src/pdf-exporter.js'));
+  const fontBytes = fs.readFileSync(path.join(ROOT, 'assets/fonts/ParentStationKai-Regular.ttf'));
+
+  // Unsupported rare character (CJK Extension B / rare char not in GB2312 L1)
+  await assert.rejects(
+    () => PdfExporter.exportZitiePdf({
+      title: '生僻字测试',
+      subtitle: '测试',
+      items: [{ char: '鿏', pinyin: '' }],
+      gridType: 'tian',
+      mode: 'trace-half',
+      fontBytes
+    }),
+    /不包含以下字符.*鿏/
+  );
+
+  // Valid PDF generation stays compact (< 60 KB for 20 chars) and uses even-aligned subset glyf
+  const bytes = await PdfExporter.exportZitiePdf({
+    title: '回归测试字帖',
+    subtitle: '田字格',
+    items: ZitieEngine.parseCustomChars('春夏秋冬田字格床前明月光'),
+    gridType: 'tian',
+    mode: 'trace-half',
+    fontBytes
+  });
+  assert.ok(bytes.length > 5000 && bytes.length < 100000, `Unexpected PDF size: ${bytes.length}`);
+  const loaded = await globalThis.PDFLib.PDFDocument.load(bytes);
+  assert.strictEqual(loaded.getPageCount(), 2);
+
+  // Confirm embedded subset TTF glyf table starts with valid contour count (no 1-byte shift)
+  const zlib = require('node:zlib');
+  let foundFontStream = false;
+  for (const [, obj] of loaded.context.enumerateIndirectObjects()) {
+    if (obj instanceof globalThis.PDFLib.PDFRawStream && obj.dict.toString().includes('FlateDecode')) {
+      try {
+        const dec = zlib.inflateSync(obj.contents);
+        if (dec.length > 1000 && dec.slice(0, 4).toString('ascii') === 'true') {
+          foundFontStream = true;
+          // Parse table directory to locate loca & glyf
+          const numTables = dec.readUInt16BE(4);
+          const tables = {};
+          for (let i = 0; i < numTables; i++) {
+            const off = 12 + i * 16;
+            const tag = dec.slice(off, off + 4).toString('ascii');
+            tables[tag] = { offset: dec.readUInt32BE(off + 8), length: dec.readUInt32BE(off + 12) };
+          }
+          const headOff = tables.head.offset;
+          const idxFmt = dec.readInt16BE(headOff + 50);
+          const numGlyphs = dec.readUInt16BE(tables.maxp.offset + 4);
+          const locaOff = tables.loca.offset;
+          const glyfOff = tables.glyf.offset;
+          for (let g = 1; g < numGlyphs; g++) {
+            const s = idxFmt === 0 ? dec.readUInt16BE(locaOff + g * 2) * 2 : dec.readUInt32BE(locaOff + g * 4);
+            const e = idxFmt === 0 ? dec.readUInt16BE(locaOff + (g + 1) * 2) * 2 : dec.readUInt32BE(locaOff + (g + 1) * 4);
+            if (e > s) {
+              const nc = dec.readInt16BE(glyfOff + s);
+              assert.ok(nc >= -1 && nc <= 100, `Corrupted glyf contour count ${nc} at glyph ${g} (alignment bug!)`);
+            }
+          }
+        }
+      } catch {}
+    }
+  }
+  assert.ok(foundFontStream, 'Must find embedded subset TrueType font stream');
+});

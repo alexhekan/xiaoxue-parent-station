@@ -30,10 +30,19 @@ CURATED_FALLBACK_PHRASES = {
     ("吧", "ba"): ("走吧", "走吧、好吧的吧", "句末商量语气词，读轻声"),
 }
 
+# Kid-friendly prompt overrides for clarity in dictation
+PROMPT_OVERRIDES = {
+    ("只", "zhī"): ("一只鸟", "一只鸟的只"),
+    ("本", "běn"): ("课本", "课本的本"),
+}
+
 
 def pick_phrase(row):
     char = row["character"].strip()
     py = row["pronunciation"].strip()
+    if (char, py) in PROMPT_OVERRIDES:
+        ph, pr = PROMPT_OVERRIDES[(char, py)]
+        return ph, pr, False
     w1 = row["word_1"].strip()
     w1_tp = row["word_1_target_pronunciation"].strip()
     w2 = row["word_2"].strip()

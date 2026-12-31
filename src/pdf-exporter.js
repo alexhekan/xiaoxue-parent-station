@@ -15,9 +15,94 @@
   var MARGIN_X = 36;
   var MARGIN_TOP = 36;
   var MARGIN_BOTTOM = 36;
-  var DEFAULT_FONT_URL = 'assets/fonts/LXGWWenKaiGBLite-Regular.ttf';
+  var DEFAULT_FONT_URL = 'assets/fonts/ParentStationKai-Regular.ttf';
 
   var cachedFontBytes = null;
+
+  /**
+   * Root-cause fix for @pdf-lib/fontkit v1.1.1 TTFSubset odd-length glyf bug:
+   * When indexToLocFormat switches to 0 (short offsets, shifted right by 1),
+   * fontkit forgets to pad odd-length glyf buffers to 2-byte boundaries,
+   * shifting subsequent glyphs by 1 byte and dropping them in Poppler/PDFium.
+   */
+  function wrapFontkitWithAlignedSubset(fkLib) {
+    if (!fkLib || fkLib.__alignedSubsetPatched) return fkLib;
+    var wrapped = Object.assign({}, fkLib, {
+      __alignedSubsetPatched: true,
+      create: function (buffer, postscriptName) {
+        var font = fkLib.create(buffer, postscriptName);
+        var origCreateSubset = font.createSubset.bind(font);
+        font.createSubset = function () {
+          var sub = origCreateSubset();
+          if (typeof sub._addGlyph === 'function') {
+            var origAddGlyph = sub._addGlyph.bind(sub);
+            sub._addGlyph = function (gid) {
+              var prevLen = this.glyf.length;
+              var res = origAddGlyph(gid);
+              if (this.glyf.length > prevLen) {
+                var lastIdx = this.glyf.length - 1;
+                var buf = this.glyf[lastIdx];
+                if (buf && (buf.length & 1) === 1) {
+                  var BufCtor = buf.constructor;
+                  var padded = buf;
+                  if (typeof BufCtor.concat === 'function' && typeof BufCtor.alloc === 'function') {
+                    var pad = BufCtor.alloc(1);
+                    pad[0] = 0;
+                    padded = BufCtor.concat([buf, pad]);
+                  } else if (typeof BufCtor.from === 'function') {
+                    var tmp = new Uint8Array(buf.length + 1);
+                    tmp.set(buf);
+                    padded = BufCtor.from(tmp);
+                  } else {
+                    padded = new BufCtor(buf.length + 1);
+                    padded.set(buf);
+                    padded[buf.length] = 0;
+                  }
+                  this.glyf[lastIdx] = padded;
+                  this.offset += (padded.length - buf.length);
+                }
+              }
+              return res;
+            };
+          }
+          return sub;
+        };
+        return font;
+      }
+    });
+    return wrapped;
+  }
+
+  function findUnsupportedChars(texts, font) {
+    var charset = (typeof window !== 'undefined' && window.FontCharset) || (typeof globalThis !== 'undefined' && globalThis.FontCharset);
+    var combined = Array.isArray(texts) ? texts.join('') : String(texts || '');
+    if (charset && typeof charset.findMissing === 'function') {
+      return charset.findMissing(combined);
+    }
+    if (font && typeof font.getCharacterSet === 'function') {
+      var supported = new Set(font.getCharacterSet());
+      var missing = [];
+      var seen = new Set();
+      Array.from(combined).forEach(function (ch) {
+        if (ch === '\n' || ch === '\r' || ch === '\t' || ch === ' ') return;
+        var cp = ch.codePointAt(0);
+        if (!supported.has(cp) && !seen.has(ch)) {
+          seen.add(ch);
+          missing.push(ch);
+        }
+      });
+      return missing;
+    }
+    return [];
+  }
+
+  function assertSupportedChars(texts, font) {
+    var missing = findUnsupportedChars(texts, font);
+    if (missing.length > 0) {
+      var preview = missing.slice(0, 12).join('、') + (missing.length > 12 ? ' 等共 ' + missing.length + ' 字' : '');
+      throw new Error('当前离线楷体字库不包含以下字符，无法安全导出 PDF（避免缺字）：' + preview + '。请更换这些字符或使用「浏览器打印 → 另存为 PDF」。');
+    }
+  }
 
   function getLibs() {
     var PDFLib = (typeof window !== 'undefined' && window.PDFLib) || (typeof globalThis !== 'undefined' && globalThis.PDFLib);
@@ -50,7 +135,7 @@
     var opts = options || {};
     var libs = getLibs();
     var doc = await libs.PDFLib.PDFDocument.create();
-    doc.registerFontkit(libs.fontkit);
+    doc.registerFontkit(wrapFontkitWithAlignedSubset(libs.fontkit));
     var fontBytes = await loadFontBytes(opts.fontBytes, opts.fontUrl);
     var font = await doc.embedFont(fontBytes, { subset: true });
     return { doc: doc, font: font, rgb: libs.PDFLib.rgb };
@@ -167,6 +252,12 @@
     var font = ctx.font;
     var rgb = ctx.rgb;
 
+    // Explicitly reject unsupported rare characters instead of silently dropping glyphs
+    assertSupportedChars(
+      [title, subtitle].concat(items.map(function (it) { return (it.char || '') + (it.pinyin || ''); })),
+      font
+    );
+
     var labelW = 68;
     var cellGap = 6;
     var availGridW = (A4_W - MARGIN_X * 2) - labelW - cellGap * (cellsPerRow - 1);
@@ -245,7 +336,7 @@
         }
       }
 
-      drawFooter(page, font, rgb, '小学生家长减负工作台 · 标准 A4 纵向矢量字帖（霞鹜文楷 GB）', pIdx + 1, totalPages);
+      drawFooter(page, font, rgb, '小学生家长减负工作台 · 标准 A4 纵向矢量字帖（ParentStationKai）', pIdx + 1, totalPages);
     }
 
     return await doc.save();
@@ -271,6 +362,12 @@
     var font = ctx.font;
     var rgb = ctx.rgb;
 
+    // Explicitly reject unsupported rare characters instead of silently dropping glyphs
+    assertSupportedChars(
+      [title, subtitle].concat(problems.map(function (p) { return String(p.expr || ''); })),
+      font
+    );
+
     var colW = (A4_W - MARGIN_X * 2) / cols;
 
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
@@ -282,10 +379,12 @@
 
       var startIdx = pIdx * itemsPerPage;
       var slice = problems.slice(startIdx, startIdx + itemsPerPage);
-      var availH = headerBottom - MARGIN_BOTTOM - 32;
-      var rowStep = Math.min(34, Math.max(24, availH / rowsPerPage));
-      var fontSize = cols === 3 ? 11.5 : 11;
-      var topY = headerBottom - 26;
+      // Generous breathing room between header divider line and row 1 (especially for 100-problem sheets)
+      var topGap = 36;
+      var availH = headerBottom - MARGIN_BOTTOM - 48;
+      var rowStep = Math.min(34, Math.max(22, availH / rowsPerPage));
+      var fontSize = cols === 3 ? 11.2 : 11;
+      var topY = headerBottom - topGap;
 
       for (var i = 0; i < slice.length; i++) {
         var prob = slice[i];
@@ -352,6 +451,12 @@
     var font = ctx.font;
     var rgb = ctx.rgb;
 
+    // Explicitly reject unsupported rare characters instead of silently dropping glyphs
+    assertSupportedChars(
+      [title, subtitle].concat(problems.map(function (p) { return String(p.ans || ''); })),
+      font
+    );
+
     var colW = (A4_W - MARGIN_X * 2) / cols;
 
     for (var pIdx = 0; pIdx < totalPages; pIdx++) {
@@ -363,9 +468,9 @@
 
       var startIdx = pIdx * itemsPerPage;
       var slice = problems.slice(startIdx, startIdx + itemsPerPage);
-      var availH = headerBottom - MARGIN_BOTTOM - 32;
+      var availH = headerBottom - MARGIN_BOTTOM - 44;
       var rowStep = Math.min(28, Math.max(22, availH / rowsPerPage));
-      var topY = headerBottom - 26;
+      var topY = headerBottom - 32;
 
       for (var i = 0; i < slice.length; i++) {
         var prob = slice[i];
@@ -438,6 +543,8 @@
   return {
     A4_W: A4_W,
     A4_H: A4_H,
+    wrapFontkitWithAlignedSubset: wrapFontkitWithAlignedSubset,
+    findUnsupportedChars: findUnsupportedChars,
     exportZitiePdf: exportZitiePdf,
     exportMathQuestionsPdf: exportMathQuestionsPdf,
     exportMathAnswersPdf: exportMathAnswersPdf,

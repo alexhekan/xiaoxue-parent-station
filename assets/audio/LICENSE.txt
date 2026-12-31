@@ -1,16 +1,25 @@
 Built-in Mandarin Dictation Audio Attribution & License
 
 The MP3 audio files in this directory (`assets/audio/c_*.mp3`) were synthesized
-locally using open-source software and model weights that permit redistribution:
+locally offline using open-source software and model weights:
 
 1. Inference Engine: sherpa-onnx v2.0.4 (https://github.com/k2-fsa/sherpa-onnx)
-   License: Apache License 2.0
+   Copyright (c) Xiaomi Corporation / Next-gen Kaldi authors
+   License: Apache License, Version 2.0
 
 2. Acoustic Model: vits-melo-tts-zh_en (derived from MyShell MeloTTS)
    Source: https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
    Upstream: https://github.com/myshell-ai/MeloTTS
+   Copyright (c) 2024 MyShell.ai
    License: MIT License
 
-No paid cloud TTS API, proprietary voice clone, or browser-vendor cloud read-aloud
-service (such as Edge Read Aloud) was used. Audio files are generated reproducibly
-via `scripts/generate-audio.py` from `assets/audio/manifest.json`.
+IMPORTANT DATA LICENSE NOTE:
+While the synthesis engine and acoustic model permit commercial redistribution,
+the current spoken phrase text comes from `src/data/textbook-data.js`
+(adapted from `miloding/primary-chinese-kb`, CC BY-NC-SA 4.0). Therefore,
+these pre-generated audio files should be regenerated once the textbook data
+and phrases are replaced with an independently compiled dataset for any
+commercial release. See `docs/DATA_REBUILD_PLAN.md`.
+
+No paid cloud TTS API, proprietary voice clone, or Microsoft Edge Read Aloud
+service was used.

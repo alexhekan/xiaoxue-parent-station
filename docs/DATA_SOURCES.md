@@ -47,11 +47,12 @@
 
 ## 2. 楷体字体（`assets/fonts/`）
 
-- **字体名称**：霞鹜文楷 GB Lite（`LXGWWenKaiGBLite-Regular.ttf`，版本 `v1.530`）
-- **来源**：https://github.com/lxgw/LxgwWenkaiGB-Lite/releases/tag/v1.530
-- **字形标准**：符合中国大陆《通用规范汉字表》G 字形参考。
-- **许可证**：SIL Open Font License 1.1（允许再分发、网页嵌入与 PDF 子集嵌入），原文见 `assets/fonts/OFL-LXGWWenKaiGB.txt`。
-- **用途**：网页 `.kaiti-font` 描红示范字与本地 A4 PDF 导出均使用同一份字体，并通过 `pdf-lib` + `fontkit` 以 `subset: true` 按需子集嵌入。
+- **衍生字体名称**：`ParentStationKai`（`assets/fonts/ParentStationKai-Regular.ttf`，约 **1.75 MB**）
+- **子集化与命名合规**：由 `scripts/build-subset-font.py` 基于 `LXGW WenKai GB Lite v1.530` 生成，包含 **3,967** 个字符（GB2312 一级字表 3,755 字 + 全部内置字/拼音/界面与数学符号）。依据 SIL OFL 1.1 保留字体名称（RFN）条款，已将字体元数据名称改为 `ParentStationKai`，不包含 `霞鹜` / `落霞孤鹜` / `LXGW` 等保留字样。
+- **上游来源**：https://github.com/lxgw/LxgwWenkaiGB-Lite/releases/tag/v1.530（派生自 Klee）
+- **许可证**：SIL Open Font License 1.1，原文见 `assets/fonts/OFL-ParentStationKai.txt`。
+- **用途**：网页 `.kaiti-font` 与本地 A4 PDF 导出共用同一份子集字体；导出前自动校验 `src/data/font-charset.js`，遇到未收录的生僻字会明确报错提示，绝不静默缺字。
+- **PDF 嵌入修复**：`src/pdf-exporter.js` 内置运行时补丁，修复 `@pdf-lib/fontkit v1.1.1` 在 `subset: true` 且 `indexToLocFormat=0` 时未将奇数长度 `glyf` 数据补齐 2 字节对齐导致 Poppler/PDFium 缺字的 bug。
 
 ---
 
@@ -61,11 +62,10 @@
 - **声学模型**：`vits-melo-tts-zh_en`（源自 MyShell MeloTTS）— **MIT License**
   - 模型下载来源：https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
   - 上游项目：https://github.com/myshell-ai/MeloTTS
-- **生成参数**：本地离线合成，无任何付费 API、商业克隆声音或浏览器厂商云朗读服务（未使用 Edge Read Aloud）；`ffmpeg` 转码为 `22050 Hz`、单声道、`32 kbps` MP3，按 `sha1(char|pinyin|prompt)` 去重存储（共 552 条，清单见 `assets/audio/manifest.json`）。
+- **生成参数**：本地离线两段式合成（词组 `speed=0.80` → `0.34s` 停顿 → `的+单字` `speed=0.78`，首尾留白 `0.08s`/`0.40s`），RMS 归一化至 `-16 dBFS`（峰值上限 `-2 dBFS` 防削波），`ffmpeg` 转码为 `22050 Hz`、单声道、`24 kbps` MP3；已将一年级上册 `只 zhī` 提示从「只身的只」改为「一只鸟的只」。
 - **复现脚本**：`scripts/generate-audio.py`
-- **许可证记录**：`assets/audio/LICENSE.txt`
+- **许可证记录**：`assets/audio/LICENSE.txt`（注意：组词文本当前仍源自 CC BY-NC-SA 4.0 数据集，商用前须按 `docs/DATA_REBUILD_PLAN.md` 替换并重新合成）。
 - **已知局限**：`vits-melo-tts-zh_en` 为开源轻量中文 TTS，个别多音字/轻声语气词的语调可能与真人教师略有差异；欢迎复核反馈需要调整 `prompt` 的条目。
-- **合成异常处理记录**：初批合成后经时长与音量巡检，6 条 4 字短提示（`日/西/月/还/份/本`）触发模型短音截断，已通过补充标点停顿或改用常用词（其中 `本` 由 `本子的本` 调整为 `课本的本`）重新合成；当前全部 552 条音频均 > 2 KB 且非静音。
 
 ---
 
@@ -75,5 +75,5 @@
 | --- | --- | --- | --- |
 | `assets/vendor/pdf-lib.min.js` | `pdf-lib` `1.17.1` | MIT（`pdf-lib-LICENSE.md`） | 浏览器本地生成标准 A4 纵向矢量 PDF |
 | `assets/vendor/fontkit.umd.min.js` | `@pdf-lib/fontkit` `1.1.1` | MIT（`fontkit-LICENSE.md`） | 解析并子集嵌入本地 TTF 楷体字体 |
-| `assets/js/icons.js` | 内联 SVG 图标（Lucide 风格路径） | MIT | 替代 `unpkg.com/lucide@latest` |
+| `assets/js/icons.js` | 内联 SVG 图标（Lucide Icons） | **ISC**（部分派生自 Feather MIT） | 替代 `unpkg.com/lucide@latest` |
 | `assets/css/styles.css` | 项目自编写本地样式表 | MIT | 替代 `cdn.tailwindcss.com` 与 Google Fonts |
