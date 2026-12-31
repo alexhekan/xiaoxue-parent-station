@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
 Build src/data/textbook-data.js and assets/audio/manifest.json directly from
-the clean-room MIT-compatible CSV table (`data/curriculum_g1s_g1x_g2s.csv`).
+the clean-room CSV table (`data/curriculum_g1s_g1x_g2s.csv`).
 
-Zero dependency on any CC BY-NC-SA 4.0 dataset.
+Uses official current revised PEP textbook appendices (2024秋/2025春/2025秋)
+from 国家中小学智慧教育平台 (basic.smartedu.cn) with 100% independently authored
+phrases and prompts. Zero dependency on CC BY-NC-SA 4.0 datasets or panda-strokes.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -12,7 +15,6 @@ import pathlib
 from collections import OrderedDict
 
 REPO_DIR = pathlib.Path(__file__).resolve().parent.parent
-SRC_CSV = REPO_DIR / "data" / "curriculum_g1s_g1x_g2s.csv"
 
 
 def audio_slug(char, py, prompt):
@@ -21,12 +23,17 @@ def audio_slug(char, py, prompt):
 
 
 def main():
-    if not SRC_CSV.exists():
-        raise FileNotFoundError(f"Missing clean-room CSV: {SRC_CSV}")
+    parser = argparse.ArgumentParser(description="Compile curriculum CSV to textbook-data.js and audio manifest.json")
+    parser.add_argument("--input", default=str(REPO_DIR / "data" / "curriculum_g1s_g1x_g2s.csv"))
+    args = parser.parse_args()
+
+    src_csv = pathlib.Path(args.input)
+    if not src_csv.exists():
+        raise FileNotFoundError(f"Missing clean-room CSV: {src_csv}")
 
     vol_lessons = OrderedDict()
     vol_meta = {}
-    with SRC_CSV.open("r", encoding="utf-8") as f:
+    with src_csv.open("r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             vid = row["volume_id"].strip()
             lid = row["lesson_id"].strip()
@@ -54,7 +61,7 @@ def main():
                 "audio": f"assets/audio/{slug}.mp3",
             })
 
-    source_short = "统编版（2016通行版）写字表/识字表（索引参考 feischi/panda-strokes MIT，组词独立编写并核对）"
+    source_short = "国家中小学智慧教育平台 2022课标修订版教材附录（AI辅助转录，待人工抽检复核；组词独立编写）"
 
     def make_verified(vid, label, note):
         lessons = list(vol_lessons[vid].values())
@@ -79,17 +86,17 @@ def main():
         make_verified(
             "g1s",
             "一年级上册",
-            "统编版 2016 通行版课序（如《口耳目》《日月水火》）；2024 秋新版课序略有调整，请以孩子手中教材为准。",
+            "根据2022年版课标修订（2024秋新版，ISBN 978-7-107-38300-7）；写字表 100 字 + 识字1《天地人》会认字 6 字，含《口耳目手足》《日月山川》《两件宝》。",
         ),
         make_verified(
             "g1x",
             "一年级下册",
-            "收录写字表全部 200 字，组词与听写提示均为独立编写。",
+            "根据2022年版课标修订（2025春新版）；写字表全部 200 字，含《热爱中国共产党》《浪花》。",
         ),
         make_verified(
             "g2s",
             "二年级上册",
-            "收录写字表全部 250 字，组词与听写提示均为独立编写。",
+            "根据2022年版课标修订（2025秋新版，ISBN 978-7-107-39753-0）；写字表全部 250 字，含《去外婆家》《数星星的孩子》《快乐的小河》。",
         ),
     ]
 
@@ -138,13 +145,14 @@ def main():
     data_out = REPO_DIR / "src" / "data" / "textbook-data.js"
     data_out.parent.mkdir(parents=True, exist_ok=True)
     header = """/**
- * 小学生家长减负工作台 · 同步教材字库数据（可商用 MIT 兼容版）
+ * 小学生家长减负工作台 · 同步教材字库数据（v2.3 现行修订版 · MIT 兼容）
  *
  * 来源与许可说明：
  * - 源表：data/curriculum_g1s_g1x_g2s.csv（构建脚本 scripts/build-textbook-data.py）
- * - 课程与字表索引参考：feischi/panda-strokes（MIT License，统编版 2016 通行版）
- * - 听写组词与语境提示：本项目独立编写与核对（核对日期：2026-12-31），
- *   不包含任何原课文句子、插图、扫描件或非商业许可数据集内容。
+ * - 课表与写字表依据：国家中小学智慧教育平台《义务教育教科书·语文》（2022课标修订版）
+ *   一上（2024秋修订版）/ 一下（2025春修订版）/ 二上（2025秋修订版）
+ * - 听写组词与语境提示：本项目全部独立编写（不含原课文正文、插图或第三方数据集词条）
+ * - 核对状态：AI 依据官方电子教材逐页转录校验，待人工抽检复核（2026-12-31）
  * - 本文件随项目遵循 MIT License，详见根目录 LICENSE 与 THIRD_PARTY_NOTICES.md。
  */
 (function (root, factory) {
@@ -219,7 +227,7 @@ def main():
     print(f"UNIQUE_AUDIO_ENTRIES: {len(manifest)}")
     for v in volumes:
         if v["status"] == "verified":
-            print(f"  {v['id']} {v['label']}: {v['lessonCount']} lessons | write={v['writingCount']} | recog={v['recognitionCount']}")
+            print(f"  {v['id']} {v['label']} [{v['edition']}]: {v['lessonCount']} lessons | write={v['writingCount']} | recog={v['recognitionCount']}")
 
 
 if __name__ == "__main__":

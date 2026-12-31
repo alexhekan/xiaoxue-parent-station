@@ -1,18 +1,20 @@
 # Third-Party Notices & Licenses
 
 All components bundled in **小学生家长减负工作台** permit free redistribution
-and commercial use under permissive / open-font licenses (no CC BY-NC-SA or
-non-commercial data remains in this repository).
+and commercial use under permissive / open-font licenses. Zero non-commercial
+data and zero legacy 2016 third-party word lists remain in this repository.
 
 ---
 
-## 1. Curriculum Index Reference (`data/curriculum_g1s_g1x_g2s.csv`, `src/data/textbook-data.js`)
+## 1. Curriculum Data (`data/curriculum_g1s_g1x_g2s.csv`, `src/data/textbook-data.js`)
 
-- **Reference Source**: `feischi/panda-strokes` (`server/seed/curriculum.json`, 统编版 2016 通行版课序与字表索引)
-- **Repository**: https://github.com/feischi/panda-strokes
-- **Copyright**: Copyright (c) 2026 feischi
-- **License**: **MIT License**
-- **Local Authorship**: All dictation phrases, polyphone disambiguation overrides, and context prompts (`phrase` / `prompt`) are independently authored, reviewed, and maintained in `data/curriculum_g1s_g1x_g2s.csv` (verified `2026-12-31`). No original textbook prose, illustrations, scans, or third-party non-commercial datasets are included.
+- **Factual Reference**: 国家中小学智慧教育平台（`basic.smartedu.cn`）统编版《义务教育教科书·语文》（根据2022年版课程标准修订）书末《写字表》/《识字表》：
+  - `g1s` 一年级上册（2024秋修订版，ISBN `978-7-107-38300-7`，contentId `1c73b348-e8b6-47d6-84b0-6dbacbe28268`）
+  - `g1x` 一年级下册（2025春修订版，contentId `b87e153f-a64c-451a-aa6c-6ed9ac7d6821`）
+  - `g2s` 二年级上册（2025秋修订版，ISBN `978-7-107-39753-0`，contentId `2ce8f153-7bff-4c97-b6db-9aac414fea19`）
+- **Original Authorship**: All dictation phrases, polyphone disambiguation overrides, and context prompts (`phrase` / `prompt`) are 100% independently authored for this project under **MIT License**.
+- **Verification Status**: `ai-transcribed-from-smartedu-pdf (pending human spot-check)` (`2026-12-31`).
+- **Exclusions**: Textbook prose, illustrations, page scans, official recordings, legacy 2016 third-party word lists, and non-commercial datasets are NOT included.
 
 ---
 
@@ -66,6 +68,6 @@ non-commercial data remains in this repository).
 - **Acoustic Model**: `vits-melo-tts-zh_en` (derived from MyShell MeloTTS, https://github.com/myshell-ai/MeloTTS)
   - Copyright (c) 2024 MyShell.ai
   - License: **MIT License**
-- **Spoken Text**: Independently authored prompts from `data/curriculum_g1s_g1x_g2s.csv` (MIT License).
+- **Spoken Text**: 100% independently authored prompts from `data/curriculum_g1s_g1x_g2s.csv` (MIT License).
 - **Full notice**: [`assets/audio/LICENSE.txt`](assets/audio/LICENSE.txt)
 - **Reproducibility**: Generated offline via `scripts/generate-audio.py` with no paid API and no Microsoft Edge Read Aloud service.

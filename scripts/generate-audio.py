@@ -211,6 +211,12 @@ def split_prompt(entry):
     if prompt.endswith(suffix) and len(prompt) > len(suffix):
         part1 = prompt[: -len(suffix)].rstrip("，,。、 ")
         return part1, f"的{char}。"
+    if "，" in prompt:
+        left, right = prompt.rsplit("，", 1)
+        left = left.strip().rstrip("，,。、 ")
+        right = right.strip().rstrip("，,。、 ")
+        if left and right:
+            return left, f"{right}。"
     return prompt, None
 
 

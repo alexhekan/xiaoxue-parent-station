@@ -454,7 +454,7 @@
 
   <footer class="app-footer no-print">
     <div>
-      <b>许可与来源说明：</b>本工具代码及内置字库（<code>data/curriculum_g1s_g1x_g2s.csv</code>）均遵循 <b>MIT License</b>，可免费使用与合规分发。课程与字表索引参考开源项目 <code>feischi/panda-strokes</code>（MIT License，统编版 2016 通行版），听写组词与提示语为独立编写核对（核对日期：2026-12-31），不包含原课文正文、插图或非商业许可数据。
+      <b>许可与来源说明：</b>本工具代码及内置字库（<code>data/curriculum_g1s_g1x_g2s.csv</code>）均遵循 <b>MIT License</b>，可免费使用与合规分发。课表与写字表依据国家中小学智慧教育平台现行修订版教材（一上 2024秋 / 一下 2025春 / 二上 2025秋，AI 辅助逐页转录，待人工抽检复核），听写组词与提示语为独立编写（2026-12-31），不包含原课文正文、插图或非商业限制数据。
     </div>
     <div>
       楷体字体：<code>ParentStationKai</code>（衍生自 LXGW WenKai GB Lite / Klee，<b>SIL OFL 1.1</b>）· 图标：Lucide Icons（<b>ISC</b>）· PDF 引擎：<code>pdf-lib</code> + <code>fontkit</code>（<b>MIT</b>）· 音频：<code>sherpa-onnx</code>（<b>Apache 2.0</b>）+ <code>vits-melo-tts-zh_en</code>（<b>MIT</b>）。详见 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。
@@ -475,10 +475,10 @@
       </div>
       <div class="stack-sm text-xs" style="color:#334155;line-height:1.65;">
         <p style="margin:0;"><b>1. 如何本地运行：</b>由于浏览器安全策略禁止在 <code>file://</code>（直接双击 index.html）下读取本地字体文件用于生成 PDF，请使用本地静态服务启动。<b>离线环境推荐</b>：<code>python -m http.server 3000</code>；如已缓存依赖或有网络也可使用 <code>npm start</code>（依赖 <code>npx serve</code>）。启动后访问 <code>http://localhost:3000</code>。</p>
-        <p style="margin:0;"><b>2. 代码与数据许可证：</b>本项目代码及独立编写的内置字库/组词音频均遵循 <b>MIT License</b>（课程与字表索引参考 <code>feischi/panda-strokes</code>，MIT，统编版 2016 通行版；核对日期：2026-12-31）。不含任何非商业限制许可数据、原课文正文或扫描件。如需查阅完整许可原文，请查看项目根目录 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。</p>
+        <p style="margin:0;"><b>2. 代码与数据许可证：</b>本项目代码及独立编写的内置字库/组词音频均遵循 <b>MIT License</b>（课表与写字表依据国家中小学智慧教育平台 2024秋/2025春/2025秋修订版教材附录，AI 辅助转录待人工抽检；组词与提示语全部独立编写，2026-12-31）。不含任何非商业限制许可数据、原课文正文或扫描件。如需查阅完整许可原文，请查看项目根目录 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。</p>
         <p style="margin:0;"><b>3. 零外部依赖与隐私：</b>样式、图标（Lucide，ISC）、子集楷体字体（<code>ParentStationKai</code>，SIL OFL 1.1）、PDF 引擎及内置听写音频全部本地托管，不收集儿童或家长的任何个人信息。</p>
         <p style="margin:0;"><b>4. 手机与微信打印/下载 PDF：</b>微信内置浏览器可能限制直接下载 PDF。若导出失败，请点击右上角「...」→「在浏览器打开」后重新导出，或使用系统浏览器「打印 → 另存为 PDF」。</p>
-        <p style="margin:0;"><b>5. 字库覆盖说明：</b>目前已完成核对 3 / 12 册（一上、一下、二上），其余册次标注「筹备中」。</p>
+        <p style="margin:0;"><b>5. 字库覆盖说明：</b>目前已完成 3 / 12 册现行修订版（一上 2024秋、一下 2025春、二上 2025秋）转录与音频合成（待人工抽检复核），其余册次标注「筹备中」。</p>
       </div>
       <div class="mt-4" style="text-align:right;">
         <button type="button" class="btn btn-primary" onclick="toggleModal('helpModal')">我知道了</button>

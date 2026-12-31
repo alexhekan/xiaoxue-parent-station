@@ -1,7 +1,7 @@
 Built-in Mandarin Dictation Audio Attribution & License
 
 The MP3 audio files in this directory (`assets/audio/c_*.mp3`) were synthesized
-locally offline from our MIT-compatible clean-room prompt table
+locally offline from our independently authored prompt table
 (`data/curriculum_g1s_g1x_g2s.csv`) using open-source software and model weights
 that permit redistribution and commercial use:
 
@@ -16,9 +16,10 @@ that permit redistribution and commercial use:
    License: MIT License
 
 3. Spoken Prompt Text:
-   Independently authored and verified in `data/curriculum_g1s_g1x_g2s.csv`
-   (MIT License; verified 2026-12-31). All previous CC BY-NC-SA 4.0 derived
-   audio files have been deleted and replaced.
+   100% independently authored in `data/curriculum_g1s_g1x_g2s.csv` (MIT License;
+   curriculum lists transcribed from official 2024秋/2025春/2025秋 revised PEP
+   textbooks on basic.smartedu.cn — pending human spot-check, 2026-12-31).
+   Zero non-commercial or legacy 2016 third-party word-list data is used.
 
 No paid cloud TTS API, proprietary voice clone, or Microsoft Edge Read Aloud
 service was used.

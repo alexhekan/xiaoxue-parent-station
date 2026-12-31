@@ -385,13 +385,14 @@ test('Dictation privacy & preview guards are wired in app.js and index.html', ()
   // License & source disclosures visible in UI (plain text, zero outbound http links)
   assert.ok(!/<a\s[^>]*href=["']https?:/i.test(html), 'index.html must not contain external outbound links for mini-tool readiness');
   assert.match(html, /MIT License/);
-  assert.match(html, /panda-strokes/);
+  assert.match(html, /国家中小学智慧教育平台/);
+  assert.ok(!/panda-strokes/i.test(html), 'index.html must not reference old panda-strokes 2016 index');
   assert.match(html, /ParentStationKai/);
   assert.ok(!/CC BY-NC-SA/i.test(html), 'index.html must not mention CC BY-NC-SA');
   assert.ok(!/miloding|primary-chinese-kb/i.test(html), 'index.html must not reference removed NC dataset');
 });
 
-test('Compliance: zero CC BY-NC-SA / miloding references remain in runtime files or LICENSE', () => {
+test('Compliance: zero CC BY-NC-SA / miloding / panda-strokes references remain in runtime files or LICENSE', () => {
   const checkFiles = [
     path.join(ROOT, 'index.html'),
     path.join(ROOT, 'LICENSE'),
@@ -404,9 +405,83 @@ test('Compliance: zero CC BY-NC-SA / miloding references remain in runtime files
   for (const fp of checkFiles) {
     const text = fs.readFileSync(fp, 'utf8');
     assert.ok(!/miloding|primary-chinese-kb/i.test(text), `Found NC dataset ref in ${fp}`);
+    assert.ok(!/panda-strokes/i.test(text), `Found old panda-strokes ref in ${fp}`);
   }
   assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/LICENSE-DATA.txt')), 'Old CC BY-NC-SA license file must be removed');
   assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/NOTICE-miloding.md')), 'Old miloding notice file must be removed');
+});
+
+test('Prompt repetition guard: zero 的的 or awkward duplicate stutter prompts', () => {
+  for (const vol of TEXTBOOK_HELPERS.getVerifiedVolumes()) {
+    for (const lesson of vol.lessons) {
+      for (const it of lesson.items) {
+        assert.ok(!it.prompt.includes('的的'), `Duplicate 的的 in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+        if (it.prompt.endsWith(`的${it.char}`)) {
+          const left = it.prompt.slice(0, -(it.char.length + 1));
+          assert.ok(left.length >= 2, `Short/awkward cue in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+          assert.ok(!left.endsWith('的'), `Phrase before 的${it.char} must not end with 的: ${it.prompt}`);
+          assert.ok(left !== it.char, `Single-char stutter cue in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+        }
+      }
+    }
+  }
+});
+
+test('Polyphone-lesson consistency guard: critical polyphones match textbook lesson readings', () => {
+  const findItem = (vid, lessonMatch, ch) => {
+    const lesson = TEXTBOOK_DATA[vid].find(l => l.lessonTitle.includes(lessonMatch));
+    assert.ok(lesson, `Lesson ${lessonMatch} missing in ${vid}`);
+    const it = lesson.items.find(x => x.char === ch);
+    assert.ok(it, `Char ${ch} missing in ${vid}:${lesson.lessonTitle}`);
+    return it;
+  };
+  assert.strictEqual(findItem('g1s', '秋天', '了').pinyin, 'le');
+  assert.strictEqual(findItem('g1s', '比尾巴', '长').pinyin, 'cháng');
+  assert.strictEqual(findItem('g1s', '乌鸦喝水', '只').pinyin, 'zhī');
+  assert.strictEqual(findItem('g1x', '我多想去看看', '的').pinyin, 'de');
+  assert.strictEqual(findItem('g1x', '我多想去看看', '的').prompt, '我的、好的，白勺的');
+  assert.strictEqual(findItem('g1x', '动物王国开大会', '都').pinyin, 'dōu');
+  assert.strictEqual(findItem('g1x', '小猴子下山', '着').pinyin, 'zhe');
+  assert.strictEqual(findItem('g1x', '棉花姑娘', '干').pinyin, 'gàn');
+  assert.strictEqual(findItem('g1x', '语文园地六', '斗').pinyin, 'dǒu');
+  assert.strictEqual(findItem('g2s', '植物妈妈有办法', '发').pinyin, 'fā');
+  assert.strictEqual(findItem('g2s', '去外婆家', '曲').pinyin, 'qǔ');
+  assert.strictEqual(findItem('g2s', '数星星的孩子', '数').pinyin, 'shǔ');
+  assert.strictEqual(findItem('g2s', '我要的是葫芦', '种').pinyin, 'zhòng');
+  assert.strictEqual(findItem('g2s', '第18课：古诗二首', '似').pinyin, 'sì');
+  assert.strictEqual(findItem('g2s', '雾在哪里', '切').pinyin, 'qiè');
+  assert.strictEqual(findItem('g2s', '雾在哪里', '散').pinyin, 'sàn');
+  assert.strictEqual(findItem('g2s', '雪孩子', '得').pinyin, 'dé');
+});
+
+test('Textbook edition regression guard: locked to current 2024/2025 revised PEP editions', () => {
+  const g1s = TEXTBOOK_HELPERS.getVolumeById('g1s');
+  const g1x = TEXTBOOK_HELPERS.getVolumeById('g1x');
+  const g2s = TEXTBOOK_HELPERS.getVolumeById('g2s');
+
+  assert.strictEqual(g1s.edition, '统编版（2024秋修订版）');
+  assert.strictEqual(g1x.edition, '统编版（2025春修订版）');
+  assert.strictEqual(g2s.edition, '统编版（2025秋修订版）');
+
+  const titles = (v) => v.lessons.map(l => l.lessonTitle);
+  // g1s 2024秋 markers
+  assert.ok(titles(g1s).some(t => t.includes('口耳目手足')));
+  assert.ok(titles(g1s).some(t => t.includes('日月山川')));
+  assert.ok(titles(g1s).some(t => t.includes('两件宝')));
+  // g1x 2025春 markers
+  assert.ok(titles(g1x).some(t => t.includes('热爱中国共产党')));
+  assert.ok(titles(g1x).some(t => t.includes('浪花')));
+  // g2s 2025秋 markers & exact 第1课《小蝌蚪找妈妈》写字表
+  const tadpole = g2s.lessons.find(l => l.lessonTitle.includes('小蝌蚪找妈妈'));
+  assert.ok(tadpole, 'g2s missing 小蝌蚪找妈妈');
+  assert.deepEqual(tadpole.items.map(i => i.char), ['两', '条', '哪', '宽', '那', '短', '孩', '成']);
+  for (const oldChar of ['顶', '眼', '睛', '肚', '皮', '跳']) {
+    assert.ok(!tadpole.items.some(i => i.char === oldChar), `2016-edition char ${oldChar} regressed into g2s 小蝌蚪找妈妈`);
+  }
+  assert.ok(titles(g2s).some(t => t.includes('去外婆家')));
+  assert.ok(titles(g2s).some(t => t.includes('数星星的孩子')));
+  assert.ok(titles(g2s).some(t => t.includes('快乐的小河')));
+  assert.ok(!titles(g2s).some(t => t.includes('妈妈睡了')), 'Removed 2016 lesson 妈妈睡了 must not appear in g2s 2025秋');
 });
 
 test('PdfExporter: aligned subset font embeds cleanly and rejects unsupported rare chars', async () => {

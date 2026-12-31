@@ -24,10 +24,13 @@ SOFTWARE.
 
 THIRD-PARTY NOTICES:
 This repository bundles MIT, ISC, Apache-2.0, and SIL OFL 1.1 components
-(font, PDF libraries, inline icons, offline TTS-synthesized audio, and the
-MIT-licensed curriculum index reference `feischi/panda-strokes`).
+(font, PDF libraries, inline icons, and offline TTS-synthesized audio).
 See `THIRD_PARTY_NOTICES.md` for full attributions and license texts.
 
 Textbook prose, illustrations, scans, and official recordings are NOT included.
-All dictation prompts and curriculum organization in `data/curriculum_g1s_g1x_g2s.csv`
-and `src/data/textbook-data.js` are independently compiled and verified under MIT License.
+Factual lesson catalogs and character lists in `data/curriculum_g1s_g1x_g2s.csv`
+are transcribed from the current revised PEP textbooks (2024秋/2025春/2025秋) on
+国家中小学智慧教育平台 (basic.smartedu.cn) — pending human spot-check.
+All dictation phrases and context prompts are 100% independently authored
+for this project under MIT License, with zero dependency on legacy 2016
+third-party word lists or non-commercial datasets.
