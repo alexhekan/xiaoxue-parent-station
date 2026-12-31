@@ -1,0 +1,25 @@
+Built-in Mandarin Dictation Audio Attribution & License
+
+The MP3 audio files in this directory (`assets/audio/c_*.mp3`) were synthesized
+locally offline from our independently authored prompt table
+(`data/curriculum_g1s_g1x_g2s.csv`) using open-source software and model weights
+that permit redistribution and commercial use:
+
+1. Inference Engine: sherpa-onnx v2.0.4 (https://github.com/k2-fsa/sherpa-onnx)
+   Copyright (c) Xiaomi Corporation / Next-gen Kaldi authors
+   License: Apache License, Version 2.0
+
+2. Acoustic Model: vits-melo-tts-zh_en (derived from MyShell MeloTTS)
+   Source: https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+   Upstream: https://github.com/myshell-ai/MeloTTS
+   Copyright (c) 2024 MyShell.ai
+   License: MIT License
+
+3. Spoken Prompt Text:
+   100% independently authored in `data/curriculum_g1s_g1x_g2s.csv` (MIT License;
+   curriculum lists transcribed from official 2024秋/2025春/2025秋 revised PEP
+   textbooks on basic.smartedu.cn — pending human spot-check, 2026-12-31).
+   Zero non-commercial or legacy 2016 third-party word-list data is used.
+
+No paid cloud TTS API, proprietary voice clone, or Microsoft Edge Read Aloud
+service was used.

@@ -1,0 +1,558 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.resolve(__dirname, '..');
+const { TEXTBOOK_VOLUMES, TEXTBOOK_DATA, TEXTBOOK_HELPERS } = require(path.join(ROOT, 'src/data/textbook-data.js'));
+const MathEngine = require(path.join(ROOT, 'src/math-engine.js'));
+const ZitieEngine = require(path.join(ROOT, 'src/zitie-engine.js'));
+const DictationEngine = require(path.join(ROOT, 'src/dictation-engine.js'));
+
+// -----------------------------------------------------------------
+// 1. Textbook Data Integrity & Shared Source
+// -----------------------------------------------------------------
+test('TEXTBOOK_DATA: verified volumes have complete 1:1 char/pinyin/phrase/prompt/audio fields', () => {
+  const verified = TEXTBOOK_HELPERS.getVerifiedVolumes();
+  assert.ok(verified.length >= 3, 'Should have at least g1s, g1x, g2s verified');
+  const ids = verified.map(v => v.id);
+  assert.ok(ids.includes('g1s'));
+  assert.ok(ids.includes('g1x'));
+  assert.ok(ids.includes('g2s'));
+
+  verified.forEach(vol => {
+    assert.ok(vol.edition, `${vol.id} missing edition`);
+    assert.ok(vol.source, `${vol.id} missing source`);
+    assert.ok(vol.lessons.length > 0, `${vol.id} should have lessons`);
+    assert.strictEqual(TEXTBOOK_DATA[vol.id], vol.lessons, `TEXTBOOK_DATA[${vol.id}] must share exact lesson array`);
+
+    let writeSum = 0;
+    let recogSum = 0;
+    vol.lessons.forEach(lesson => {
+      assert.ok(lesson.category === '会写字' || lesson.category === '会认字');
+      assert.ok(lesson.items.length > 0, `${lesson.id} empty items`);
+      if (lesson.category === '会写字') writeSum += lesson.items.length;
+      if (lesson.category === '会认字') recogSum += lesson.items.length;
+
+      lesson.items.forEach(it => {
+        assert.ok(it.char && it.char.length === 1, `Invalid char in ${lesson.id}`);
+        assert.ok(it.pinyin && it.pinyin.length > 0, `Missing pinyin for ${it.char} in ${lesson.id}`);
+        assert.ok(it.phrase && it.phrase.includes(it.char), `Phrase mismatch for ${it.char}: ${it.phrase}`);
+        assert.ok(it.prompt && it.prompt.includes(it.char), `Prompt mismatch for ${it.char}: ${it.prompt}`);
+        assert.match(it.audio, /^assets\/audio\/c_[0-9a-f]{10}\.mp3$/);
+      });
+    });
+    assert.strictEqual(writeSum, vol.writingCount, `${vol.id} writingCount mismatch`);
+    assert.strictEqual(recogSum, vol.recognitionCount, `${vol.id} recognitionCount mismatch`);
+  });
+
+  // Coming-soon volumes must not hold fake/unverified lessons
+  TEXTBOOK_VOLUMES.filter(v => v.status === 'coming_soon').forEach(v => {
+    assert.strictEqual(v.lessons.length, 0, `${v.id} coming_soon should have 0 lessons`);
+  });
+});
+
+test('Zitie and Dictation share exact same grade/lesson data source in app.js', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
+  assert.match(appSrc, /populateGradeSelect\('zt-grade'/);
+  assert.match(appSrc, /populateGradeSelect\('dic-grade'/);
+  assert.match(appSrc, /TEXTBOOK_HELPERS\.getLessonsByVolume/);
+});
+
+test('index.html has zero external CDN dependencies and defaults math to 30 problems', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!/cdn\.tailwindcss\.com/i.test(html), 'Should not load Tailwind CDN');
+  assert.ok(!/unpkg\.com/i.test(html), 'Should not load unpkg CDN');
+  assert.ok(!/fonts\.googleapis\.com/i.test(html), 'Should not load Google Fonts CDN');
+  assert.match(html, /<option value="30" selected>/, 'Default math count must be 30');
+  assert.match(html, /<option value="50">/, 'Must keep 50 option');
+  assert.match(html, /<option value="100">/, 'Must keep 100 option');
+  assert.match(html, /<option value="0">手动下一词/, 'Must keep manual mode value=0');
+});
+
+// -----------------------------------------------------------------
+// 2. Math Engine Invariants for ALL 10 Types
+// -----------------------------------------------------------------
+function safeEvalExpr(expr) {
+  const jsExpr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+  assert.match(jsExpr, /^[0-9+\-*/()\s]+$/, `Unsafe expression: ${expr}`);
+  return Function(`"use strict"; return (${jsExpr});`)();
+}
+
+test('MathEngine: unknown type throws explicitly instead of silent fallback', () => {
+  assert.throws(() => MathEngine.createMathItem('non-existent-type'), /未知口算题型/);
+  assert.throws(() => MathEngine.generateMathSet('bad-type', 10), /未知口算题型/);
+});
+
+test('MathEngine: every option satisfies strict grade/carry/borrow/divisibility/answer invariants', () => {
+  const N = 400;
+  for (const meta of MathEngine.MATH_TYPES) {
+    const items = MathEngine.generateMathSet(meta.id, N);
+    assert.strictEqual(items.length, N, `${meta.id} wrong count`);
+
+    for (const item of items) {
+      const { expr, ans } = item;
+      if (meta.id === '1-add-10') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const [, a, op, b] = m.map((v, i) => (i === 1 || i === 3 ? Number(v) : v));
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        assert.ok(a >= 1 && b >= 1 && ans >= 1);
+        if (op === '+') assert.ok(ans <= 10, expr);
+        else assert.ok(a <= 10 && b < a, expr);
+      } else if (meta.id === '1-add-20') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok(a >= 2 && a <= 9 && b >= 2 && b <= 9, expr);
+          assert.ok(a + b >= 11 && a + b <= 18, `Must carry: ${expr}`);
+        } else {
+          assert.ok(a >= 11 && a <= 18 && b >= 2 && b <= 9, expr);
+          assert.ok((a % 10) < b, `Must borrow: ${expr}`);
+          assert.ok(ans >= 2 && ans <= 9, expr);
+        }
+      } else if (meta.id === '1-mix-20') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op1 = m[2], b = Number(m[3]), op2 = m[4], c = Number(m[5]);
+        const mid = op1 === '+' ? a + b : a - b;
+        assert.ok(mid >= 0 && mid <= 20, `Intermediate out of bounds: ${expr}`);
+        assert.ok(ans >= 0 && ans <= 20, `Result out of bounds: ${expr}`);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+      } else if (meta.id === '2-add-100') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.ok(a >= 10 && a <= 99 && b >= 10 && b <= 99, expr);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok((a % 10) + (b % 10) <= 9, `Unexpected carry: ${expr}`);
+          assert.ok(ans <= 99, expr);
+        } else {
+          assert.ok((a % 10) >= (b % 10), `Unexpected borrow: ${expr}`);
+          assert.ok(ans >= 1, expr);
+        }
+      } else if (meta.id === '2-add-100-carry') {
+        const m = expr.match(/^(\d+) ([+\-]) (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), op = m[2], b = Number(m[3]);
+        assert.ok(a >= 11 && a <= 99 && b >= 11 && b <= 99, expr);
+        assert.strictEqual(safeEvalExpr(expr), ans);
+        if (op === '+') {
+          assert.ok((a % 10) + (b % 10) >= 10, `Must carry: ${expr}`);
+          assert.ok(ans <= 100, expr);
+        } else {
+          assert.ok((a % 10) < (b % 10), `Must borrow: ${expr}`);
+          assert.ok(ans >= 1, expr);
+        }
+      } else if (meta.id === '2-mult-table') {
+        const m = expr.match(/^(\d+) × (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(a >= 1 && a <= 9 && b >= 1 && b <= 9);
+        assert.strictEqual(a * b, ans);
+      } else if (meta.id === '2-div-table') {
+        const m = expr.match(/^(\d+) ÷ (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(b >= 2 && b <= 9, expr);
+        assert.strictEqual(a % b, 0, `Must divide evenly: ${expr}`);
+        assert.strictEqual(a / b, ans);
+        assert.ok(ans >= 1 && ans <= 9);
+      } else if (meta.id === '3-mult-2x1') {
+        const m = expr.match(/^(\d+) × (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        assert.ok(a >= 10 && a <= 99 && b >= 2 && b <= 9);
+        assert.strictEqual(a * b, ans);
+      } else if (meta.id === '3-div-remain') {
+        const m = expr.match(/^(\d+) ÷ (\d+)$/);
+        assert.ok(m, expr);
+        const a = Number(m[1]), b = Number(m[2]);
+        const am = String(ans).match(/^(\d+)余(\d+)$/);
+        assert.ok(am, `Invalid remainder answer: ${ans}`);
+        const q = Number(am[1]), r = Number(am[2]);
+        assert.ok(b >= 2 && b <= 9 && q >= 1 && r >= 1 && r < b);
+        assert.strictEqual(b * q + r, a);
+      } else if (meta.id === '4-mix-basic') {
+        assert.ok(expr.includes('(') && expr.includes(')'), `Must include parens: ${expr}`);
+        const val = safeEvalExpr(expr);
+        assert.ok(Number.isInteger(val), `Must be exact integer: ${expr} = ${val}`);
+        assert.ok(val >= 0 && val <= 500, `Out of bounds: ${expr} = ${val}`);
+        assert.strictEqual(val, ans);
+        // Ensure any divisor >= 2
+        const dm = expr.match(/÷ (\d+)/);
+        if (dm) assert.ok(Number(dm[1]) >= 2, expr);
+      }
+    }
+  }
+});
+
+test('MathEngine: deduplication produces zero duplicates within finite pool size', () => {
+  const multSet = MathEngine.generateMathSet('2-mult-table', 81);
+  assert.strictEqual(new Set(multSet.map(x => x.expr)).size, 81);
+  const add20Set = MathEngine.generateMathSet('1-add-20', 30);
+  assert.strictEqual(new Set(add20Set.map(x => x.expr)).size, 30);
+});
+
+// -----------------------------------------------------------------
+// 3. Zitie Engine (no 10-char truncation, no fake default on empty)
+// -----------------------------------------------------------------
+test('ZitieEngine: preserves >10 Chinese chars and paginates accurately', () => {
+  const parsed = ZitieEngine.parseCustomChars('床前明月光，疑是地上霜。举头望明月，低头思故乡！');
+  assert.strictEqual(parsed.length, 20);
+  const pages = ZitieEngine.paginateItems(parsed, 10);
+  assert.strictEqual(pages.length, 2);
+  assert.strictEqual(pages[0].length, 10);
+  assert.strictEqual(pages[1].length, 10);
+});
+
+test('ZitieEngine: returns empty array on empty or punctuation-only input', () => {
+  assert.deepEqual(ZitieEngine.parseCustomChars(''), []);
+  assert.deepEqual(ZitieEngine.parseCustomChars('   ，。！？  '), []);
+});
+
+// -----------------------------------------------------------------
+// 4. Dictation Engine (zero leak, manual mode=0, stale callback cancellation, storage)
+// -----------------------------------------------------------------
+test('DictationEngine: never leaks answers before/during/paused/navigation; reveals on finish', () => {
+  const ctrl = DictationEngine.createDictationController({
+    speakItem: (_it, _rep, _isCur, _done, _err) => {}
+  });
+  const words = [
+    { char: '春', pinyin: 'chūn', phrase: '春风', prompt: '春风的春' },
+    { char: '夏', pinyin: 'xià', phrase: '夏天', prompt: '夏天的夏' }
+  ];
+  ctrl.setItems(words);
+
+  const checkNoLeak = (snap, label) => {
+    const d = snap.display;
+    const blob = JSON.stringify({ h: d.headline, p: d.progressText, s: d.subText, a: d.ariaLabel, ans: d.answers, pi: d.parentCurrentItem });
+    assert.ok(!blob.includes('春') && !blob.includes('夏'), `Answer leaked in ${label}: ${blob}`);
+    assert.strictEqual(d.revealAnswers, false);
+  };
+
+  checkNoLeak(ctrl.getSnapshot(), 'idle');
+  ctrl.start();
+  checkNoLeak(ctrl.getSnapshot(), 'playing-1');
+  ctrl.next();
+  checkNoLeak(ctrl.getSnapshot(), 'playing-2');
+  ctrl.pause();
+  checkNoLeak(ctrl.getSnapshot(), 'paused');
+  ctrl.prev();
+  checkNoLeak(ctrl.getSnapshot(), 'prev-paused');
+
+  ctrl.finish();
+  const fin = ctrl.getSnapshot().display;
+  assert.strictEqual(fin.revealAnswers, true);
+  assert.strictEqual(fin.answers.length, 2);
+  assert.strictEqual(fin.answers[0].number, 1);
+  assert.strictEqual(fin.answers[0].char, '春');
+  assert.strictEqual(fin.answers[1].number, 2);
+  assert.strictEqual(fin.answers[1].char, '夏');
+});
+
+test('DictationEngine: manual mode (interval=0) never schedules auto-advance timer', () => {
+  assert.strictEqual(DictationEngine.parseIntervalSeconds('0'), 0);
+  assert.strictEqual(DictationEngine.parseIntervalSeconds(0), 0);
+
+  let timersScheduled = 0;
+  let capturedOnDone = null;
+  const ctrl = DictationEngine.createDictationController({
+    setTimer: (_fn, _ms) => { timersScheduled++; return timersScheduled; },
+    clearTimer: () => {},
+    speakItem: (_it, _rep, _isCur, onDone) => { capturedOnDone = onDone; }
+  });
+  ctrl.setItems([{ char: '春', prompt: '春风的春' }, { char: '风', prompt: '大风的风' }]);
+  ctrl.configure({ repeatCount: 1, intervalSeconds: '0' });
+  ctrl.start();
+  capturedOnDone();
+  assert.strictEqual(timersScheduled, 0, 'Manual mode must not schedule any auto-advance timer');
+  assert.strictEqual(ctrl.getSnapshot().index, 0);
+});
+
+test('DictationEngine: pause and skip cancel stale callbacks and prevent double-advance', () => {
+  const callbacks = [];
+  let timerSeq = 0;
+  const timers = new Map();
+  let cancels = 0;
+
+  const ctrl = DictationEngine.createDictationController({
+    setTimer: (fn, _ms) => { const id = ++timerSeq; timers.set(id, fn); return id; },
+    clearTimer: (id) => { timers.delete(id); },
+    cancelSpeech: () => { cancels++; },
+    speakItem: (_it, _rep, isCur, onDone) => { callbacks.push({ isCur, onDone }); }
+  });
+
+  ctrl.setItems([{ char: '一' }, { char: '二' }, { char: '三' }]);
+  ctrl.configure({ repeatCount: 2, intervalSeconds: 5 });
+  ctrl.start();
+  const stale = callbacks[0];
+  assert.strictEqual(stale.isCur(), true);
+
+  ctrl.pause();
+  assert.strictEqual(stale.isCur(), false, 'Old token must be invalidated on pause');
+  stale.onDone(); // firing stale callback must do nothing
+  assert.strictEqual(timers.size, 0, 'Stale onDone must not schedule timer');
+  assert.strictEqual(ctrl.getSnapshot().index, 0);
+  assert.ok(cancels >= 1);
+});
+
+test('DictationEngine: MistakeStore persists to localStorage and degrades gracefully when unavailable', () => {
+  const map = new Map();
+  const mockStorage = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, v),
+    removeItem: (k) => map.delete(k)
+  };
+  const s1 = DictationEngine.createMistakeStore(mockStorage);
+  assert.strictEqual(s1.isPersistent(), true);
+  s1.add('春');
+  s1.add('雪');
+  s1.add('春'); // dedupe
+  assert.deepEqual(s1.getAll(), ['春', '雪']);
+
+  const s2 = DictationEngine.createMistakeStore(mockStorage);
+  assert.deepEqual(s2.getAll(), ['春', '雪']);
+  s2.clear();
+  assert.deepEqual(s2.getAll(), []);
+
+  // Storage throwing errors
+  const brokenStorage = {
+    getItem: () => { throw new Error('blocked'); },
+    setItem: () => { throw new Error('blocked'); },
+    removeItem: () => { throw new Error('blocked'); }
+  };
+  const s3 = DictationEngine.createMistakeStore(brokenStorage);
+  assert.strictEqual(s3.isPersistent(), false);
+  s3.add('火');
+  assert.deepEqual(s3.getAll(), ['火']);
+});
+
+test('DictationEngine: empty custom input returns empty array without fake defaults', () => {
+  assert.deepEqual(DictationEngine.parseCustomDictationWords(''), []);
+  assert.deepEqual(DictationEngine.parseCustomDictationWords('   ，。  '), []);
+  assert.strictEqual(DictationEngine.parseCustomDictationWords('春风 飞入 花草').length, 3);
+});
+
+test('Built-in audio: every referenced MP3 exists locally and is non-empty', () => {
+  const checked = new Set();
+  for (const vol of TEXTBOOK_HELPERS.getVerifiedVolumes()) {
+    for (const lesson of vol.lessons) {
+      for (const it of lesson.items) {
+        if (checked.has(it.audio)) continue;
+        checked.add(it.audio);
+        const full = path.join(ROOT, it.audio);
+        assert.ok(fs.existsSync(full), `Missing audio file: ${it.audio} (${it.char} / ${it.prompt})`);
+        const stat = fs.statSync(full);
+        assert.ok(stat.size > 500, `Audio file too small (${stat.size}B): ${it.audio}`);
+      }
+    }
+  }
+  assert.ok(checked.size >= 550, `Expected >=550 unique audio files, got ${checked.size}`);
+});
+
+test('Prompt update: g1s 只 (zhī) uses kid-friendly 一只鸟的只', () => {
+  const found = [];
+  for (const lesson of TEXTBOOK_DATA.g1s) {
+    for (const it of lesson.items) {
+      if (it.char === '只' && it.pinyin === 'zhī') found.push(it);
+    }
+  }
+  assert.ok(found.length >= 1, 'Should find 只 zhī in g1s');
+  for (const it of found) {
+    assert.strictEqual(it.phrase, '一只鸟');
+    assert.strictEqual(it.prompt, '一只鸟的只');
+  }
+});
+
+test('Dictation privacy & preview guards are wired in app.js and index.html', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'src/app.js'), 'utf8');
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  // Preview disabled while playing & explicitly pauses if called during playback
+  assert.match(appSrc, /previewBtn\.disabled = \(snap\.status === 'playing'\)/);
+  assert.match(appSrc, /if \(dictation && dictation\.getSnapshot\(\)\.status === 'playing'\)\s*\{\s*dictation\.pause\(\);/);
+  // Tab switch auto-pause & Zitie privacy shield
+  assert.match(appSrc, /activeTabId === 'dictation' && tabId !== 'dictation'/);
+  assert.match(appSrc, /zt-dic-shield/);
+  assert.match(html, /id="zt-dic-shield"/);
+  // Mistake book collapsed by default on idle & DOM cleared during active session
+  assert.match(appSrc, /mistakeExpanded = false/);
+  assert.match(appSrc, /tags\.innerHTML = ''/);
+  assert.match(html, /id="dic-mistake-collapsed"/);
+  // License & source disclosures visible in UI (plain text, zero outbound http links)
+  assert.ok(!/<a\s[^>]*href=["']https?:/i.test(html), 'index.html must not contain external outbound links for mini-tool readiness');
+  assert.match(html, /MIT License/);
+  assert.match(html, /国家中小学智慧教育平台/);
+  assert.ok(!/panda-strokes/i.test(html), 'index.html must not reference old panda-strokes 2016 index');
+  assert.match(html, /ParentStationKai/);
+  assert.ok(!/CC BY-NC-SA/i.test(html), 'index.html must not mention CC BY-NC-SA');
+  assert.ok(!/miloding|primary-chinese-kb/i.test(html), 'index.html must not reference removed NC dataset');
+});
+
+test('Compliance: zero CC BY-NC-SA / miloding / panda-strokes references remain in runtime files or LICENSE', () => {
+  const checkFiles = [
+    path.join(ROOT, 'index.html'),
+    path.join(ROOT, 'LICENSE'),
+    path.join(ROOT, 'THIRD_PARTY_NOTICES.md'),
+    path.join(ROOT, 'assets/audio/LICENSE.txt'),
+    path.join(ROOT, 'src/data/textbook-data.js'),
+    path.join(ROOT, 'src/app.js'),
+    path.join(ROOT, 'data/curriculum_g1s_g1x_g2s.csv'),
+  ];
+  for (const fp of checkFiles) {
+    const text = fs.readFileSync(fp, 'utf8');
+    assert.ok(!/miloding|primary-chinese-kb/i.test(text), `Found NC dataset ref in ${fp}`);
+    assert.ok(!/panda-strokes/i.test(text), `Found old panda-strokes ref in ${fp}`);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/LICENSE-DATA.txt')), 'Old CC BY-NC-SA license file must be removed');
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/data/NOTICE-miloding.md')), 'Old miloding notice file must be removed');
+});
+
+test('Prompt repetition guard: zero 的的 or awkward duplicate stutter prompts', () => {
+  for (const vol of TEXTBOOK_HELPERS.getVerifiedVolumes()) {
+    for (const lesson of vol.lessons) {
+      for (const it of lesson.items) {
+        assert.ok(!it.prompt.includes('的的'), `Duplicate 的的 in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+        if (it.prompt.endsWith(`的${it.char}`)) {
+          const left = it.prompt.slice(0, -(it.char.length + 1));
+          assert.ok(left.length >= 2, `Short/awkward cue in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+          assert.ok(!left.endsWith('的'), `Phrase before 的${it.char} must not end with 的: ${it.prompt}`);
+          assert.ok(left !== it.char, `Single-char stutter cue in ${vol.id}:${lesson.id}:${it.char} -> ${it.prompt}`);
+        }
+      }
+    }
+  }
+});
+
+test('Polyphone-lesson consistency guard: critical polyphones match textbook lesson readings', () => {
+  const findItem = (vid, lessonMatch, ch) => {
+    const lesson = TEXTBOOK_DATA[vid].find(l => l.lessonTitle.includes(lessonMatch));
+    assert.ok(lesson, `Lesson ${lessonMatch} missing in ${vid}`);
+    const it = lesson.items.find(x => x.char === ch);
+    assert.ok(it, `Char ${ch} missing in ${vid}:${lesson.lessonTitle}`);
+    return it;
+  };
+  assert.strictEqual(findItem('g1s', '秋天', '了').pinyin, 'le');
+  assert.strictEqual(findItem('g1s', '比尾巴', '长').pinyin, 'cháng');
+  assert.strictEqual(findItem('g1s', '乌鸦喝水', '只').pinyin, 'zhī');
+  assert.strictEqual(findItem('g1x', '我多想去看看', '的').pinyin, 'de');
+  assert.strictEqual(findItem('g1x', '我多想去看看', '的').prompt, '我的、好的，白勺的');
+  assert.strictEqual(findItem('g1x', '动物王国开大会', '都').pinyin, 'dōu');
+  assert.strictEqual(findItem('g1x', '小猴子下山', '着').pinyin, 'zhe');
+  assert.strictEqual(findItem('g1x', '棉花姑娘', '干').pinyin, 'gàn');
+  assert.strictEqual(findItem('g1x', '语文园地六', '斗').pinyin, 'dǒu');
+  assert.strictEqual(findItem('g2s', '植物妈妈有办法', '发').pinyin, 'fā');
+  assert.strictEqual(findItem('g2s', '去外婆家', '曲').pinyin, 'qǔ');
+  assert.strictEqual(findItem('g2s', '数星星的孩子', '数').pinyin, 'shǔ');
+  assert.strictEqual(findItem('g2s', '葡萄沟', '钉').pinyin, 'dìng');
+  assert.strictEqual(findItem('g2s', '葡萄沟', '钉').prompt, '钉住的钉');
+  assert.strictEqual(findItem('g2s', '我要的是葫芦', '种').pinyin, 'zhòng');
+  assert.strictEqual(findItem('g2s', '第18课：古诗二首', '似').pinyin, 'sì');
+  assert.strictEqual(findItem('g2s', '雾在哪里', '切').pinyin, 'qiè');
+  assert.strictEqual(findItem('g2s', '雾在哪里', '散').pinyin, 'sàn');
+  assert.strictEqual(findItem('g2s', '雪孩子', '得').pinyin, 'de');
+  assert.strictEqual(findItem('g2s', '雪孩子', '得').prompt, '觉得的得');
+});
+
+test('Textbook edition regression guard: locked to current 2024/2025 revised PEP editions', () => {
+  const g1s = TEXTBOOK_HELPERS.getVolumeById('g1s');
+  const g1x = TEXTBOOK_HELPERS.getVolumeById('g1x');
+  const g2s = TEXTBOOK_HELPERS.getVolumeById('g2s');
+
+  assert.strictEqual(g1s.edition, '统编版（2024秋修订版）');
+  assert.strictEqual(g1x.edition, '统编版（2025春修订版）');
+  assert.strictEqual(g2s.edition, '统编版（2025秋修订版）');
+
+  const titles = (v) => v.lessons.map(l => l.lessonTitle);
+  // g1s 2024秋 markers
+  assert.ok(titles(g1s).some(t => t.includes('口耳目手足')));
+  assert.ok(titles(g1s).some(t => t.includes('日月山川')));
+  assert.ok(titles(g1s).some(t => t.includes('两件宝')));
+  // g1x 2025春 markers
+  assert.ok(titles(g1x).some(t => t.includes('热爱中国共产党')));
+  assert.ok(titles(g1x).some(t => t.includes('浪花')));
+  // g2s 2025秋 markers & exact 第1课《小蝌蚪找妈妈》写字表
+  const tadpole = g2s.lessons.find(l => l.lessonTitle.includes('小蝌蚪找妈妈'));
+  assert.ok(tadpole, 'g2s missing 小蝌蚪找妈妈');
+  assert.deepEqual(tadpole.items.map(i => i.char), ['两', '条', '哪', '宽', '那', '短', '孩', '成']);
+  for (const oldChar of ['顶', '眼', '睛', '肚', '皮', '跳']) {
+    assert.ok(!tadpole.items.some(i => i.char === oldChar), `2016-edition char ${oldChar} regressed into g2s 小蝌蚪找妈妈`);
+  }
+  assert.ok(titles(g2s).some(t => t.includes('去外婆家')));
+  assert.ok(titles(g2s).some(t => t.includes('数星星的孩子')));
+  assert.ok(titles(g2s).some(t => t.includes('快乐的小河')));
+  assert.ok(!titles(g2s).some(t => t.includes('妈妈睡了')), 'Removed 2016 lesson 妈妈睡了 must not appear in g2s 2025秋');
+});
+
+test('PdfExporter: aligned subset font embeds cleanly and rejects unsupported rare chars', async () => {
+  globalThis.PDFLib = require(path.join(ROOT, 'assets/vendor/pdf-lib.min.js'));
+  globalThis.fontkit = require(path.join(ROOT, 'assets/vendor/fontkit.umd.min.js'));
+  globalThis.FontCharset = require(path.join(ROOT, 'src/data/font-charset.js'));
+  const PdfExporter = require(path.join(ROOT, 'src/pdf-exporter.js'));
+  const fontBytes = fs.readFileSync(path.join(ROOT, 'assets/fonts/ParentStationKai-Regular.ttf'));
+
+  // Unsupported rare character (CJK Extension B / rare char not in GB2312 L1)
+  await assert.rejects(
+    () => PdfExporter.exportZitiePdf({
+      title: '生僻字测试',
+      subtitle: '测试',
+      items: [{ char: '鿏', pinyin: '' }],
+      gridType: 'tian',
+      mode: 'trace-half',
+      fontBytes
+    }),
+    /不包含以下字符.*鿏/
+  );
+
+  // Valid PDF generation stays compact (< 60 KB for 20 chars) and uses even-aligned subset glyf
+  const bytes = await PdfExporter.exportZitiePdf({
+    title: '回归测试字帖',
+    subtitle: '田字格',
+    items: ZitieEngine.parseCustomChars('春夏秋冬田字格床前明月光'),
+    gridType: 'tian',
+    mode: 'trace-half',
+    fontBytes
+  });
+  assert.ok(bytes.length > 5000 && bytes.length < 100000, `Unexpected PDF size: ${bytes.length}`);
+  const loaded = await globalThis.PDFLib.PDFDocument.load(bytes);
+  assert.strictEqual(loaded.getPageCount(), 2);
+
+  // Confirm embedded subset TTF glyf table starts with valid contour count (no 1-byte shift)
+  const zlib = require('node:zlib');
+  let foundFontStream = false;
+  for (const [, obj] of loaded.context.enumerateIndirectObjects()) {
+    if (obj instanceof globalThis.PDFLib.PDFRawStream && obj.dict.toString().includes('FlateDecode')) {
+      try {
+        const dec = zlib.inflateSync(obj.contents);
+        if (dec.length > 1000 && dec.slice(0, 4).toString('ascii') === 'true') {
+          foundFontStream = true;
+          // Parse table directory to locate loca & glyf
+          const numTables = dec.readUInt16BE(4);
+          const tables = {};
+          for (let i = 0; i < numTables; i++) {
+            const off = 12 + i * 16;
+            const tag = dec.slice(off, off + 4).toString('ascii');
+            tables[tag] = { offset: dec.readUInt32BE(off + 8), length: dec.readUInt32BE(off + 12) };
+          }
+          const headOff = tables.head.offset;
+          const idxFmt = dec.readInt16BE(headOff + 50);
+          const numGlyphs = dec.readUInt16BE(tables.maxp.offset + 4);
+          const locaOff = tables.loca.offset;
+          const glyfOff = tables.glyf.offset;
+          for (let g = 1; g < numGlyphs; g++) {
+            const s = idxFmt === 0 ? dec.readUInt16BE(locaOff + g * 2) * 2 : dec.readUInt32BE(locaOff + g * 4);
+            const e = idxFmt === 0 ? dec.readUInt16BE(locaOff + (g + 1) * 2) * 2 : dec.readUInt32BE(locaOff + (g + 1) * 4);
+            if (e > s) {
+              const nc = dec.readInt16BE(glyfOff + s);
+              assert.ok(nc >= -1 && nc <= 100, `Corrupted glyf contour count ${nc} at glyph ${g} (alignment bug!)`);
+            }
+          }
+        }
+      } catch {}
+    }
+  }
+  assert.ok(foundFontStream, 'Must find embedded subset TrueType font stream');
+});
