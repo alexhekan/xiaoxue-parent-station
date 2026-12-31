@@ -3816,10 +3816,10 @@
           },
           {
             "char": "钉",
-            "pinyin": "dīng",
-            "phrase": "钉子",
-            "prompt": "钉子的钉",
-            "audio": "assets/audio/c_97517644c0.mp3"
+            "pinyin": "dìng",
+            "phrase": "钉住",
+            "prompt": "钉住的钉",
+            "audio": "assets/audio/c_0e1926b69e.mp3"
           },
           {
             "char": "味",
@@ -4542,10 +4542,10 @@
           },
           {
             "char": "得",
-            "pinyin": "dé",
-            "phrase": "得到",
-            "prompt": "得到的得",
-            "audio": "assets/audio/c_f456dda387.mp3"
+            "pinyin": "de",
+            "phrase": "觉得",
+            "prompt": "觉得的得",
+            "audio": "assets/audio/c_d8748d87d5.mp3"
           },
           {
             "char": "闭",

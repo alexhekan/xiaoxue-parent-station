@@ -447,11 +447,14 @@ test('Polyphone-lesson consistency guard: critical polyphones match textbook les
   assert.strictEqual(findItem('g2s', '植物妈妈有办法', '发').pinyin, 'fā');
   assert.strictEqual(findItem('g2s', '去外婆家', '曲').pinyin, 'qǔ');
   assert.strictEqual(findItem('g2s', '数星星的孩子', '数').pinyin, 'shǔ');
+  assert.strictEqual(findItem('g2s', '葡萄沟', '钉').pinyin, 'dìng');
+  assert.strictEqual(findItem('g2s', '葡萄沟', '钉').prompt, '钉住的钉');
   assert.strictEqual(findItem('g2s', '我要的是葫芦', '种').pinyin, 'zhòng');
   assert.strictEqual(findItem('g2s', '第18课：古诗二首', '似').pinyin, 'sì');
   assert.strictEqual(findItem('g2s', '雾在哪里', '切').pinyin, 'qiè');
   assert.strictEqual(findItem('g2s', '雾在哪里', '散').pinyin, 'sàn');
-  assert.strictEqual(findItem('g2s', '雪孩子', '得').pinyin, 'dé');
+  assert.strictEqual(findItem('g2s', '雪孩子', '得').pinyin, 'de');
+  assert.strictEqual(findItem('g2s', '雪孩子', '得').prompt, '觉得的得');
 });
 
 test('Textbook edition regression guard: locked to current 2024/2025 revised PEP editions', () => {
