@@ -89,7 +89,7 @@
     sel.innerHTML = '';
 
     var verifiedGroup = document.createElement('optgroup');
-    verifiedGroup.label = '已核对册次';
+    verifiedGroup.label = '已转录册次（待人工抽检）';
     var soonGroup = document.createElement('optgroup');
     soonGroup.label = '筹备中（暂未录入）';
 
@@ -152,7 +152,7 @@
     var summary = TEXTBOOK_HELPERS.getSummary();
     var volId = $('zt-grade').value;
     var vol = TEXTBOOK_HELPERS.getVolumeById(volId);
-    var left = '<span><span class="badge badge-verified">已核对 ' + summary.verifiedVolumes + ' / ' + summary.totalVolumes + ' 册</span> '
+    var left = '<span><span class="badge badge-verified">已转录 ' + summary.verifiedVolumes + ' / ' + summary.totalVolumes + ' 册（待人工抽检）</span> '
       + '共 ' + summary.totalLessons + ' 课/园地 · 写字表 ' + summary.totalWritingChars + ' 字'
       + (summary.totalRecognitionChars ? ' + 会认字 ' + summary.totalRecognitionChars + ' 字' : '')
       + ' · 其余册次筹备中</span>';
@@ -230,7 +230,7 @@
       empty.innerHTML = '<div class="empty-state">'
         + (grade === 'custom'
           ? '请输入需要练习的汉字。输入为空时不会使用默认汉字替代。'
-          : '该册教材正在筹备中，请先选择已核对的册次或切换为「自定义汉字」。')
+          : '该册教材正在筹备中，请先选择已转录的册次或切换为「自定义汉字」。')
         + '</div>';
       pagesContainer.appendChild(empty);
       return;
