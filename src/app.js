@@ -6,8 +6,11 @@
   var currentMathProblems = [];
   var currentMathMeta = null;
   var currentZitieContext = { title: '', subtitle: '', items: [] };
+  var currentDicContext = { volumeId: '', volumeLabel: '', lessonId: '', lessonTitle: '' };
+  var mistakeZitieItems = null;
   var currentAudioEl = null;
-  var mistakeStore = DictationEngine.createMistakeStore();
+  var storageAdapter = (typeof window !== 'undefined' && window.XhsBridge) ? XhsBridge.createStorageAdapter() : null;
+  var mistakeStore = DictationEngine.createMistakeStore(undefined, storageAdapter);
   var dictation = null;
   var mistakeExpanded = false;
   var previewToken = 0;
@@ -166,6 +169,7 @@
   // 3. 生字帖模块
   // ----------------------------------------------------
   function onGradeChange() {
+    mistakeZitieItems = null;
     var grade = $('zt-grade').value;
     var customWrap = $('zt-custom-wrap');
     if (grade === 'custom') {
@@ -204,9 +208,16 @@
 
     if (grade === 'custom') {
       var raw = $('zt-custom-text').value;
-      items = ZitieEngine.parseCustomChars(raw);
-      title = '自定义汉字练字帖';
-      subtitle = items.length > 0 ? ('共 ' + items.length + ' 个汉字 · 自动分页排版') : '';
+      if (mistakeZitieItems && mistakeZitieItems.length > 0 && raw.trim() === mistakeZitieItems.map(function (m) { return m.char; }).join(' ')) {
+        items = mistakeZitieItems.slice();
+        title = '错字专练 A4 字帖';
+        subtitle = '周末巩固专练 · 共 ' + items.length + ' 个错字（含拼音）';
+      } else {
+        mistakeZitieItems = null;
+        items = ZitieEngine.parseCustomChars(raw);
+        title = '自定义汉字练字帖';
+        subtitle = items.length > 0 ? ('共 ' + items.length + ' 个汉字 · 自动分页排版') : '';
+      }
     } else {
       var vol = TEXTBOOK_HELPERS.getVolumeById(grade);
       var lessons = TEXTBOOK_HELPERS.getLessonsByVolume(grade);
@@ -345,6 +356,75 @@
   }
   window.handleExportZitiePdf = handleExportZitiePdf;
 
+  function openImagePreviewModal(title, images) {
+    var titleEl = $('img-preview-title');
+    if (titleEl) {
+      var span = titleEl.querySelector('span');
+      if (span) span.textContent = title;
+    }
+    var list = $('img-preview-list');
+    list.innerHTML = '';
+    images.forEach(function (imgInfo) {
+      var item = document.createElement('div');
+      item.className = 'img-preview-item';
+      var img = document.createElement('img');
+      img.src = imgInfo.dataUrl;
+      img.alt = title + ' 第 ' + imgInfo.pageNum + ' 页';
+      var meta = document.createElement('div');
+      meta.className = 'flex-between text-xs text-muted';
+      meta.innerHTML = '<span>第 ' + imgInfo.pageNum + ' / ' + imgInfo.totalPages + ' 页（' + imgInfo.width + '×' + imgInfo.height + ' px · 200 DPI）</span>';
+      var dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.className = 'btn btn-secondary';
+      dlBtn.style.padding = '4px 10px';
+      dlBtn.style.fontSize = '12px';
+      dlBtn.textContent = '下载 PNG';
+      dlBtn.onclick = function () {
+        var a = document.createElement('a');
+        a.href = imgInfo.dataUrl;
+        a.download = imgInfo.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+      meta.appendChild(dlBtn);
+      item.appendChild(img);
+      item.appendChild(meta);
+      list.appendChild(item);
+    });
+    $('imagePreviewModal').classList.remove('hidden');
+  }
+
+  async function handleExportZitieImage() {
+    if (!currentZitieContext.items || currentZitieContext.items.length === 0) {
+      showNotice('zt-status-msg', '当前没有可导出的汉字，请先选择课程或输入汉字。', 'warn');
+      return;
+    }
+    if (!window.ImageExporter) {
+      showNotice('zt-status-msg', '高清图片引擎未加载，请刷新页面后重试。', 'error');
+      return;
+    }
+    var btn = $('zt-export-img');
+    if (btn) btn.disabled = true;
+    showNotice('zt-status-msg', '正在本地生成 200 DPI 高清 A4 字帖图片...', 'info');
+    try {
+      var imgs = await ImageExporter.exportZitieImages({
+        title: currentZitieContext.title,
+        subtitle: currentZitieContext.subtitle,
+        items: currentZitieContext.items,
+        gridType: $('zt-grid-type').value,
+        mode: $('zt-mode').value
+      });
+      openImagePreviewModal('高清 A4 生字帖（手机长按保存）', imgs);
+      showNotice('zt-status-msg', '已生成 ' + imgs.length + ' 张 200 DPI 高清 A4 图片（1654×2339 px），手机端可长按保存直接打印。', 'success');
+    } catch (e) {
+      showNotice('zt-status-msg', e.message || '生成高清图片失败。', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.handleExportZitieImage = handleExportZitieImage;
+
   // ----------------------------------------------------
   // 4. 口算练习模块
   // ----------------------------------------------------
@@ -472,6 +552,48 @@
     }
   }
   window.handleExportMathAnswersPdf = handleExportMathAnswersPdf;
+
+  async function handleExportMathQuestionsImage() {
+    if (currentMathProblems.length === 0 || !window.ImageExporter) return;
+    var btn = $('math-export-q-img');
+    if (btn) btn.disabled = true;
+    showNotice('math-status-msg', '正在本地生成 200 DPI 高清口算练习题 A4 图片...', 'info');
+    try {
+      var imgs = await ImageExporter.exportMathQuestionsImages({
+        title: '口算练习：' + currentMathMeta.label + '（' + currentMathProblems.length + '题）',
+        subtitle: currentMathMeta.desc + '（学生用，不含答案）',
+        problems: currentMathProblems,
+        columns: currentMathMeta.columns
+      });
+      openImagePreviewModal('高清 A4 口算练习题（不含答案）', imgs);
+      showNotice('math-status-msg', '已生成 ' + imgs.length + ' 张口算练习题高清 A4 图片（手机长按保存直接打印）。', 'success');
+    } catch (e) {
+      showNotice('math-status-msg', e.message || '生成高清图片失败。', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.handleExportMathQuestionsImage = handleExportMathQuestionsImage;
+
+  async function handleExportMathAnswersImage() {
+    if (currentMathProblems.length === 0 || !window.ImageExporter) return;
+    var btn = $('math-export-a-img');
+    if (btn) btn.disabled = true;
+    showNotice('math-status-msg', '正在本地生成 200 DPI 高清口算答案卡 A4 图片...', 'info');
+    try {
+      var imgs = await ImageExporter.exportMathAnswersImages({
+        title: '口算答案卡：' + currentMathMeta.label + '（' + currentMathProblems.length + '题）',
+        problems: currentMathProblems
+      });
+      openImagePreviewModal('高清 A4 口算参考答案卡', imgs);
+      showNotice('math-status-msg', '已生成 ' + imgs.length + ' 张独立答案卡高清 A4 图片（手机长按保存）。', 'success');
+    } catch (e) {
+      showNotice('math-status-msg', e.message || '生成高清图片失败。', 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.handleExportMathAnswersImage = handleExportMathAnswersImage;
 
   // ----------------------------------------------------
   // 5. 音频播放与报听写助手
@@ -773,8 +895,22 @@
           + '</span>'
           + '<input type="checkbox" ' + (checked ? 'checked' : '') + ' aria-label="标记第' + ans.number + '题为错词">';
         row.querySelector('input').addEventListener('change', function (ev) {
-          if (ev.target.checked) mistakeStore.add(ans.char);
-          else mistakeStore.remove(ans.char);
+          if (ev.target.checked) {
+            var fullItem = dictation.getItems()[ans.number - 1] || ans;
+            mistakeStore.add({
+              char: fullItem.char,
+              pinyin: fullItem.pinyin || '',
+              phrase: fullItem.phrase || '',
+              prompt: fullItem.prompt || fullItem.char,
+              audio: fullItem.audio || '',
+              volumeId: currentDicContext.volumeId || '',
+              volumeLabel: currentDicContext.volumeLabel || '',
+              lessonId: currentDicContext.lessonId || '',
+              lessonTitle: currentDicContext.lessonTitle || ''
+            });
+          } else {
+            mistakeStore.remove(ans.char);
+          }
           row.classList.toggle('is-mistake', ev.target.checked);
           renderMistakeBox(snap);
         });
@@ -841,25 +977,62 @@
     if (collapseBtn) collapseBtn.classList.toggle('hidden', snap.status === 'finished');
     countEl.textContent = String(list.length);
     var storageNote = $('dic-mistake-storage-note');
-    storageNote.classList.toggle('hidden', mistakeStore.isPersistent());
+    var warn = mistakeStore.getWarning ? mistakeStore.getWarning() : '';
+    if (!mistakeStore.isPersistent() || warn) {
+      storageNote.textContent = warn || '当前环境禁用本地存储，错字仅在本次页面有效。';
+      storageNote.classList.remove('hidden');
+    } else if (mistakeStore.getBackend && mistakeStore.getBackend() === 'xhs') {
+      storageNote.textContent = '已启用小红书小工具官方存储持久保存错字本。';
+      storageNote.classList.remove('hidden');
+    } else {
+      storageNote.classList.add('hidden');
+    }
 
+    var records = mistakeStore.getRecords ? mistakeStore.getRecords() : list.map(function (w) { return { char: w, wrongCount: 1, lastWrongDate: '' }; });
     tags.innerHTML = '';
-    list.forEach(function (w) {
-      var tag = document.createElement('span');
-      tag.className = 'mistake-tag';
-      var text = document.createElement('span');
-      text.textContent = w;
+    records.forEach(function (rec) {
+      var card = document.createElement('div');
+      card.className = 'mistake-card';
+
+      var top = document.createElement('div');
+      top.className = 'mistake-card-top';
+      var chSpan = document.createElement('span');
+      chSpan.className = 'mistake-card-char kaiti-font';
+      chSpan.textContent = rec.char;
+      var pySpan = document.createElement('span');
+      pySpan.className = 'mono text-xs text-muted';
+      pySpan.textContent = rec.pinyin || '';
+      top.appendChild(chSpan);
+      top.appendChild(pySpan);
+
+      var meta = document.createElement('div');
+      meta.className = 'mistake-card-meta';
+      var parts = [];
+      if (rec.phrase) parts.push('组词：' + rec.phrase);
+      if (rec.volumeLabel || rec.lessonTitle) {
+        parts.push((rec.volumeLabel ? rec.volumeLabel + ' ' : '') + (rec.lessonTitle || ''));
+      }
+      parts.push('错 ' + (rec.wrongCount || 1) + ' 次' + (rec.lastWrongDate ? ' · ' + rec.lastWrongDate : ''));
+      meta.textContent = parts.join('\n');
+      meta.style.whiteSpace = 'pre-line';
+
+      var actions = document.createElement('div');
+      actions.className = 'mistake-card-actions';
       var rm = document.createElement('button');
       rm.type = 'button';
-      rm.textContent = '×';
-      rm.setAttribute('aria-label', '移除错词 ' + w);
+      rm.className = 'mistake-mastered-btn';
+      rm.textContent = '已掌握 · 移除';
+      rm.setAttribute('aria-label', '标记已掌握并移除 ' + rec.char);
       rm.onclick = function () {
-        mistakeStore.remove(w);
+        mistakeStore.remove(rec.char);
         renderDictationUI(dictation.getSnapshot());
       };
-      tag.appendChild(text);
-      tag.appendChild(rm);
-      tags.appendChild(tag);
+      actions.appendChild(rm);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(actions);
+      tags.appendChild(card);
     });
   }
 
@@ -892,11 +1065,19 @@
     var g = $('dic-grade').value;
     var items = [];
     if (g === 'custom') {
+      currentDicContext = { volumeId: 'custom', volumeLabel: '自定义', lessonId: 'custom', lessonTitle: '自定义听写' };
       items = DictationEngine.parseCustomDictationWords($('dic-custom-words').value);
     } else {
+      var vol = TEXTBOOK_HELPERS.getVolumeById(g);
       var lessons = TEXTBOOK_HELPERS.getLessonsByVolume(g);
       var idx = Number.parseInt($('dic-lesson').value, 10);
       var cur = Number.isNaN(idx) ? lessons[0] : (lessons[idx] || lessons[0]);
+      currentDicContext = {
+        volumeId: vol ? vol.id : g,
+        volumeLabel: vol ? vol.label : '',
+        lessonId: cur ? cur.id : '',
+        lessonTitle: cur ? cur.lessonTitle : ''
+      };
       items = cur ? cur.items.slice() : [];
     }
     dictation.configure({
@@ -963,20 +1144,87 @@
 
   function clearAllMistakes() {
     mistakeStore.clear();
+    var aiBox = $('dic-ai-story-box');
+    if (aiBox) { aiBox.classList.add('hidden'); aiBox.textContent = ''; }
     renderDictationUI(dictation.getSnapshot());
   }
   window.clearAllMistakes = clearAllMistakes;
 
   function exportMistakeToZitie() {
-    var list = mistakeStore.getAll();
-    if (list.length === 0) return;
+    var records = mistakeStore.getRecords ? mistakeStore.getRecords() : [];
+    if (records.length === 0) return;
+    mistakeZitieItems = records.map(function (r) {
+      return { char: r.char, pinyin: r.pinyin || '', phrase: r.phrase || '', prompt: r.prompt || r.char };
+    });
     switchTab('zitie');
     $('zt-grade').value = 'custom';
-    onGradeChange();
-    $('zt-custom-text').value = list.join(' ');
+    $('zt-custom-wrap').classList.remove('hidden');
+    populateLessonSelect('custom', 'zt-lesson');
+    $('zt-custom-text').value = records.map(function (r) { return r.char; }).join(' ');
     renderZitie();
   }
   window.exportMistakeToZitie = exportMistakeToZitie;
+
+  function startMistakeRetest() {
+    var records = mistakeStore.getRecords ? mistakeStore.getRecords() : [];
+    if (records.length === 0) return;
+    mistakeExpanded = false;
+    var aiBox = $('dic-ai-story-box');
+    if (aiBox) { aiBox.classList.add('hidden'); aiBox.textContent = ''; }
+    currentDicContext = { volumeId: 'mistake', volumeLabel: '错字本', lessonId: 'retest', lessonTitle: '专项复测' };
+    var retestItems = records.map(function (r) {
+      return {
+        char: r.char,
+        pinyin: r.pinyin || '',
+        phrase: r.phrase || '',
+        prompt: r.prompt || r.char,
+        audio: r.audio || ''
+      };
+    });
+    dictation.configure({
+      repeatCount: $('dic-repeat').value,
+      intervalSeconds: $('dic-interval').value
+    });
+    dictation.setItems(retestItems);
+    $('dic-status-sub').textContent = '错字专项复测共 ' + retestItems.length + ' 题已就绪，点击「开始报听写」';
+  }
+  window.startMistakeRetest = startMistakeRetest;
+
+  async function generateMistakeAiStory() {
+    var box = $('dic-ai-story-box');
+    var btn = $('dic-ai-story-btn');
+    if (!box) return;
+    if (!window.XhsBridge) {
+      box.textContent = '该功能在小红书小工具内免费可用';
+      box.classList.remove('hidden');
+      return;
+    }
+    var words = mistakeStore.getAll();
+    if (btn) btn.disabled = true;
+    box.textContent = '正在尝试生成情景小短文...';
+    box.classList.remove('hidden');
+    try {
+      var res = await XhsBridge.generateMistakeStory(words);
+      if (res.ok) {
+        box.innerHTML = '<b>错字情景小短文（' + escapeHtml(res.words.join('、')) + '）：</b><div style="margin-top:4px;">'
+          + escapeHtml(res.story) + '</div><div class="text-xs text-muted" style="margin-top:4px;">'
+          + escapeHtml(res.note) + '</div>';
+      } else {
+        box.textContent = res.message || XhsBridge.FALLBACK_AI_MSG;
+      }
+    } catch (_e) {
+      box.textContent = XhsBridge.FALLBACK_AI_MSG;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  window.generateMistakeAiStory = generateMistakeAiStory;
+
+  function handleRewardAuthor() {
+    if (!window.XhsBridge) return;
+    XhsBridge.triggerReward();
+  }
+  window.handleRewardAuthor = handleRewardAuthor;
 
   // ----------------------------------------------------
   // 6. 数学概念具象化实验室
@@ -1084,6 +1332,16 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (window.LocalIcons) LocalIcons.renderIcons();
 
+    if (window.XhsBridge) {
+      if (XhsBridge.isXhsEnv()) {
+        document.body.classList.add('xhs-env');
+      }
+      if (XhsBridge.hasReward()) {
+        var rewardBox = $('xhs-reward-box');
+        if (rewardBox) rewardBox.classList.remove('hidden');
+      }
+    }
+
     dictation = DictationEngine.createDictationController({
       speakItem: speakItemWithFallback,
       cancelSpeech: stopAllAudio,
@@ -1100,5 +1358,11 @@
     updateClockFromSlider();
     updateFraction();
     solveJiTu();
+
+    if (mistakeStore.hydrateAsync) {
+      mistakeStore.hydrateAsync().then(function () {
+        if (dictation) renderMistakeBox(dictation.getSnapshot());
+      });
+    }
   });
 })();

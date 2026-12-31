@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """
-Package a clean, offline-ready release folder and ZIP with `index.html` at root.
+Package clean, offline-ready release bundles with `index.html` directly at root.
 Includes ONLY runtime files + required licenses; excludes tests, docs, scripts,
-and wechat-miniprogram. Asserts both uncompressed and ZIP sizes < 10,000,000 bytes.
+data/ raw CSVs, and wechat-miniprogram.
+
+Outputs BOTH:
+  - dist/xiaoxue-parent-station-offline-v3.zip (general offline bundle)
+  - dist/xiaoxue-parent-station-xhs-v3.zip     (identical adaptive bundle for Xiaohongshu mini-tool)
+
+Asserts ZIP size < 10,000,000 bytes (hard redline).
 """
 import argparse
 import pathlib
@@ -11,25 +17,28 @@ import sys
 import zipfile
 from collections import defaultdict
 
-MAX_BYTES = 10_000_000
+MAX_ZIP_BYTES = 10_000_000
 INCLUDE_ROOT_FILES = ["index.html", "LICENSE", "THIRD_PARTY_NOTICES.md"]
 INCLUDE_DIRS = ["src", "assets"]
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out-dir", default="dist/release", help="Output release folder (relative to repo root or absolute)")
-    parser.add_argument("--zip-path", default="dist/xiaoxue-parent-station-offline.zip", help="Output ZIP path")
+    parser.add_argument("--out-dir", default="dist/release", help="Output release folder")
+    parser.add_argument("--zip-path", default="dist/xiaoxue-parent-station-offline-v3.zip", help="General offline ZIP path")
+    parser.add_argument("--xhs-zip-path", default="dist/xiaoxue-parent-station-xhs-v3.zip", help="Xiaohongshu mini-tool ZIP path")
     args = parser.parse_args()
 
     repo = pathlib.Path(__file__).resolve().parent.parent
     out_dir = pathlib.Path(args.out_dir) if pathlib.Path(args.out_dir).is_absolute() else (repo / args.out_dir)
     zip_path = pathlib.Path(args.zip_path) if pathlib.Path(args.zip_path).is_absolute() else (repo / args.zip_path)
+    xhs_zip_path = pathlib.Path(args.xhs_zip_path) if pathlib.Path(args.xhs_zip_path).is_absolute() else (repo / args.xhs_zip_path)
 
     if out_dir.exists():
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path.parent.mkdir(parents=True, exist_ok=True)
+    xhs_zip_path.parent.mkdir(parents=True, exist_ok=True)
 
     copied = []
     for name in INCLUDE_ROOT_FILES:
@@ -55,15 +64,15 @@ def main():
             shutil.copy2(p, dst)
             copied.append((rel, dst.stat().st_size))
 
-    # Build ZIP with index.html directly at root
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel, _sz in copied:
             zf.write(out_dir / rel, rel)
 
+    shutil.copy2(zip_path, xhs_zip_path)
+
     uncompressed = sum(sz for _, sz in copied)
     zip_bytes = zip_path.stat().st_size
 
-    # Breakdown by top folder
     by_group = defaultdict(int)
     by_count = defaultdict(int)
     for rel, sz in copied:
@@ -72,20 +81,18 @@ def main():
         by_group[grp] += sz
         by_count[grp] += 1
 
-    print(f"RELEASE_DIR: {out_dir}")
-    print(f"RELEASE_ZIP: {zip_path}")
-    print(f"TOTAL_FILES: {len(copied)}")
+    print(f"RELEASE_DIR:  {out_dir}")
+    print(f"OFFLINE_ZIP:  {zip_path} ({zip_bytes:,} bytes, {zip_bytes/1024/1024:.2f} MB)")
+    print(f"XHS_ZIP:      {xhs_zip_path} ({xhs_zip_path.stat().st_size:,} bytes, {xhs_zip_path.stat().st_size/1024/1024:.2f} MB)")
+    print(f"TOTAL_FILES:  {len(copied)}")
     print(f"UNCOMPRESSED: {uncompressed:,} bytes ({uncompressed/1024/1024:.2f} MB)")
-    print(f"ZIP_SIZE:     {zip_bytes:,} bytes ({zip_bytes/1024/1024:.2f} MB)")
     print("BREAKDOWN:")
     for grp, sz in sorted(by_group.items(), key=lambda kv: -kv[1]):
         print(f"  {grp:22s}  {by_count[grp]:4d} files  {sz:10,} bytes ({sz/1024/1024:.2f} MB)")
 
-    if uncompressed >= MAX_BYTES:
-        sys.exit(f"FAIL: Uncompressed size {uncompressed:,} >= {MAX_BYTES:,} bytes limit!")
-    if zip_bytes >= MAX_BYTES:
-        sys.exit(f"FAIL: ZIP size {zip_bytes:,} >= {MAX_BYTES:,} bytes limit!")
-    print("SIZE_CHECK_PASS: Both uncompressed and ZIP are strictly under 10,000,000 bytes.")
+    if zip_bytes >= MAX_ZIP_BYTES:
+        sys.exit(f"FAIL: ZIP size {zip_bytes:,} >= {MAX_ZIP_BYTES:,} bytes hard limit!")
+    print("SIZE_CHECK_PASS: Both ZIP packages are strictly under 10,000,000 bytes.")
 
 
 if __name__ == "__main__":

@@ -153,35 +153,46 @@
 
   function drawHeader(page, font, rgb, title, subtitle, rightLines) {
     var yTitle = A4_H - MARGIN_TOP - 18;
+    var maxTitleW = A4_W - MARGIN_X * 2;
+    var titleSize = 15.5;
+    while (titleSize > 11 && font.widthOfTextAtSize(title, titleSize) > maxTitleW) {
+      titleSize -= 0.5;
+    }
     page.drawText(title, {
       x: MARGIN_X,
       y: yTitle,
-      size: 16,
+      size: titleSize,
       font: font,
       color: rgb(0.06, 0.09, 0.16)
     });
+
+    // Put subtitle (left) and rightLines (right) cleanly on row 2 below title so long titles never collide
+    var yRow2 = yTitle - 18;
     if (subtitle) {
       page.drawText(subtitle, {
         x: MARGIN_X,
-        y: yTitle - 16,
-        size: 9,
+        y: yRow2,
+        size: 8.8,
         font: font,
         color: rgb(0.39, 0.45, 0.55)
       });
     }
+    var rightBottom = yRow2;
     if (Array.isArray(rightLines) && rightLines.length > 0) {
-      var rx = A4_W - MARGIN_X - 180;
       rightLines.forEach(function (line, i) {
+        var lw = font.widthOfTextAtSize(line, 8.8);
+        var ly = yRow2 - i * 13;
         page.drawText(line, {
-          x: rx,
-          y: yTitle - i * 14,
-          size: 9,
+          x: A4_W - MARGIN_X - lw,
+          y: ly,
+          size: 8.8,
           font: font,
           color: rgb(0.28, 0.33, 0.41)
         });
+        if (ly < rightBottom) rightBottom = ly;
       });
     }
-    var lineY = yTitle - 26;
+    var lineY = Math.min(yRow2, rightBottom) - 10;
     page.drawLine({
       start: { x: MARGIN_X, y: lineY },
       end: { x: A4_W - MARGIN_X, y: lineY },

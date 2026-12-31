@@ -8,17 +8,17 @@ const { TEXTBOOK_VOLUMES, TEXTBOOK_DATA, TEXTBOOK_HELPERS } = require(path.join(
 const MathEngine = require(path.join(ROOT, 'src/math-engine.js'));
 const ZitieEngine = require(path.join(ROOT, 'src/zitie-engine.js'));
 const DictationEngine = require(path.join(ROOT, 'src/dictation-engine.js'));
+const XhsBridge = require(path.join(ROOT, 'src/xhs-bridge.js'));
+const ImageExporter = require(path.join(ROOT, 'src/image-exporter.js'));
 
 // -----------------------------------------------------------------
 // 1. Textbook Data Integrity & Shared Source
 // -----------------------------------------------------------------
 test('TEXTBOOK_DATA: verified volumes have complete 1:1 char/pinyin/phrase/prompt/audio fields', () => {
   const verified = TEXTBOOK_HELPERS.getVerifiedVolumes();
-  assert.ok(verified.length >= 3, 'Should have at least g1s, g1x, g2s verified');
+  assert.ok(verified.length >= 6, 'Should have g1s-g3x (6 volumes) transcribed');
   const ids = verified.map(v => v.id);
-  assert.ok(ids.includes('g1s'));
-  assert.ok(ids.includes('g1x'));
-  assert.ok(ids.includes('g2s'));
+  for (const v of ['g1s', 'g1x', 'g2s', 'g2x', 'g3s', 'g3x']) assert.ok(ids.includes(v), `Missing ${v}`);
 
   verified.forEach(vol => {
     assert.ok(vol.edition, `${vol.id} missing edition`);
@@ -400,7 +400,7 @@ test('Compliance: zero CC BY-NC-SA / miloding / panda-strokes references remain 
     path.join(ROOT, 'assets/audio/LICENSE.txt'),
     path.join(ROOT, 'src/data/textbook-data.js'),
     path.join(ROOT, 'src/app.js'),
-    path.join(ROOT, 'data/curriculum_g1s_g1x_g2s.csv'),
+    path.join(ROOT, 'data/curriculum_g1s_g3x.csv'),
   ];
   for (const fp of checkFiles) {
     const text = fs.readFileSync(fp, 'utf8');
@@ -455,16 +455,41 @@ test('Polyphone-lesson consistency guard: critical polyphones match textbook les
   assert.strictEqual(findItem('g2s', '雾在哪里', '散').pinyin, 'sàn');
   assert.strictEqual(findItem('g2s', '雪孩子', '得').pinyin, 'de');
   assert.strictEqual(findItem('g2s', '雪孩子', '得').prompt, '觉得的得');
+  // v3.0 g2x / g3s / g3x critical polyphones
+  assert.strictEqual(findItem('g2x', '枫树上的喜鹊', '教').pinyin, 'jiāo');
+  assert.strictEqual(findItem('g2x', '彩色的梦', '结').pinyin, 'jiē');
+  assert.strictEqual(findItem('g2x', '一匹出色的马', '舍').pinyin, 'shě');
+  assert.strictEqual(findItem('g2x', '雷锋叔叔', '背').pinyin, 'bēi');
+  assert.strictEqual(findItem('g2x', '大象的耳朵', '扇').pinyin, 'shàn');
+  assert.strictEqual(findItem('g2x', '“贝”的故事', '觉').pinyin, 'jué');
+  assert.strictEqual(findItem('g3s', '古诗三首', '挑').pinyin, 'tiǎo');
+  assert.strictEqual(findItem('g3s', '总也倒不了的老屋', '哦').pinyin, 'ò');
+  assert.strictEqual(findItem('g3s', '总也倒不了的老屋', '钻').pinyin, 'zuān');
+  assert.strictEqual(findItem('g3s', '手术台就是阵地', '血').pinyin, 'xuè');
+  assert.strictEqual(findItem('g3s', '富饶的西沙群岛', '划').pinyin, 'huá');
+  assert.strictEqual(findItem('g3s', '海滨小城', '壳').pinyin, 'ké');
+  assert.strictEqual(findItem('g3x', '燕子', '杆').pinyin, 'gān');
+  assert.strictEqual(findItem('g3x', '鹿角和鹿腿', '称').pinyin, 'chèn');
+  assert.strictEqual(findItem('g3x', '胡萝卜先生的长胡子', '系').pinyin, 'jì');
+  assert.strictEqual(findItem('g3x', '胡萝卜先生的长胡子', '卜').pinyin, 'bo');
+  assert.strictEqual(findItem('g3x', '暴风雨来临之前', '闷').pinyin, 'mēn');
+  assert.strictEqual(findItem('g3x', '纸的发明', '累').pinyin, 'lěi');
 });
 
 test('Textbook edition regression guard: locked to current 2024/2025 revised PEP editions', () => {
   const g1s = TEXTBOOK_HELPERS.getVolumeById('g1s');
   const g1x = TEXTBOOK_HELPERS.getVolumeById('g1x');
   const g2s = TEXTBOOK_HELPERS.getVolumeById('g2s');
+  const g2x = TEXTBOOK_HELPERS.getVolumeById('g2x');
+  const g3s = TEXTBOOK_HELPERS.getVolumeById('g3s');
+  const g3x = TEXTBOOK_HELPERS.getVolumeById('g3x');
 
   assert.strictEqual(g1s.edition, '统编版（2024秋修订版）');
   assert.strictEqual(g1x.edition, '统编版（2025春修订版）');
   assert.strictEqual(g2s.edition, '统编版（2025秋修订版）');
+  assert.strictEqual(g2x.edition, '统编版（2026春修订版）');
+  assert.strictEqual(g3s.edition, '统编版（2025秋修订版）');
+  assert.strictEqual(g3x.edition, '统编版（2026春修订版）');
 
   const titles = (v) => v.lessons.map(l => l.lessonTitle);
   // g1s 2024秋 markers
@@ -485,6 +510,122 @@ test('Textbook edition regression guard: locked to current 2024/2025 revised PEP
   assert.ok(titles(g2s).some(t => t.includes('数星星的孩子')));
   assert.ok(titles(g2s).some(t => t.includes('快乐的小河')));
   assert.ok(!titles(g2s).some(t => t.includes('妈妈睡了')), 'Removed 2016 lesson 妈妈睡了 must not appear in g2s 2025秋');
+  // v3.0 g2x / g3s / g3x signature revised lessons
+  assert.ok(titles(g2x).some(t => t.includes('黄帝的传说')));
+  assert.ok(titles(g2x).some(t => t.includes('大禹治水')));
+  assert.ok(titles(g3s).some(t => t.includes('大青树下的小学')));
+  assert.ok(titles(g3s).some(t => t.includes('一定要争气')));
+  assert.ok(titles(g3x).some(t => t.includes('会摇尾巴的狼')));
+  assert.ok(titles(g3x).some(t => t.includes('石蜂')));
+  assert.ok(titles(g3x).some(t => t.includes('暴风雨来临之前')));
+});
+
+test('v3.0 MistakeStore: rich records, wrongCount increment, legacy v1 migration, XHS async storage', async () => {
+  const map = new Map();
+  const mockLocal = {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, v),
+    removeItem: (k) => map.delete(k)
+  };
+  // Legacy v1 string array migration
+  map.set(DictationEngine.MISTAKE_STORAGE_KEY, JSON.stringify(['春', '夏']));
+  const s1 = DictationEngine.createMistakeStore(mockLocal);
+  assert.deepEqual(s1.getAll(), ['春', '夏']);
+  assert.strictEqual(s1.getRecords()[0].wrongCount, 1);
+
+  // Add rich metadata & increment wrongCount on repeat error
+  s1.add({ char: '春', pinyin: 'chūn', phrase: '春天', volumeId: 'g1x', volumeLabel: '一年级下册', lessonTitle: '识字1：春夏秋冬' });
+  const rec = s1.getRecords().find(r => r.char === '春');
+  assert.strictEqual(rec.wrongCount, 2);
+  assert.strictEqual(rec.pinyin, 'chūn');
+  assert.strictEqual(rec.volumeLabel, '一年级下册');
+  assert.match(rec.lastWrongDate, /^\d{4}-\d{2}-\d{2}$/);
+
+  // XHS miniTool storage mock (callback style)
+  const xhsMem = new Map();
+  const fakeXhsWin = {
+    xhs: {
+      miniTool: {
+        getStorage: ({ key, success }) => success({ data: xhsMem.get(key) || '' }),
+        setStorage: ({ key, data, success }) => { xhsMem.set(key, data); success({}); },
+        removeStorage: ({ key, success }) => { xhsMem.delete(key); success({}); }
+      }
+    }
+  };
+  const adapter = XhsBridge.createStorageAdapter({ win: fakeXhsWin, localStorage: mockLocal });
+  assert.strictEqual(adapter.isXhs(), true);
+  assert.strictEqual(adapter.getBackend(), 'xhs');
+  const sXhs = DictationEngine.createMistakeStore(undefined, adapter);
+  sXhs.add({ char: '钉', pinyin: 'dìng', phrase: '钉住', volumeLabel: '二年级上册', lessonTitle: '第10课：葡萄沟' });
+  await new Promise(r => setTimeout(r, 15));
+  assert.ok(xhsMem.get(DictationEngine.MISTAKE_STORAGE_KEY_V2).includes('钉'));
+  await sXhs.hydrateAsync();
+  assert.ok(sXhs.getAll().includes('钉'));
+});
+
+test('v3.0 XhsBridge: AI story generation, graceful fallback, and reward visibility', async () => {
+  // Normal browser fallback (no window.xhs)
+  assert.strictEqual(XhsBridge.isXhsEnv(null), false);
+  assert.strictEqual(XhsBridge.hasReward(null), false);
+  const fb = await XhsBridge.generateMistakeStory(['春', '夏', '秋', '冬'], null);
+  assert.strictEqual(fb.ok, false);
+  assert.strictEqual(fb.reason, 'unavailable');
+  assert.strictEqual(fb.message, '该功能在小红书小工具内免费可用');
+
+  // Too few words guard
+  const few = await XhsBridge.generateMistakeStory(['春', '夏'], null);
+  assert.strictEqual(few.ok, false);
+  assert.strictEqual(few.reason, 'too_few');
+
+  // Mocked XHS AI & rewardAuthor
+  const mockWin = {
+    xhs: {
+      AI: {
+        generateText: async ({ prompt }) => ({ text: '春天来了，夏天花开，秋天叶落，冬天雪飞。' + (prompt.includes('春') ? '' : 'BAD') })
+      },
+      miniTool: {
+        rewardAuthor: ({ success }) => success({})
+      }
+    }
+  };
+  assert.strictEqual(XhsBridge.hasXhsAI(mockWin), true);
+  assert.strictEqual(XhsBridge.hasReward(mockWin), true);
+  const res = await XhsBridge.generateMistakeStory(['春', '夏', '秋', '冬'], mockWin);
+  assert.strictEqual(res.ok, true);
+  assert.ok(res.story.includes('春天来了'));
+  const rw = await XhsBridge.triggerReward(mockWin);
+  assert.strictEqual(rw.ok, true);
+});
+
+test('v3.0 ImageExporter: A4 200 DPI dimensions, pagination, and guards', async () => {
+  assert.strictEqual(ImageExporter.A4_W, 1654);
+  assert.strictEqual(ImageExporter.A4_H, 2339);
+  assert.strictEqual(ImageExporter.paginate(new Array(23).fill(1), 10).length, 3);
+  await assert.rejects(() => ImageExporter.exportZitieImages({ items: [] }), /没有可导出/);
+  await assert.rejects(() => ImageExporter.exportMathQuestionsImages({ problems: [] }), /没有可导出/);
+  await assert.rejects(() => ImageExporter.exportMathAnswersImages({ problems: [] }), /没有可导出/);
+  globalThis.FontCharset = require(path.join(ROOT, 'src/data/font-charset.js'));
+  await assert.rejects(
+    () => ImageExporter.exportZitieImages({ items: [{ char: '鿏', pinyin: '' }] }),
+    /不包含以下字符.*鿏/
+  );
+  // Mock canvas factory verifies non-empty data URL output
+  const mockCtx = {
+    fillStyle: '', strokeStyle: '', lineWidth: 1, font: '', textAlign: 'left', textBaseline: 'top',
+    fillRect() {}, strokeRect() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+    setLineDash() {}, save() {}, restore() {}, fillText() {},
+    measureText: (s) => ({ width: String(s).length * 20 })
+  };
+  const imgs = await ImageExporter.exportZitieImages({
+    title: '测试字帖',
+    subtitle: '副标题',
+    items: ZitieEngine.parseCustomChars('床前明月光疑是地上霜举头'),
+    canvasFactory: (w, h) => ({ width: w, height: h, getContext: () => mockCtx, toDataURL: () => 'data:image/png;base64,AAAA' })
+  });
+  assert.strictEqual(imgs.length, 2);
+  assert.strictEqual(imgs[0].width, 1654);
+  assert.strictEqual(imgs[0].height, 2339);
+  assert.ok(imgs[0].dataUrl.startsWith('data:image/png;base64,'));
 });
 
 test('PdfExporter: aligned subset font embeds cleanly and rejects unsupported rare chars', async () => {

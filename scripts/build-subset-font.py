@@ -70,6 +70,8 @@ def collect_project_chars(repo_root):
         repo_root / "src" / "zitie-engine.js",
         repo_root / "src" / "dictation-engine.js",
         repo_root / "src" / "pdf-exporter.js",
+        repo_root / "src" / "image-exporter.js",
+        repo_root / "src" / "xhs-bridge.js",
         repo_root / "assets" / "js" / "icons.js",
     ]
     for p in scan_paths:

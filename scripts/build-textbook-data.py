@@ -24,7 +24,7 @@ def audio_slug(char, py, prompt):
 
 def main():
     parser = argparse.ArgumentParser(description="Compile curriculum CSV to textbook-data.js and audio manifest.json")
-    parser.add_argument("--input", default=str(REPO_DIR / "data" / "curriculum_g1s_g1x_g2s.csv"))
+    parser.add_argument("--input", default=str(REPO_DIR / "data" / "curriculum_g1s_g3x.csv"))
     args = parser.parse_args()
 
     src_csv = pathlib.Path(args.input)
@@ -98,12 +98,24 @@ def main():
             "二年级上册",
             "根据2022年版课标修订（2025秋新版，ISBN 978-7-107-39753-0）；写字表全部 250 字，含《去外婆家》《数星星的孩子》《快乐的小河》。",
         ),
+        make_verified(
+            "g2x",
+            "二年级下册",
+            "根据2022年版课标修订（2026春新版，ISBN 978-7-107-40602-7）；写字表全部 250 字，含《“贝”的故事》《大禹治水》《黄帝的传说》。",
+        ),
+        make_verified(
+            "g3s",
+            "三年级上册",
+            "根据2022年版课标修订（2025秋新版，ISBN 978-7-107-39754-7）；写字表全部 250 字，含《大青树下的小学》《一定要争气》。",
+        ),
+        make_verified(
+            "g3x",
+            "三年级下册",
+            "根据2022年版课标修订（2026春新版，ISBN 978-7-107-40597-6）；写字表全部 250 字，含《石蜂》《会摇尾巴的狼》《暴风雨来临之前》。",
+        ),
     ]
 
     for vid, vlabel in [
-        ("g2x", "二年级下册"),
-        ("g3s", "三年级上册"),
-        ("g3x", "三年级下册"),
         ("g4s", "四年级上册"),
         ("g4x", "四年级下册"),
         ("g5s", "五年级上册"),
@@ -145,12 +157,12 @@ def main():
     data_out = REPO_DIR / "src" / "data" / "textbook-data.js"
     data_out.parent.mkdir(parents=True, exist_ok=True)
     header = """/**
- * 小学生家长减负工作台 · 同步教材字库数据（v2.3 现行修订版 · MIT 兼容）
+ * 小学生家长减负工作台 · 同步教材字库数据（v3.0 现行修订版 · 一上至三下 6 册 · MIT 兼容）
  *
  * 来源与许可说明：
- * - 源表：data/curriculum_g1s_g1x_g2s.csv（构建脚本 scripts/build-textbook-data.py）
+ * - 源表：data/curriculum_g1s_g3x.csv（构建脚本 scripts/build-textbook-data.py）
  * - 课表与写字表依据：国家中小学智慧教育平台《义务教育教科书·语文》（2022课标修订版）
- *   一上（2024秋修订版）/ 一下（2025春修订版）/ 二上（2025秋修订版）
+ *   一上(2024秋) / 一下(2025春) / 二上(2025秋) / 二下(2026春) / 三上(2025秋) / 三下(2026春)
  * - 听写组词与语境提示：本项目全部独立编写（不含原课文正文、插图或第三方数据集词条）
  * - 核对状态：AI 依据官方电子教材逐页转录校验，待人工抽检复核（2026-12-31）
  * - 本文件随项目遵循 MIT License，详见根目录 LICENSE 与 THIRD_PARTY_NOTICES.md。

@@ -13,6 +13,15 @@
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   var MISTAKE_STORAGE_KEY = 'xiaoxue_parent_station_mistakes_v1';
+  var MISTAKE_STORAGE_KEY_V2 = 'xiaoxue_parent_station_mistakes_v2';
+
+  function formatLocalDate(d) {
+    var dt = d || new Date();
+    var y = dt.getFullYear();
+    var m = String(dt.getMonth() + 1).padStart(2, '0');
+    var day = String(dt.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
 
   function parseIntervalSeconds(rawValue) {
     if (rawValue === 0 || rawValue === '0') return 0;
@@ -46,11 +55,51 @@
     return out;
   }
 
-  function createMistakeStore(storage) {
-    var memoryList = [];
+  function normalizeRecord(raw) {
+    if (typeof raw === 'string') {
+      var ch = raw.trim();
+      if (!ch) return null;
+      return {
+        char: ch,
+        pinyin: '',
+        phrase: '',
+        prompt: ch,
+        audio: '',
+        volumeId: '',
+        volumeLabel: '',
+        lessonId: '',
+        lessonTitle: '',
+        wrongCount: 1,
+        lastWrongDate: formatLocalDate()
+      };
+    }
+    if (!raw || typeof raw !== 'object') return null;
+    var word = raw.char ? String(raw.char).trim() : '';
+    if (!word) return null;
+    var cnt = Number.parseInt(raw.wrongCount, 10);
+    return {
+      char: word,
+      pinyin: raw.pinyin ? String(raw.pinyin) : '',
+      phrase: raw.phrase ? String(raw.phrase) : '',
+      prompt: raw.prompt ? String(raw.prompt) : word,
+      audio: raw.audio ? String(raw.audio) : '',
+      volumeId: raw.volumeId ? String(raw.volumeId) : '',
+      volumeLabel: raw.volumeLabel ? String(raw.volumeLabel) : '',
+      lessonId: raw.lessonId ? String(raw.lessonId) : '',
+      lessonTitle: raw.lessonTitle ? String(raw.lessonTitle) : '',
+      wrongCount: (!Number.isNaN(cnt) && cnt > 0) ? cnt : 1,
+      lastWrongDate: raw.lastWrongDate ? String(raw.lastWrongDate) : formatLocalDate()
+    };
+  }
+
+  function createMistakeStore(storage, asyncAdapter) {
+    var records = [];
     var persistent = true;
+    var lastWarning = '';
+    var backend = 'memory';
 
     function getStore() {
+      if (asyncAdapter && typeof asyncAdapter.getItemSync === 'function') return null;
       if (storage !== undefined) return storage;
       try {
         return typeof window !== 'undefined' ? window.localStorage : null;
@@ -59,83 +108,205 @@
       }
     }
 
-    function dedupe(arr) {
-      var seen = new Set();
-      var out = [];
+    function dedupeRecords(arr) {
+      var byChar = new Map();
       (Array.isArray(arr) ? arr : []).forEach(function (item) {
-        var key = typeof item === 'string' ? item.trim() : (item && item.char ? String(item.char).trim() : '');
-        if (!key || seen.has(key)) return;
-        seen.add(key);
-        out.push(key);
+        var rec = normalizeRecord(item);
+        if (!rec) return;
+        if (!byChar.has(rec.char)) {
+          byChar.set(rec.char, rec);
+        } else {
+          var prev = byChar.get(rec.char);
+          prev.wrongCount = Math.max(prev.wrongCount, rec.wrongCount);
+          if (rec.lastWrongDate && (!prev.lastWrongDate || rec.lastWrongDate >= prev.lastWrongDate)) {
+            prev.lastWrongDate = rec.lastWrongDate;
+          }
+          if (!prev.pinyin && rec.pinyin) prev.pinyin = rec.pinyin;
+          if (!prev.phrase && rec.phrase) prev.phrase = rec.phrase;
+          if (!prev.audio && rec.audio) prev.audio = rec.audio;
+          if (!prev.volumeLabel && rec.volumeLabel) prev.volumeLabel = rec.volumeLabel;
+          if (!prev.lessonTitle && rec.lessonTitle) prev.lessonTitle = rec.lessonTitle;
+        }
       });
-      return out;
+      return Array.from(byChar.values());
+    }
+
+    function parseRaw(rawV2, rawV1) {
+      if (rawV2) {
+        var parsedV2 = JSON.parse(rawV2);
+        return dedupeRecords(parsedV2);
+      }
+      if (rawV1) {
+        var parsedV1 = JSON.parse(rawV1);
+        return dedupeRecords(parsedV1);
+      }
+      return [];
     }
 
     function load() {
+      if (asyncAdapter) {
+        try {
+          var aRawV2 = asyncAdapter.getItemSync(MISTAKE_STORAGE_KEY_V2);
+          var aRawV1 = asyncAdapter.getItemSync(MISTAKE_STORAGE_KEY);
+          records = parseRaw(aRawV2, aRawV1);
+          backend = asyncAdapter.getBackend ? asyncAdapter.getBackend() : 'localStorage';
+          persistent = backend !== 'memory';
+          return records.map(function (r) { return r.char; });
+        } catch (_e) {
+          persistent = false;
+          backend = 'memory';
+          return records.map(function (r) { return r.char; });
+        }
+      }
       var s = getStore();
       if (!s) {
         persistent = false;
-        return memoryList.slice();
+        backend = 'memory';
+        return records.map(function (r) { return r.char; });
       }
       try {
-        var raw = s.getItem(MISTAKE_STORAGE_KEY);
-        if (!raw) {
-          memoryList = [];
-          return [];
-        }
-        var parsed = JSON.parse(raw);
-        memoryList = dedupe(parsed);
+        var rawV2 = s.getItem(MISTAKE_STORAGE_KEY_V2);
+        var rawV1 = s.getItem(MISTAKE_STORAGE_KEY);
+        records = parseRaw(rawV2, rawV1);
         persistent = true;
-        return memoryList.slice();
+        backend = 'localStorage';
+        // Auto-migrate legacy v1 string array into v2 rich structure
+        if (!rawV2 && rawV1 && records.length > 0) {
+          try { s.setItem(MISTAKE_STORAGE_KEY_V2, JSON.stringify(records)); } catch (_m) {}
+        }
+        return records.map(function (r) { return r.char; });
       } catch (_e) {
         persistent = false;
-        return memoryList.slice();
+        backend = 'memory';
+        return records.map(function (r) { return r.char; });
       }
     }
 
     function save(list) {
-      memoryList = dedupe(list);
+      records = dedupeRecords(list);
+      var serialized = JSON.stringify(records);
+      if (asyncAdapter) {
+        var syncOk = asyncAdapter.setItemSync ? asyncAdapter.setItemSync(MISTAKE_STORAGE_KEY_V2, serialized) : false;
+        persistent = syncOk || (asyncAdapter.isXhs && asyncAdapter.isXhs());
+        backend = asyncAdapter.getBackend ? asyncAdapter.getBackend() : (syncOk ? 'localStorage' : 'memory');
+        if (asyncAdapter.setAsync) {
+          asyncAdapter.setAsync(MISTAKE_STORAGE_KEY_V2, serialized).then(function (res) {
+            if (res && res.backend) backend = res.backend;
+            if (res && res.warning) lastWarning = res.warning;
+            else lastWarning = '';
+            persistent = Boolean(res && res.ok);
+          });
+        }
+        return persistent;
+      }
       var s = getStore();
       if (!s) {
         persistent = false;
+        backend = 'memory';
         return false;
       }
       try {
-        s.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(memoryList));
+        s.setItem(MISTAKE_STORAGE_KEY_V2, serialized);
+        s.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(records.map(function (r) { return r.char; })));
         persistent = true;
+        backend = 'localStorage';
+        lastWarning = '';
         return true;
       } catch (_e) {
         persistent = false;
+        backend = 'memory';
+        lastWarning = '存储空间不可用，错字本仅在本次页面有效';
         return false;
       }
     }
 
-    // Initialize from storage
+    function hydrateAsync() {
+      if (!asyncAdapter || typeof asyncAdapter.getAsync !== 'function') {
+        return Promise.resolve(records.slice());
+      }
+      return asyncAdapter.getAsync(MISTAKE_STORAGE_KEY_V2).then(function (rawV2) {
+        if (rawV2) {
+          try {
+            var remote = dedupeRecords(JSON.parse(rawV2));
+            records = dedupeRecords(records.concat(remote));
+          } catch (_e) {}
+        } else {
+          return asyncAdapter.getAsync(MISTAKE_STORAGE_KEY).then(function (rawV1) {
+            if (rawV1) {
+              try {
+                var legacy = dedupeRecords(JSON.parse(rawV1));
+                records = dedupeRecords(records.concat(legacy));
+                save(records);
+              } catch (_e2) {}
+            }
+          });
+        }
+      }).then(function () {
+        if (asyncAdapter.getBackend) backend = asyncAdapter.getBackend();
+        if (asyncAdapter.getLastError) lastWarning = asyncAdapter.getLastError() || '';
+        persistent = backend !== 'memory';
+        return records.slice();
+      });
+    }
+
+    // Initialize synchronously from localStorage / cache
     load();
 
     return {
       isPersistent: function () { return persistent; },
-      getAll: function () { return memoryList.slice(); },
-      add: function (word) {
-        var w = typeof word === 'string' ? word.trim() : '';
-        if (!w) return memoryList.slice();
-        if (memoryList.indexOf(w) === -1) {
-          memoryList.push(w);
-          save(memoryList);
+      getBackend: function () { return backend; },
+      getWarning: function () { return lastWarning; },
+      getAll: function () { return records.map(function (r) { return r.char; }); },
+      getRecords: function () { return records.map(function (r) { return Object.assign({}, r); }); },
+      add: function (wordOrMeta) {
+        var incoming = normalizeRecord(wordOrMeta);
+        if (!incoming) return records.map(function (r) { return r.char; });
+        var idx = -1;
+        for (var i = 0; i < records.length; i++) {
+          if (records[i].char === incoming.char) { idx = i; break; }
         }
-        return memoryList.slice();
+        if (idx === -1) {
+          incoming.wrongCount = Math.max(1, incoming.wrongCount || 1);
+          incoming.lastWrongDate = incoming.lastWrongDate || formatLocalDate();
+          records.push(incoming);
+        } else {
+          var existing = records[idx];
+          existing.wrongCount = (existing.wrongCount || 1) + 1;
+          existing.lastWrongDate = formatLocalDate();
+          if (incoming.pinyin) existing.pinyin = incoming.pinyin;
+          if (incoming.phrase) existing.phrase = incoming.phrase;
+          if (incoming.prompt) existing.prompt = incoming.prompt;
+          if (incoming.audio) existing.audio = incoming.audio;
+          if (incoming.volumeId) existing.volumeId = incoming.volumeId;
+          if (incoming.volumeLabel) existing.volumeLabel = incoming.volumeLabel;
+          if (incoming.lessonId) existing.lessonId = incoming.lessonId;
+          if (incoming.lessonTitle) existing.lessonTitle = incoming.lessonTitle;
+        }
+        save(records);
+        return records.map(function (r) { return r.char; });
       },
       remove: function (word) {
         var w = typeof word === 'string' ? word.trim() : '';
-        memoryList = memoryList.filter(function (x) { return x !== w; });
-        save(memoryList);
-        return memoryList.slice();
+        records = records.filter(function (x) { return x.char !== w; });
+        save(records);
+        return records.map(function (r) { return r.char; });
       },
       clear: function () {
-        memoryList = [];
+        records = [];
+        if (asyncAdapter) {
+          if (asyncAdapter.removeAsync) {
+            asyncAdapter.removeAsync(MISTAKE_STORAGE_KEY_V2);
+            asyncAdapter.removeAsync(MISTAKE_STORAGE_KEY);
+          } else if (asyncAdapter.removeItemSync) {
+            asyncAdapter.removeItemSync(MISTAKE_STORAGE_KEY_V2);
+            asyncAdapter.removeItemSync(MISTAKE_STORAGE_KEY);
+          }
+          return [];
+        }
         var s = getStore();
         if (s) {
           try {
+            s.removeItem(MISTAKE_STORAGE_KEY_V2);
             s.removeItem(MISTAKE_STORAGE_KEY);
             persistent = true;
           } catch (_e) {
@@ -144,7 +315,8 @@
         }
         return [];
       },
-      reload: load
+      reload: load,
+      hydrateAsync: hydrateAsync
     };
   }
 
@@ -477,6 +649,8 @@
 
   return {
     MISTAKE_STORAGE_KEY: MISTAKE_STORAGE_KEY,
+    MISTAKE_STORAGE_KEY_V2: MISTAKE_STORAGE_KEY_V2,
+    formatLocalDate: formatLocalDate,
     parseIntervalSeconds: parseIntervalSeconds,
     parseRepeatCount: parseRepeatCount,
     parseCustomDictationWords: parseCustomDictationWords,
