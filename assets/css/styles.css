@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'ParentStationKai';
-  src: url('../fonts/ParentStationKai-Regular.ttf') format('truetype');
+  src: url('../fonts/ParentStationKai-Regular.woff') format('woff');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -34,6 +34,8 @@
 html, body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -206,7 +208,7 @@ body {
 }
 
 .card-narrow {
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
   width: 100%;
 }
@@ -218,7 +220,18 @@ body {
   align-items: end;
 }
 
+/* 字帖册次/课次文案较长，桌面改为两列，避免下拉框裁切 */
+#section-zitie .control-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .control-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dic-lesson-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -234,6 +247,8 @@ body {
 
 .select, .input, .textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: #f8fafc;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
@@ -243,6 +258,10 @@ body {
   font-family: inherit;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select, .input {
+  min-height: 40px;
 }
 
 .select:focus, .input:focus, .textarea:focus {
@@ -274,6 +293,7 @@ body {
   justify-content: center;
   gap: 6px;
   padding: 9px 14px;
+  min-height: 40px;
   font-size: 13px;
   font-weight: 600;
   border-radius: 10px;
@@ -430,9 +450,10 @@ body {
 }
 
 .checkbox-line input {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   accent-color: var(--primary);
+  flex-shrink: 0;
 }
 
 /* A4 Worksheet Preview */
@@ -1041,11 +1062,18 @@ body {
 .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
 /* Responsive */
-@media (max-width: 900px) {
-  .control-grid {
+@media (max-width: 1100px) {
+  .control-grid,
+  #section-zitie .control-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (max-width: 900px) {
   .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .dic-lesson-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1063,6 +1091,7 @@ body {
     justify-content: center;
     gap: 3px;
     padding: 8px 2px;
+    min-height: 52px;
     font-size: 11px;
     text-align: center;
     line-height: 1.2;
@@ -1072,9 +1101,11 @@ body {
   }
   .header-inner {
     height: auto;
+    min-height: 56px;
     padding: 10px 12px;
     padding-right: 12px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
   .xhs-env .header-inner {
     padding-right: 96px; /* Xiaohongshu top-right capsule clearance only inside XHS */
@@ -1082,17 +1113,76 @@ body {
   .brand-title {
     font-size: 15px;
   }
+  .brand-sub {
+    max-width: 62vw;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  #btn-header-print span {
+    display: none;
+  }
+  #btn-header-print {
+    min-width: 44px;
+    padding: 8px;
+  }
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
   .app-main {
     padding: 12px 10px calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .card {
     padding: 14px;
   }
-  .control-grid {
+  .control-grid,
+  #section-zitie .control-grid,
+  .dic-lesson-grid {
     grid-template-columns: 1fr;
+  }
+  .control-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .select, .input {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .checkbox-line {
+    min-height: 44px;
+    align-items: flex-start;
+    padding: 8px 0;
+  }
+  .checkbox-line input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
+  input[type="range"] {
+    height: 32px;
+  }
+  .dic-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .dic-controls .btn {
+    width: 100%;
+    white-space: normal;
+    padding: 10px 8px;
   }
   .a4-sheet {
     padding: 16px 12px;
+  }
+  .sheet-title {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  .sheet-footer {
+    flex-wrap: wrap;
   }
   .zitie-row {
     gap: 6px;
@@ -1124,6 +1214,18 @@ body {
   }
   .dic-headline {
     font-size: 32px;
+  }
+  .modal-panel {
+    padding: 16px;
+    max-height: calc(100vh - 24px);
+  }
+  .mistake-mastered-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .mistake-card-actions {
+    min-height: 44px;
   }
 }
 

@@ -15,7 +15,7 @@
   var MARGIN_X = 36;
   var MARGIN_TOP = 36;
   var MARGIN_BOTTOM = 36;
-  var DEFAULT_FONT_URL = 'assets/fonts/ParentStationKai-Regular.ttf';
+  var DEFAULT_FONT_URL = 'assets/fonts/ParentStationKai-Regular.woff';
 
   var cachedFontBytes = null;
 

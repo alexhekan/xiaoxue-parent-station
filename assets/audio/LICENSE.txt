@@ -1,6 +1,7 @@
 Built-in Mandarin Dictation Audio Attribution & License
 
-The MP3 audio files in this directory (`assets/audio/c_*.mp3`) were synthesized
+The MP3 audio files in this directory (`assets/audio/sprite-*.mp3`, packed from
+the original per-clip `c_*.mp3` files) were synthesized
 locally offline from our independently authored prompt table
 (`data/curriculum_g1s_g3x.csv`) using open-source software and model weights
 that permit redistribution and commercial use:
