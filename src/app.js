@@ -100,7 +100,8 @@
       var opt = document.createElement('option');
       opt.value = v.id;
       if (v.status === 'verified') {
-        opt.textContent = v.label + '（' + v.edition + ' · ' + v.writingCount + '写' + (v.recognitionCount ? '+' + v.recognitionCount + '认' : '') + '）';
+        opt.textContent = v.label + ' · ' + v.writingCount + '写' + (v.recognitionCount ? '+' + v.recognitionCount + '认' : '');
+        opt.title = v.label + '（' + v.edition + ' · ' + v.writingCount + '写' + (v.recognitionCount ? '+' + v.recognitionCount + '认' : '') + '）';
         if (v.id === defaultId) opt.selected = true;
         verifiedGroup.appendChild(opt);
       } else {
@@ -144,7 +145,8 @@
     lessons.forEach(function (l, idx) {
       var opt = document.createElement('option');
       opt.value = String(idx);
-      opt.textContent = l.unit + ' · ' + l.title + '（' + l.items.length + '字）';
+      opt.textContent = l.title;
+      opt.title = l.unit + ' · ' + l.title + '（' + l.items.length + '字）';
       lessonSel.appendChild(opt);
     });
   }
@@ -620,6 +622,84 @@
     }
   }
 
+  var spriteBufferCache = {};
+  var sharedAudioCtx = null;
+  var audioUnlocked = false;
+  var MAX_CACHED_SPRITES = 2;
+
+  function getAudioContext() {
+    if (!sharedAudioCtx) {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) throw new Error('浏览器不支持音频播放');
+      sharedAudioCtx = new Ctor();
+    }
+    return sharedAudioCtx;
+  }
+
+  function resumeAudioContext(ctx) {
+    if (!ctx.resume) return Promise.resolve();
+    if (ctx.state === 'running') return Promise.resolve();
+    return Promise.resolve(ctx.resume());
+  }
+
+  // iOS requires the audio context to be activated during the user's gesture.
+  function unlockAudioFromGesture() {
+    try {
+      var ctx = getAudioContext();
+      if (!audioUnlocked) {
+        var silent = ctx.createBuffer(1, 1, 22050);
+        var node = ctx.createBufferSource();
+        node.buffer = silent;
+        node.connect(ctx.destination);
+        node.onended = function () {
+          try { node.disconnect(); } catch (_e) {}
+        };
+        node.start(0);
+        audioUnlocked = true;
+      }
+      if (ctx.state !== 'running') {
+        resumeAudioContext(ctx).catch(function () { audioUnlocked = false; });
+      }
+    } catch (_e) {
+      audioUnlocked = false;
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    ['touchend', 'click', 'keydown'].forEach(function (name) {
+      document.addEventListener(name, unlockAudioFromGesture, true);
+    });
+  }
+
+  function decodeSprite(url) {
+    var cached;
+    if (spriteBufferCache[url]) {
+      cached = spriteBufferCache[url];
+      delete spriteBufferCache[url];
+      spriteBufferCache[url] = cached;
+      return cached;
+    }
+    cached = fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('本地音频加载失败');
+      return res.arrayBuffer();
+    }).then(function (buf) {
+      var ctx = getAudioContext();
+      return new Promise(function (resolve, reject) {
+        var ret = ctx.decodeAudioData(buf, resolve, reject);
+        if (ret && typeof ret.then === 'function') ret.then(resolve, reject);
+      });
+    });
+    spriteBufferCache[url] = cached;
+    var keys = Object.keys(spriteBufferCache);
+    while (keys.length > MAX_CACHED_SPRITES) {
+      delete spriteBufferCache[keys.shift()];
+    }
+    cached.catch(function () {
+      if (spriteBufferCache[url] === cached) delete spriteBufferCache[url];
+    });
+    return cached;
+  }
+
   function playLocalAudioOnce(url, isCurrent) {
     return new Promise(function (resolve, reject) {
       if (!url) {
@@ -630,12 +710,32 @@
         reject(new Error('CANCELLED'));
         return;
       }
-      var audio = new Audio(url);
-      currentAudioEl = audio;
+      var spriteMap = (typeof window !== 'undefined' && window.AUDIO_SPRITE_MAP) ? window.AUDIO_SPRITE_MAP : null;
+      var sprite = spriteMap ? spriteMap[url] : null;
+      if (!sprite) {
+        reject(new Error('本地音频加载失败'));
+        return;
+      }
+      var spriteUrl = sprite[0];
+      var clipStart = sprite[1];
+      var clipDuration = sprite[2];
+      var source = null;
       var settled = false;
+      var handle = {
+        pause: function () {
+          if (source) {
+            try { source.onended = null; source.stop(); } catch (_e) {}
+            try { source.disconnect(); source.buffer = null; } catch (_e) {}
+            source = null;
+          }
+        }
+      };
+      currentAudioEl = handle;
       var watchdog = setTimeout(function () {
         if (!settled) {
           settled = true;
+          handle.pause();
+          if (currentAudioEl === handle) currentAudioEl = null;
           reject(new Error('本地音频播放超时'));
         }
       }, 10000);
@@ -644,40 +744,79 @@
         if (!settled) {
           settled = true;
           clearTimeout(watchdog);
-          try {
-            audio.onended = null;
-            audio.onerror = null;
-            audio.pause();
-          } catch (_e) {}
+          handle.pause();
+          if (currentAudioEl === handle) currentAudioEl = null;
           reject(new Error('CANCELLED'));
         }
       };
 
-      audio.onended = function () {
+      decodeSprite(spriteUrl).then(function (buffer) {
         if (settled) return;
-        settled = true;
-        clearTimeout(watchdog);
-        if (currentAudioEl === audio) currentAudioEl = null;
-        resolve();
-      };
-      audio.onerror = function () {
-        if (settled) return;
-        settled = true;
-        clearTimeout(watchdog);
-        if (currentAudioEl === audio) currentAudioEl = null;
-        reject(new Error('本地音频加载失败'));
-      };
-
-      var p = audio.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(function (err) {
-          if (settled) return;
+        if (!isCurrent()) {
           settled = true;
           clearTimeout(watchdog);
-          if (currentAudioEl === audio) currentAudioEl = null;
-          reject(err || new Error('浏览器阻止了自动播放'));
-        });
-      }
+          if (currentAudioEl === handle) currentAudioEl = null;
+          reject(new Error('CANCELLED'));
+          return;
+        }
+        var ctx = getAudioContext();
+        var begin = function () {
+          if (settled) return;
+          if (!isCurrent()) {
+            settled = true;
+            clearTimeout(watchdog);
+            if (currentAudioEl === handle) currentAudioEl = null;
+            reject(new Error('CANCELLED'));
+            return;
+          }
+          if (ctx.state !== 'running') {
+            settled = true;
+            clearTimeout(watchdog);
+            if (currentAudioEl === handle) currentAudioEl = null;
+            reject(new Error('浏览器阻止了音频播放，请再次点击试听或开始'));
+            return;
+          }
+          source = ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(ctx.destination);
+          source.onended = function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(watchdog);
+            if (currentAudioEl === handle) currentAudioEl = null;
+            try { source.disconnect(); source.buffer = null; } catch (_e) {}
+            resolve();
+          };
+          var offset = Math.max(0, clipStart);
+          var duration = Math.max(0.05, clipDuration);
+          if (offset >= buffer.duration) {
+            settled = true;
+            clearTimeout(watchdog);
+            reject(new Error('本地音频加载失败'));
+            return;
+          }
+          if (offset + duration > buffer.duration) duration = Math.max(0.05, buffer.duration - offset);
+          source.start(0, offset, duration);
+        };
+        if (ctx.state !== 'running' && ctx.resume) {
+          resumeAudioContext(ctx).then(begin, function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(watchdog);
+            handle.pause();
+            if (currentAudioEl === handle) currentAudioEl = null;
+            reject(new Error('浏览器阻止了音频播放，请再次点击试听或开始'));
+          });
+        } else {
+          begin();
+        }
+      }).catch(function (err) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(watchdog);
+        if (currentAudioEl === handle) currentAudioEl = null;
+        reject(err || new Error('本地音频加载失败'));
+      });
     });
   }
 

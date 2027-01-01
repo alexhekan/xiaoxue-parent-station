@@ -337,21 +337,39 @@ test('DictationEngine: empty custom input returns empty array without fake defau
   assert.strictEqual(DictationEngine.parseCustomDictationWords('春风 飞入 花草').length, 3);
 });
 
-test('Built-in audio: every referenced MP3 exists locally and is non-empty', () => {
+test('Built-in audio: every referenced clip maps to a local sprite pack', () => {
+  const mapSrc = fs.readFileSync(path.join(ROOT, 'assets/js/audio-sprite-map.js'), 'utf8');
+  const sandbox = { window: {} };
+  require('node:vm').runInNewContext(mapSrc, sandbox);
+  const spriteMap = sandbox.window.AUDIO_SPRITE_MAP;
+  assert.ok(spriteMap && typeof spriteMap === 'object', 'AUDIO_SPRITE_MAP must be defined');
+
   const checked = new Set();
+  const sprites = new Set();
   for (const vol of TEXTBOOK_HELPERS.getVerifiedVolumes()) {
     for (const lesson of vol.lessons) {
       for (const it of lesson.items) {
         if (checked.has(it.audio)) continue;
         checked.add(it.audio);
-        const full = path.join(ROOT, it.audio);
-        assert.ok(fs.existsSync(full), `Missing audio file: ${it.audio} (${it.char} / ${it.prompt})`);
-        const stat = fs.statSync(full);
-        assert.ok(stat.size > 500, `Audio file too small (${stat.size}B): ${it.audio}`);
+        const entry = spriteMap[it.audio];
+        assert.ok(entry, `Missing sprite mapping: ${it.audio} (${it.char} / ${it.prompt})`);
+        assert.ok(Array.isArray(entry) && entry.length === 3, `Invalid sprite tuple for ${it.audio}`);
+        assert.match(entry[0], /^assets\/audio\/sprite-\d{2}\.mp3$/);
+        assert.ok(Number.isFinite(entry[1]) && entry[1] >= 0, `Invalid clip start for ${it.audio}`);
+        assert.ok(Number.isFinite(entry[2]) && entry[2] > 0, `Invalid clip duration for ${it.audio}`);
+        sprites.add(entry[0]);
       }
     }
   }
-  assert.ok(checked.size >= 550, `Expected >=550 unique audio files, got ${checked.size}`);
+  assert.ok(checked.size >= 550, `Expected >=550 unique audio clips, got ${checked.size}`);
+  assert.strictEqual(sprites.size, 51, `Expected 51 sprite packs, got ${sprites.size}`);
+  for (const sprite of sprites) {
+    const full = path.join(ROOT, sprite);
+    assert.ok(fs.existsSync(full), `Missing sprite file: ${sprite}`);
+    const stat = fs.statSync(full);
+    assert.ok(stat.size > 10000, `Sprite file too small (${stat.size}B): ${sprite}`);
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/fonts/ParentStationKai-Regular.woff')), 'WOFF kai font must exist');
 });
 
 test('Prompt update: g1s 只 (zhī) uses kid-friendly 一只鸟的只', () => {

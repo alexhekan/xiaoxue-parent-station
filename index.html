@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>小学生家长减负工作台</title>
   <meta name="description" content="免费、免注册、本地可用的小学作业辅助工具：同步生字帖 A4 矢量 PDF、口算练习与独立答案卡、普通话听写助手（内置本地音频+手动兜底）、数学概念交互实验室。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='28' fill='white'%3E课%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="小学生家长减负工作台">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -240,7 +247,7 @@
         <!-- 词库选择（与字帖共用 TEXTBOOK_VOLUMES） -->
         <div>
           <label class="field-label">选择听写教材课文（与字帖共用同一份字库）</label>
-          <div class="control-grid-2">
+          <div class="dic-lesson-grid">
             <select id="dic-grade" class="select" aria-label="听写年级与学期" onchange="onDicGradeChange()"></select>
             <select id="dic-lesson" class="select" aria-label="听写单元与课次" onchange="loadDicWords()"></select>
           </div>
@@ -479,7 +486,7 @@
       <b>许可与来源说明：</b>本工具代码及内置字库（<code>data/curriculum_g1s_g3x.csv</code>）均遵循 <b>MIT License</b>，可免费使用与合规分发。课表与写字表依据国家中小学智慧教育平台现行修订版教材（一上 2024秋 / 一下 2025春 / 二上 2025秋 / 二下 2026春 / 三上 2025秋 / 三下 2026春，AI 辅助逐页转录，待人工抽检复核），听写组词与提示语为独立编写（2026-12-31），不包含原课文正文、插图或非商业限制数据。
     </div>
     <div>
-      楷体字体：<code>ParentStationKai</code>（衍生自 LXGW WenKai GB Lite / Klee，<b>SIL OFL 1.1</b>）· 图标：Lucide Icons（<b>ISC</b>）· PDF 引擎：<code>pdf-lib</code> + <code>fontkit</code>（<b>MIT</b>）· 音频：<code>sherpa-onnx</code>（<b>Apache 2.0</b>）+ <code>vits-melo-tts-zh_en</code>（<b>MIT</b>）。详见 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。
+      楷体字体：<code>ParentStationKai</code>（衍生自 LXGW WenKai GB Lite / Klee，<b>SIL OFL 1.1</b>）· 图标：Lucide Icons（<b>ISC</b>）· PDF 引擎：<code>pdf-lib</code> + <code>fontkit</code>（<b>MIT</b>）· 音频：<code>sherpa-onnx</code>（<b>Apache 2.0</b>）+ <code>vits-melo-tts-zh_en</code>（<b>MIT</b>）。完整许可原文保存在 <code>assets/js/third-party-licenses.js</code>。
     </div>
     <div id="xhs-reward-box" class="reward-strip hidden">
       <button type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:12px;" onclick="handleRewardAuthor()">
@@ -524,7 +531,7 @@
       </div>
       <div class="stack-sm text-xs" style="color:#334155;line-height:1.65;">
         <p style="margin:0;"><b>1. 如何本地运行：</b>由于浏览器安全策略禁止在 <code>file://</code>（直接双击 index.html）下读取本地字体文件用于生成 PDF，请使用本地静态服务启动。<b>离线环境推荐</b>：<code>python -m http.server 3000</code>；如已缓存依赖或有网络也可使用 <code>npm start</code>（依赖 <code>npx serve</code>）。启动后访问 <code>http://localhost:3000</code>。</p>
-        <p style="margin:0;"><b>2. 代码与数据许可证：</b>本项目代码及独立编写的内置字库/组词音频均遵循 <b>MIT License</b>（课表与写字表依据国家中小学智慧教育平台一上至三下 6 册现行修订版教材附录，AI 辅助转录待人工抽检；组词与提示语全部独立编写，2026-12-31）。不含任何非商业限制许可数据、原课文正文或扫描件。如需查阅完整许可原文，请查看项目根目录 <code>LICENSE</code> 与 <code>THIRD_PARTY_NOTICES.md</code>。</p>
+        <p style="margin:0;"><b>2. 代码与数据许可证：</b>本项目代码及独立编写的内置字库/组词音频均遵循 <b>MIT License</b>（课表与写字表依据国家中小学智慧教育平台一上至三下 6 册现行修订版教材附录，AI 辅助转录待人工抽检；组词与提示语全部独立编写，2026-12-31）。不含任何非商业限制许可数据、原课文正文或扫描件。如需查阅完整许可原文，请查看 <code>assets/js/third-party-licenses.js</code>。</p>
         <p style="margin:0;"><b>3. 零外部依赖与隐私：</b>样式、图标（Lucide，ISC）、子集楷体字体（<code>ParentStationKai</code>，SIL OFL 1.1）、PDF 与高清图片引擎及内置听写音频全部本地托管，不收集儿童或家长的任何个人信息。</p>
         <p style="margin:0;"><b>4. 手机 / 微信 / 小红书打印建议：</b>若沙箱浏览器拦截 PDF 下载，请直接使用新增的「<b>高清 A4 图片</b>」按钮，生成 200 DPI A4 PNG 后长按保存到相册即可直接连打印机打印；或点击右上角「...」→「在系统浏览器打开」导出 PDF。</p>
         <p style="margin:0;"><b>5. 错字本与 AI 小短文：</b>在小红书小工具内优先调用官方 Storage 存储错字本并支持免费内置 AI 生成 60–100 字适龄情景小短文（仅作亲子朗读/情景听写辅助，不承诺提分或替代教学）。普通浏览器使用 localStorage 存储，AI 功能会自动提示仅在小红书小工具内免费可用。</p>
@@ -548,6 +555,7 @@
   <script src="src/dictation-engine.js"></script>
   <script src="src/pdf-exporter.js"></script>
   <script src="src/image-exporter.js"></script>
+  <script src="assets/js/audio-sprite-map.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>
