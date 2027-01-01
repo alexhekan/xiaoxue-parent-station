@@ -7932,9 +7932,9 @@
           {
             "char": "朝",
             "pinyin": "cháo",
-            "phrase": "朝阳",
-            "prompt": "朝阳的朝",
-            "audio": "assets/audio/c_f0e00121c6.mp3"
+            "phrase": "朝向",
+            "prompt": "朝向的朝",
+            "audio": "assets/audio/c_b8801a6a15.mp3"
           },
           {
             "char": "钓",

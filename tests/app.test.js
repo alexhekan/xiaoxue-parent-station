@@ -468,6 +468,11 @@ test('Polyphone-lesson consistency guard: critical polyphones match textbook les
   assert.strictEqual(findItem('g3s', '手术台就是阵地', '血').pinyin, 'xuè');
   assert.strictEqual(findItem('g3s', '富饶的西沙群岛', '划').pinyin, 'huá');
   assert.strictEqual(findItem('g3s', '海滨小城', '壳').pinyin, 'ké');
+  const g3sChao = findItem('g3s', '金色的草地', '朝');
+  assert.strictEqual(g3sChao.pinyin, 'cháo');
+  assert.strictEqual(g3sChao.phrase, '朝向');
+  assert.strictEqual(g3sChao.prompt, '朝向的朝');
+  assert.ok(!g3sChao.phrase.includes('朝阳'), 'g3s 朝 (cháo) must not pair with 朝阳 (zhāo)');
   assert.strictEqual(findItem('g3x', '燕子', '杆').pinyin, 'gān');
   assert.strictEqual(findItem('g3x', '鹿角和鹿腿', '称').pinyin, 'chèn');
   assert.strictEqual(findItem('g3x', '胡萝卜先生的长胡子', '系').pinyin, 'jì');
@@ -577,24 +582,87 @@ test('v3.0 XhsBridge: AI story generation, graceful fallback, and reward visibil
   assert.strictEqual(few.ok, false);
   assert.strictEqual(few.reason, 'too_few');
 
-  // Mocked XHS AI & rewardAuthor
+  // Official XHS AI createModel("DeepSeek-V4.1-Flash-1017") + rewardAuthor
+  let calledModelId = '';
+  let calledPayload = null;
   const mockWin = {
     xhs: {
       AI: {
-        generateText: async ({ prompt }) => ({ text: '春天来了，夏天花开，秋天叶落，冬天雪飞。' + (prompt.includes('春') ? '' : 'BAD') })
+        createModel: (modelId) => {
+          calledModelId = modelId;
+          return {
+            generateText: async (payload) => {
+              calledPayload = payload;
+              return {
+                choices: [{ message: { content: '春天来了，夏天花开，秋天叶落，冬天雪飞。' } }]
+              };
+            }
+          };
+        }
       },
       miniTool: {
         rewardAuthor: ({ success }) => success({})
       }
     }
   };
+  assert.strictEqual(XhsBridge.XHS_AI_MODEL_ID, 'DeepSeek-V4.1-Flash-1017');
   assert.strictEqual(XhsBridge.hasXhsAI(mockWin), true);
   assert.strictEqual(XhsBridge.hasReward(mockWin), true);
   const res = await XhsBridge.generateMistakeStory(['春', '夏', '秋', '冬'], mockWin);
   assert.strictEqual(res.ok, true);
+  assert.strictEqual(calledModelId, 'DeepSeek-V4.1-Flash-1017');
+  assert.ok(calledPayload && Array.isArray(calledPayload.messages));
+  assert.strictEqual(calledPayload.messages[0].role, 'system');
+  assert.strictEqual(calledPayload.messages[1].role, 'user');
+  assert.ok(calledPayload.messages[1].content.includes('春'));
+  assert.strictEqual(calledPayload.max_output_tokens, 256);
   assert.ok(res.story.includes('春天来了'));
   const rw = await XhsBridge.triggerReward(mockWin);
   assert.strictEqual(rw.ok, true);
+
+  // Official error codes graceful degradation
+  for (const [code, expectedSnippet] of [
+    ['AI_NOT_ALLOWED', '暂未开放'],
+    ['AI_QUOTA_EXCEEDED', '额度已用完'],
+    ['AI_CONTENT_BLOCKED', '内容安全拦截']
+  ]) {
+    const errWin = {
+      xhs: {
+        AI: {
+          createModel: () => ({
+            generateText: async () => {
+              const e = new Error('fail ' + code);
+              e.code = code;
+              throw e;
+            }
+          })
+        }
+      }
+    };
+    const er = await XhsBridge.generateMistakeStory(['春', '夏', '秋'], errWin);
+    assert.strictEqual(er.ok, false);
+    assert.strictEqual(er.reason, code);
+    assert.ok(er.message.includes(expectedSnippet), `Expected ${expectedSnippet} in ${er.message}`);
+  }
+
+  // Backward-compat fallback when only legacy ai.generateText exists
+  const legacyWin = {
+    xhs: {
+      AI: {
+        generateText: async ({ prompt }) => ({ text: '小鸟唱歌，花朵微笑，阳光温暖。' + (prompt.includes('鸟') ? '' : 'BAD') })
+      }
+    }
+  };
+  assert.strictEqual(XhsBridge.hasXhsAI(legacyWin), true);
+  const legRes = await XhsBridge.generateMistakeStory(['鸟', '花', '光'], legacyWin);
+  assert.strictEqual(legRes.ok, true);
+  assert.ok(legRes.story.includes('小鸟唱歌'));
+
+  // index.html #dic-mistake-storage-note must not hardcode disabled-storage warning
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const noteMatch = html.match(/id="dic-mistake-storage-note"[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(noteMatch, 'index.html should contain #dic-mistake-storage-note');
+  assert.ok(!noteMatch[1].includes('当前浏览器禁用本地存储'), '#dic-mistake-storage-note should be empty by default');
 });
 
 test('v3.0 ImageExporter: A4 200 DPI dimensions, pagination, and guards', async () => {

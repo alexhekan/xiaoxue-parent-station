@@ -985,6 +985,7 @@
       storageNote.textContent = '已启用小红书小工具官方存储持久保存错字本。';
       storageNote.classList.remove('hidden');
     } else {
+      storageNote.textContent = '';
       storageNote.classList.add('hidden');
     }
 
